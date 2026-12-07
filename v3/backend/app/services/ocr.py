@@ -17,7 +17,7 @@ class OCRProcessor:
         """
         try:
             cleaned, angle = ImageScanEnhancer.preprocess_for_ocr(
-                image_bytes, auto_deskew=True, remove_glare=True
+                image_bytes, auto_deskew=False, remove_glare=True
             )
             return cleaned
         except Exception:

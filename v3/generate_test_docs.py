@@ -36,9 +36,22 @@ for sub in ["1_format_modality","2_layout_structure","3_pii_entity","4_adversari
     (OUT / sub).mkdir(exist_ok=True)
 
 # -- Indian PII helpers --------------------------------------------------------
+_VERHOEFF_D = [
+    [0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],
+    [5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]
+]
+_VERHOEFF_P = [
+    [0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],
+    [9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]
+]
+_VERHOEFF_INV = [0,4,3,2,1,5,6,7,8,9]
+
 def random_aadhaar(spaced=True):
-    d = "".join([str(random.randint(0,9)) for _ in range(12)])
-    d = str(random.randint(2,9)) + d[1:]  # valid first digit
+    body = str(random.randint(2,9)) + "".join([str(random.randint(0,9)) for _ in range(10)])
+    c = 0
+    for i, item in enumerate(reversed(body)):
+        c = _VERHOEFF_D[c][_VERHOEFF_P[(i + 1) % 8][int(item)]]
+    d = body + str(_VERHOEFF_INV[c])
     return f"{d[:4]} {d[4:8]} {d[8:]}" if spaced else d
 
 def random_pan():

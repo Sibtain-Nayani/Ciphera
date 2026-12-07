@@ -187,13 +187,41 @@ async def get_current_user(
     if not credentials:
         raise HTTPException(401, "Authentication required")
     payload = decode_access_token(credentials.credentials)
-    # Verify user still exists + active
+
+    # Check primary PostgreSQL identity database first
+    try:
+        from app.core.database import SessionLocal
+        from app.models.identity import User
+        db = SessionLocal()
+        try:
+            pg_user = db.query(User).filter(User.id == payload["sub"], User.is_active == True).first()
+            if pg_user:
+                return {
+                    **payload,
+                    "user": {
+                        "user_id": pg_user.id,
+                        "id": pg_user.id,
+                        "email": pg_user.email,
+                        "full_name": pg_user.full_name,
+                        "is_active": pg_user.is_active,
+                    },
+                }
+        finally:
+            db.close()
+    except Exception:
+        pass
+
+    # Fallback to legacy SQLite users table (supports both 'id' and 'user_id' columns)
     conn = get_db()
-    user = conn.execute(
-        "SELECT * FROM users WHERE user_id = ? AND is_active = 1",
-        (payload["sub"],)
-    ).fetchone()
-    conn.close()
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(users)").fetchall()}
+        id_col = "user_id" if "user_id" in cols else "id"
+        user = conn.execute(
+            f"SELECT * FROM users WHERE {id_col} = ? AND is_active = 1",
+            (payload["sub"],)
+        ).fetchone()
+    finally:
+        conn.close()
     if not user:
         raise HTTPException(401, "User not found or deactivated")
     return {**payload, "user": dict(user)}
