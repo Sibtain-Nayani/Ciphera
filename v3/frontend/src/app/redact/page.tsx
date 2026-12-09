@@ -150,7 +150,7 @@ export default function WorkspacePage() {
     const [newRuleColor,   setNewRuleColor]   = useState<import('@/store/documentStore').PresetColor>('#3B82F6');
     const mlScoringRef = useRef<boolean>(true);
     const fileInputRef = useRef<HTMLInputElement>(null);
-    const { ocrResult } = useCanvasStore();
+    const { ocrResult, shapes } = useCanvasStore();
     const { addAuditLog, incrementMetrics } = useSessionStore();
     const { addCustomRule, toggleCustomRule, removeCustomRule } = useDocumentStore();
 
@@ -194,27 +194,33 @@ export default function WorkspacePage() {
 
     useEffect(() => { sessionMapper.clear(); setHasReviewed(false); setApprovedIds(null); }, [rawText, fileType]);
 
-    // Filter backend entities locally by threshold to update UI immediately
+    // Filter backend entities locally by threshold AND active rule toggles to update UI immediately
     useEffect(() => {
         if (!backendEntities.length) {
             if (rawText) setTokens([{ id: 'text_all', type: 'text', value: rawText }]);
             else setTokens([]);
+            useCanvasStore.getState().setShapes([]);
             return;
         }
-        
-        const filteredEntities = backendEntities.filter(e => e.score >= threshold);
-        
-        import('@/lib/v3ApiClient').then(({ V3ApiClient }) => {
+
+        import('@/lib/v3ApiClient').then(({ V3ApiClient, mapBackendEntityToRuleType }) => {
+            const filteredEntities = backendEntities.filter(e => {
+                if (e.score < threshold) return false;
+                const mappedRule = mapBackendEntityToRuleType(e.entity_type) as RuleType;
+                const cfg = rules[mappedRule];
+                return cfg ? cfg.isActive : true;
+            });
+
             const newTokens = V3ApiClient.convertEntitiesToTokens(rawText, filteredEntities);
             setTokens(newTokens);
-            
+
             // Also update Canvas Shapes
             if (fileType === 'pdf' || fileType === 'image') {
                 const scale = fileType === 'pdf' ? 3.0 : 1.0;
                 const shapes = filteredEntities.filter(e => e.bbox && e.page_num === currentPage).map((e) => {
                     return {
                         id: e.id,
-                        ruleType: e.entity_type.toLowerCase() as RuleType,
+                        ruleType: mapBackendEntityToRuleType(e.entity_type) as RuleType,
                         type: 'blackout' as const,
                         x: e.bbox!.x0 * scale,
                         y: e.bbox!.y0 * scale,
@@ -225,10 +231,21 @@ export default function WorkspacePage() {
                 useCanvasStore.getState().setShapes(shapes);
             }
         });
-    }, [backendEntities, threshold, rawText, currentPage, fileType]);
+    }, [backendEntities, threshold, rules, rawText, currentPage, fileType]);
 
+    const isCanvasMode     = fileType === 'pdf' || fileType === 'image';
     const activeRulesCount = Object.values(rules).filter(r => r.isActive).length;
-    const totalMatches     = tokens.filter(t => t.type !== 'text').length;
+    const totalMatches     = isCanvasMode ? shapes.length : tokens.filter(t => t.type !== 'text').length;
+    const countByRuleType  = isCanvasMode
+        ? shapes.reduce((acc, s) => {
+            const key = s.ruleType || 'custom';
+            acc[key] = (acc[key] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>)
+        : tokens.reduce((acc, t) => {
+            if (t.type !== 'text') acc[t.type] = (acc[t.type] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>);
 
     const effectiveTokens = approvedIds
         ? tokens.map(t => t.type === 'text' || approvedIds.has(t.id) ? t : { ...t, type: 'text' as const })
@@ -463,7 +480,7 @@ export default function WorkspacePage() {
 
         setIsExporting(true);
         try {
-            const { V3ApiClient } = await import('@/lib/v3ApiClient');
+            const { V3ApiClient, mapBackendEntityToRuleType } = await import('@/lib/v3ApiClient');
             
             // 1. Sync human-reviewed shapes/entities to backend before redacting
             // For Canvas (PDF/Image), we map shapes back to RedactionEntity
@@ -482,8 +499,12 @@ export default function WorkspacePage() {
                     status: "accepted"
                 }));
 
-                // Retain entities from other pages
-                const otherPagesEntities = backendEntities.filter(e => e.page_num !== currentPage);
+                // Retain active entities from other pages
+                const otherPagesEntities = backendEntities.filter(e => {
+                    if (e.page_num === currentPage || e.score < threshold) return false;
+                    const mappedRule = mapBackendEntityToRuleType(e.entity_type) as RuleType;
+                    return rules[mappedRule] ? rules[mappedRule].isActive : true;
+                });
                 const finalEntities = [...otherPagesEntities, ...currentPageEntities];
 
                 await V3ApiClient.updateEntities(documentId, finalEntities);
@@ -616,7 +637,7 @@ export default function WorkspacePage() {
                 {RULE_GROUPS.map((group) => {
                     const groupRules    = group.rules;
                     const activeInGroup = groupRules.filter(r => rules[r.id]?.isActive).length;
-                    const matchInGroup  = groupRules.reduce((sum, r) => sum + tokens.filter(t => t.type === r.id).length, 0);
+                    const matchInGroup  = groupRules.reduce((sum, r) => sum + (countByRuleType[r.id] || 0), 0);
                     const isOpen        = openGroups[group.label] ?? true;
                     return (
                         <div key={group.label} className="rounded-xl border border-[#2A2A2A] overflow-hidden bg-[#181818]">
@@ -637,7 +658,7 @@ export default function WorkspacePage() {
                                     {groupRules.map((rule) => {
                                         const cfg = rules[rule.id]; if (!cfg) return null;
                                         const isActive   = cfg.isActive;
-                                        const matchCount = tokens.filter(t => t.type === rule.id).length;
+                                        const matchCount = countByRuleType[rule.id] || 0;
                                         return (
                                             <div key={rule.id} onClick={() => handleToggleRule(rule.id)}
                                                 className={`flex items-center justify-between px-2.5 py-2 rounded-lg transition-all duration-150 cursor-pointer select-none ${isActive ? 'bg-white/[0.04] hover:bg-white/[0.07]' : 'hover:bg-white/[0.03]'}`}>
@@ -670,7 +691,7 @@ export default function WorkspacePage() {
                         <div className="px-2 pb-2 space-y-0.5">
                             {customRules.length === 0 && !addRuleOpen && <p className="text-[11px] text-gray-600 text-center py-3 italic">No custom rules yet.</p>}
                             {customRules.map(rule => {
-                                const mc = tokens.filter(t => t.type === `custom_${rule.id}` || t.type === rule.id).length;
+                                const mc = (countByRuleType[`custom_${rule.id}`] || 0) + (countByRuleType[rule.id] || 0);
                                 return (
                                     <div key={rule.id} className={`flex items-center justify-between px-2.5 py-2 rounded-lg transition-all duration-150 group ${rule.isActive ? 'bg-white/[0.04]' : 'hover:bg-white/[0.03]'}`}>
                                         <div className="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" onClick={() => toggleCustomRule(rule.id)}>
@@ -819,7 +840,7 @@ export default function WorkspacePage() {
                 )}
                 <div className="bg-[#141414] border-b border-[#2A2A2A] px-4 py-1.5 flex items-center gap-3">
                     <div className="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap flex-1">
-                        {Object.entries(tokens.reduce((acc, t) => { if (t.type !== 'text') acc[t.type] = (acc[t.type] || 0) + 1; return acc; }, {} as Record<string, number>)).slice(0, 6).map(([type, count]) => {
+                        {Object.entries(countByRuleType).slice(0, 6).map(([type, count]) => {
                             const isCustom = type.startsWith('custom_');
                             const label    = isCustom ? (customRules.find(r => `custom_${r.id}` === type)?.label || 'Custom') : type;
                             const color    = isCustom ? (customRules.find(r => `custom_${r.id}` === type)?.color || '#8B5CF6') : (ENTITY_COLORS[type] || '#6B7280');

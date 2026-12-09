@@ -32,6 +32,38 @@ export interface JobStatusResponse {
     error_message: string | null;
 }
 
+const BACKEND_ENTITY_TO_RULE: Record<string, string> = {
+    EMAIL_ADDRESS:   'email',
+    PHONE_NUMBER:    'phone',
+    CREDIT_CARD:     'creditCard',
+    US_SSN:          'ssn',
+    PERSON:          'names',
+    DATE_TIME:       'date',
+    DATE_OF_BIRTH:   'dob',
+    URL:             'url',
+    IP_ADDRESS:      'ip',
+    AADHAAR_NUMBER:  'aadhaar',
+    IN_AADHAAR:      'aadhaar',
+    PAN_NUMBER:      'pan',
+    IN_PAN:          'pan',
+    PAN_CARD:        'pan',
+    GST_NUMBER:      'gst',
+    IFSC_CODE:       'ifsc',
+    VOTER_ID:        'voterId',
+    IN_VOTER_ID:     'voterId',
+    IN_PASSPORT:     'passport',
+    IN_VEHICLE_REG:  'vehicleReg',
+    UPI_ID:          'upi',
+    BANK_ACCOUNT:    'bankAccount',
+    DRIVING_LICENCE: 'drivingLicence',
+    PIN_CODE:        'pinCode',
+};
+
+export function mapBackendEntityToRuleType(entityType: string): string {
+    const upper = (entityType || '').toUpperCase();
+    return BACKEND_ENTITY_TO_RULE[upper] || entityType.toLowerCase();
+}
+
 export class V3ApiClient {
     /**
      * Upload a document for backend canonicalization and ml detection.
@@ -172,7 +204,7 @@ export class V3ApiClient {
             if (start >= cursor) {
                 tokens.push({
                     id: ent.id,
-                    type: ent.entity_type.toLowerCase(),
+                    type: mapBackendEntityToRuleType(ent.entity_type),
                     value: rawText.substring(start, end),
                     score: ent.score
                 });

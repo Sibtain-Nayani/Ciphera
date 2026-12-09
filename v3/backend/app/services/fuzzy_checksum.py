@@ -140,26 +140,38 @@ class FuzzyOCRChecksumValidator:
         if len(cleaned) != 10:
             return False, None, 0.0
 
+        # Never misclassify a modern Indian Voter ID (3 letters + 7 digits) as a PAN
+        if re.match(r'^[A-Z]{3}[0-9]{7}$', cleaned):
+            return False, None, 0.0
+
         # Exact regex check
         if re.match(r'^[A-Z]{5}[0-9]{4}[A-Z]$', cleaned):
             if cleaned[3] in VALID_PAN_4TH_CHARS:
                 return True, cleaned, 1.0
 
-        # Try repairing letter vs digit positions
+        # Try repairing letter vs digit positions (allow at most 1 OCR character confusion
+        # so 3-letter+7-digit Voter IDs or general alphanumeric codes are never forced into 5-4-1)
         # Positions 0..4: Letters
         # Positions 5..8: Digits
         # Position 9: Letter
         repaired = list(cleaned)
+        repairs = 0
         for i in range(5):
             if repaired[i].isdigit() and repaired[i] in _OCR_DIGIT_TO_CHAR:
                 repaired[i] = _OCR_DIGIT_TO_CHAR[repaired[i]][0]
+                repairs += 1
 
         for i in range(5, 9):
             if repaired[i] in _OCR_CHAR_TO_DIGIT:
                 repaired[i] = _OCR_CHAR_TO_DIGIT[repaired[i]]
+                repairs += 1
 
         if repaired[9].isdigit() and repaired[9] in _OCR_DIGIT_TO_CHAR:
             repaired[9] = _OCR_DIGIT_TO_CHAR[repaired[9]][0]
+            repairs += 1
+
+        if repairs > 1:
+            return False, None, 0.0
 
         rep_str = "".join(repaired)
         if re.match(r'^[A-Z]{5}[0-9]{4}[A-Z]$', rep_str) and rep_str[3] in VALID_PAN_4TH_CHARS:
