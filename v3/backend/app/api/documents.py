@@ -38,8 +38,9 @@ async def upload_document(
             from app.api.auth import _ensure_user_default_org
             user_personal_org = _ensure_user_default_org(current_user, db)
             user_org_ids.append(user_personal_org)
-            if org_id == "default-org":
-                org_id = user_personal_org
+
+        if org_id == "default-org":
+            org_id = user_org_ids[0]
 
         if org_id not in user_org_ids:
             raise HTTPException(status_code=403, detail="Not authorized to upload to this organization")

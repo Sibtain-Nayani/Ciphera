@@ -472,6 +472,48 @@ export default function WorkspacePage() {
     const exportSecureFile = async (formatOverride?: DocumentState['fileType'] | string) => {
         if (isGuest) { useUiStore.getState().addToast("Create a free account to export redacted files.", "info"); return; }
         const { fileType, fileName, documentId } = useDocumentStore.getState();
+
+        // Handle explicit PNG / JPG image export from the canvas
+        if ((formatOverride === 'png' || formatOverride === 'jpg') && (fileType === 'pdf' || fileType === 'image')) {
+            const { imageSrc, shapes } = useCanvasStore.getState();
+            if (!imageSrc) {
+                useUiStore.getState().addToast("No rendered page to export.", "error");
+                return;
+            }
+            setIsExporting(true);
+            try {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.src = imageSrc;
+                await new Promise<void>((resolve, reject) => {
+                    img.onload = () => resolve();
+                    img.onerror = () => reject(new Error('Failed to load page image'));
+                });
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth || img.width;
+                canvas.height = img.naturalHeight || img.height;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) throw new Error('Canvas 2D context unavailable');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#000000';
+                for (const s of shapes) {
+                    ctx.fillRect(s.x, s.y, s.width, s.height);
+                }
+                const mime = formatOverride === 'jpg' ? 'image/jpeg' : 'image/png';
+                const dataUrl = canvas.toDataURL(mime, 0.95);
+                const { exportVisualCanvas } = await import('@/lib/fileFormat');
+                await exportVisualCanvas(dataUrl, fileName, formatOverride);
+                useUiStore.getState().addToast(`Redacted ${formatOverride.toUpperCase()} downloaded.`, 'success');
+                return;
+            } catch (err: any) {
+                console.error("Image export failed:", err);
+                useUiStore.getState().addToast(err.message || "Export failed. Try again.", "error");
+                return;
+            } finally {
+                setIsExporting(false);
+                setExportProgress(null);
+            }
+        }
         
         if (!documentId) {
             useUiStore.getState().addToast("No active document. Please upload again.", "error");
