@@ -40,7 +40,7 @@ const LOADER_MSG: Record<LoaderStage, { title: string; sub: string }> = {
     idle:      { title: '',                      sub: '' },
     rendering: { title: 'Rendering PDF Pages…',  sub: 'Converting pages to high-res images' },
     ocr:       { title: 'Running OCR Pipeline…', sub: 'Extracting text with Tesseract WASM' },
-    analyzing: { title: 'Analyzing Document…',   sub: 'V3 multi-layer detection pipeline' },
+    analyzing: { title: 'Analyzing Document…',   sub: 'Multi-layer detection pipeline' },
     mapping:   { title: 'Mapping Redactions…',   sub: 'Placing overlays on canvas' },
     face:      { title: 'Detecting Faces…',      sub: 'Running OpenCV face detection' },
 };
@@ -48,43 +48,43 @@ const LOADER_MSG: Record<LoaderStage, { title: string; sub: string }> = {
 interface RuleMeta { id: RuleType; label: string; icon: React.ReactNode; color: string; }
 const RULE_GROUPS: { label: string; accent: string; icon: React.ReactNode; rules: RuleMeta[] }[] = [
     {
-        label: 'Identity & Contact', accent: '#3B82F6', icon: <User className="w-3.5 h-3.5" />,
+        label: 'Identity & Contact', accent: '#F8FAFC', icon: <User className="w-3.5 h-3.5" />,
         rules: [
-            { id: 'names',   label: 'Names (NLP)',   icon: <User className="w-3.5 h-3.5" />,     color: '#3B82F6' },
-            { id: 'email',   label: 'Email',         icon: <Mail className="w-3.5 h-3.5" />,     color: '#60A5FA' },
-            { id: 'phone',   label: 'Phone',         icon: <Phone className="w-3.5 h-3.5" />,    color: '#34D399' },
-            { id: 'dob',     label: 'Date of Birth', icon: <Calendar className="w-3.5 h-3.5" />, color: '#F87171' },
-            { id: 'date',    label: 'General Dates', icon: <Calendar className="w-3.5 h-3.5" />, color: '#94A3B8' },
+            { id: 'names',   label: 'Names (NLP)',   icon: <User className="w-3.5 h-3.5" />,     color: '#F8FAFC' },
+            { id: 'email',   label: 'Email',         icon: <Mail className="w-3.5 h-3.5" />,     color: '#F8FAFC' },
+            { id: 'phone',   label: 'Phone',         icon: <Phone className="w-3.5 h-3.5" />,    color: '#F8FAFC' },
+            { id: 'dob',     label: 'Date of Birth', icon: <Calendar className="w-3.5 h-3.5" />, color: '#F8FAFC' },
+            { id: 'date',    label: 'General Dates', icon: <Calendar className="w-3.5 h-3.5" />, color: '#F8FAFC' },
         ],
     },
     {
-        label: 'Financial', accent: '#F59E0B', icon: <CreditCard className="w-3.5 h-3.5" />,
+        label: 'Financial', accent: '#F8FAFC', icon: <CreditCard className="w-3.5 h-3.5" />,
         rules: [
-            { id: 'creditCard', label: 'Credit Card', icon: <CreditCard className="w-3.5 h-3.5" />, color: '#F59E0B' },
-            { id: 'ssn',        label: 'SSN / TIN',   icon: <Lock className="w-3.5 h-3.5" />,       color: '#F472B6' },
+            { id: 'creditCard', label: 'Credit Card', icon: <CreditCard className="w-3.5 h-3.5" />, color: '#F8FAFC' },
+            { id: 'ssn',        label: 'SSN / TIN',   icon: <Lock className="w-3.5 h-3.5" />,       color: '#F8FAFC' },
         ],
     },
     {
-        label: 'Indian PII', accent: '#F97316', icon: <Fingerprint className="w-3.5 h-3.5" />,
+        label: 'Indian PII', accent: '#F8FAFC', icon: <Fingerprint className="w-3.5 h-3.5" />,
         rules: [
-            { id: 'aadhaar',        label: 'Aadhaar',         icon: <Fingerprint className="w-3.5 h-3.5" />, color: '#F97316' },
-            { id: 'pan',            label: 'PAN',             icon: <BookKey className="w-3.5 h-3.5" />,     color: '#EAB308' },
-            { id: 'gst',            label: 'GST / GSTIN',     icon: <Building2 className="w-3.5 h-3.5" />,  color: '#2DD4BF' },
-            { id: 'ifsc',           label: 'IFSC Code',       icon: <Landmark className="w-3.5 h-3.5" />,   color: '#38BDF8' },
-            { id: 'voterId',        label: 'Voter ID',        icon: <Vote className="w-3.5 h-3.5" />,       color: '#EC4899' },
-            { id: 'passport',       label: 'Passport',        icon: <MapPin className="w-3.5 h-3.5" />,     color: '#818CF8' },
-            { id: 'vehicleReg',     label: 'Vehicle Reg',     icon: <Car className="w-3.5 h-3.5" />,        color: '#FB7185' },
-            { id: 'upi',            label: 'UPI ID',          icon: <Hash className="w-3.5 h-3.5" />,       color: '#A78BFA' },
-            { id: 'bankAccount',    label: 'Bank Account',    icon: <Landmark className="w-3.5 h-3.5" />,   color: '#34D399' },
-            { id: 'drivingLicence', label: 'Driving Licence', icon: <Car className="w-3.5 h-3.5" />,        color: '#F472B6' },
-            { id: 'pinCode',        label: 'PIN Code',        icon: <MapPin className="w-3.5 h-3.5" />,     color: '#60A5FA' },
+            { id: 'aadhaar',        label: 'Aadhaar',         icon: <Fingerprint className="w-3.5 h-3.5" />, color: '#F8FAFC' },
+            { id: 'pan',            label: 'PAN',             icon: <BookKey className="w-3.5 h-3.5" />,     color: '#F8FAFC' },
+            { id: 'gst',            label: 'GST / GSTIN',     icon: <Building2 className="w-3.5 h-3.5" />,  color: '#F8FAFC' },
+            { id: 'ifsc',           label: 'IFSC Code',       icon: <Landmark className="w-3.5 h-3.5" />,   color: '#F8FAFC' },
+            { id: 'voterId',        label: 'Voter ID',        icon: <Vote className="w-3.5 h-3.5" />,       color: '#F8FAFC' },
+            { id: 'passport',       label: 'Passport',        icon: <MapPin className="w-3.5 h-3.5" />,     color: '#F8FAFC' },
+            { id: 'vehicleReg',     label: 'Vehicle Reg',     icon: <Car className="w-3.5 h-3.5" />,        color: '#F8FAFC' },
+            { id: 'upi',            label: 'UPI ID',          icon: <Hash className="w-3.5 h-3.5" />,       color: '#F8FAFC' },
+            { id: 'bankAccount',    label: 'Bank Account',    icon: <Landmark className="w-3.5 h-3.5" />,   color: '#F8FAFC' },
+            { id: 'drivingLicence', label: 'Driving Licence', icon: <Car className="w-3.5 h-3.5" />,        color: '#F8FAFC' },
+            { id: 'pinCode',        label: 'PIN Code',        icon: <MapPin className="w-3.5 h-3.5" />,     color: '#F8FAFC' },
         ],
     },
     {
-        label: 'Network & System', accent: '#06B6D4', icon: <Globe className="w-3.5 h-3.5" />,
+        label: 'Network & System', accent: '#F8FAFC', icon: <Globe className="w-3.5 h-3.5" />,
         rules: [
-            { id: 'url', label: 'URLs',         icon: <Globe className="w-3.5 h-3.5" />,   color: '#06B6D4' },
-            { id: 'ip',  label: 'IP Addresses', icon: <Network className="w-3.5 h-3.5" />, color: '#A78BFA' },
+            { id: 'url', label: 'URLs',         icon: <Globe className="w-3.5 h-3.5" />,   color: '#F8FAFC' },
+            { id: 'ip',  label: 'IP Addresses', icon: <Network className="w-3.5 h-3.5" />, color: '#F8FAFC' },
         ],
     },
 ];
@@ -92,7 +92,7 @@ const RULE_GROUPS: { label: string; accent: string; icon: React.ReactNode; rules
 const ENTITY_COLORS: Record<string, string> = {
         email: '#60A5FA', phone: '#34D399', creditCard: '#F59E0B', ssn: '#F472B6',
         names: '#3B82F6', dob: '#F87171', date: '#94A3B8', url: '#06B6D4', ip: '#A78BFA',
-        aadhaar: '#F97316', pan: '#EAB308', gst: '#2DD4BF', ifsc: '#38BDF8',
+        aadhaar: '#F8FAFC', pan: '#EAB308', gst: '#2DD4BF', ifsc: '#F8FAFC',
         voterId: '#EC4899', passport: '#818CF8', vehicleReg: '#FB7185',
         upi: '#A78BFA', bankAccount: '#34D399', drivingLicence: '#F472B6', pinCode: '#60A5FA',
     };
@@ -139,7 +139,7 @@ export default function WorkspacePage() {
     const [splitView,       setSplitView]       = useState(false);
     // Banner shown when auto-classifier detects a document type
     const [classifierBanner, setClassifierBanner] = useState<string | null>(null);
-    const [languageBanner, setLanguageBanner] = useState<string | null>(null);
+    const [reviewRequired, setReviewRequired] = useState<string | null>(null);
     const [languageMode, setLanguageMode] = useState<'english'|'hindi'|'mixed'>('english');
 
     const [openGroups,     setOpenGroups]     = useState<Record<string, boolean>>(Object.fromEntries(RULE_GROUPS.map(g => [g.label, true])));
@@ -194,13 +194,42 @@ export default function WorkspacePage() {
 
     useEffect(() => { sessionMapper.clear(); setHasReviewed(false); setApprovedIds(null); }, [rawText, fileType]);
 
-    // Filter backend entities locally by threshold AND active rule toggles to update UI immediately
+    // Filter backend entities locally OR tokenize raw text / sample docs via backend
     useEffect(() => {
         if (!backendEntities.length) {
-            if (rawText) setTokens([{ id: 'text_all', type: 'text', value: rawText }]);
-            else setTokens([]);
-            useCanvasStore.getState().setShapes([]);
-            return;
+            if (fileType === 'pdf' || fileType === 'image') {
+                setTokens([]);
+                return;
+            }
+            if (!rawText.trim()) {
+                setTokens([]);
+                useCanvasStore.getState().setShapes([]);
+                return;
+            }
+            let cancelled = false;
+            const timer = setTimeout(async () => {
+                const res = await redactionEngine.tokenize(
+                    rawText,
+                    rules,
+                    customRules,
+                    threshold,
+                    false,
+                    mlScoringRef.current,
+                    fileName,
+                    languageMode,
+                );
+                if (cancelled) return;
+                setRedactionFailed(res.failed);
+                if (!res.failed && res.tokens.length > 0) {
+                    setTokens(res.tokens);
+                } else {
+                    setTokens([{ id: 'text_all', type: 'text', value: rawText }]);
+                }
+            }, 250);
+            return () => {
+                cancelled = true;
+                clearTimeout(timer);
+            };
         }
 
         import('@/lib/v3ApiClient').then(({ V3ApiClient, mapBackendEntityToRuleType }) => {
@@ -231,7 +260,7 @@ export default function WorkspacePage() {
                 useCanvasStore.getState().setShapes(shapes);
             }
         });
-    }, [backendEntities, threshold, rules, rawText, currentPage, fileType]);
+    }, [backendEntities, threshold, rules, customRules, rawText, currentPage, fileType, fileName, languageMode]);
 
     const isCanvasMode     = fileType === 'pdf' || fileType === 'image';
     const activeRulesCount = Object.values(rules).filter(r => r.isActive).length;
@@ -292,14 +321,6 @@ export default function WorkspacePage() {
         if (!res.ok) return;
         const data = await res.json();
         setLanguageMode(data.mode || 'english');
-        // data.mode will be 'hindi', 'mixed', or 'english'
-        if (data.mode === 'hindi') {
-            setLanguageBanner('LANGUAGE DETECTED: HINDI · Using hindi analysis pipeline');
-        } else if (data.mode === 'mixed') {
-            setLanguageBanner('LANGUAGE DETECTED: HINDI + ENGLISH · Using bilingual pipeline');
-        }
-        // english = no banner needed, that's the default
-        setTimeout(() => setLanguageBanner(null), 8000);
     } catch { /* language detection offline — no-op */ }
 };
 
@@ -347,6 +368,7 @@ export default function WorkspacePage() {
     const handleFileUpload = async (file: File) => {
         if (!file) return;
         setClassifierBanner(null);
+        setReviewRequired(null);
         
         // 1. Upload to backend
         let docId = '';
@@ -357,6 +379,10 @@ export default function WorkspacePage() {
             const uploadRes = await V3ApiClient.uploadDocument(file);
             docId = uploadRes.document_id;
             useDocumentStore.getState().setDocumentId(docId);
+
+            if ((uploadRes as any)?.status === 'review_required') {
+                setReviewRequired((uploadRes as any)?.reason || 'This document was flagged for manual review before export.');
+            }
 
             // Fetch canonical JSON to get raw text
             const canonical = await V3ApiClient.getCanonical(docId);
@@ -458,18 +484,25 @@ export default function WorkspacePage() {
         finally { setLoaderStage('idle'); }
     };
 
-    const buildRedactedText = (tokensToUse: Token[]) => tokensToUse.map(t => {
+    const buildRedactedText = (
+        tokensToUse: Token[],
+        overridesMap: Record<string, import('@/store/documentStore').RedactionAction> = actionOverrides,
+    ) => tokensToUse.map(t => {
         if (t.type === 'text') return t.value;
         const isBI   = t.type in rules;
         const cr     = customRules.find(r => `custom_${r.id}` === t.type || r.id === t.type);
         const active = isBI ? rules[t.type as RuleType]?.isActive : cr?.isActive;
         if (!active) return t.value;
-        const action = actionOverrides[t.id]
+        const action = overridesMap[t.id]
             || (isBI ? (rules[t.type as RuleType]?.action || 'replace') : (cr?.action || 'replace'));
         return redactionEngine.getRedactionReplacement(t.type, t.value, action, customRules);
     }).join('');
 
-    const exportSecureFile = async (formatOverride?: DocumentState['fileType'] | string) => {
+    const exportSecureFile = async (
+        formatOverride?: DocumentState['fileType'] | string,
+        approvedIdsOverride?: Set<string>,
+        actionOverridesOverride?: Record<string, import('@/store/documentStore').RedactionAction>,
+    ) => {
         if (isGuest) { useUiStore.getState().addToast("Create a free account to export redacted files.", "info"); return; }
         const { fileType, fileName, documentId } = useDocumentStore.getState();
 
@@ -515,6 +548,47 @@ export default function WorkspacePage() {
             }
         }
         
+        // Handle text-based documents (.txt, .csv, .json, .md, .docx, pasted text, samples)
+        if (fileType !== 'pdf' && fileType !== 'image') {
+            setIsExporting(true);
+            try {
+                const activeApproved = approvedIdsOverride ?? approvedIds;
+                const tokensForExport = activeApproved
+                    ? tokens.map(t => t.type === 'text' || activeApproved.has(t.id) ? t : { ...t, type: 'text' as const })
+                    : effectiveTokens;
+                const redactedText = buildRedactedText(tokensForExport, actionOverridesOverride ?? actionOverrides);
+                const allowed = ['txt', 'csv', 'json', 'md', 'docx', 'pdf'] as const;
+                const rawFmt = (formatOverride || fileType || 'txt').toString().toLowerCase();
+                const targetFormat = (allowed as readonly string[]).includes(rawFmt)
+                    ? (rawFmt as typeof allowed[number])
+                    : 'txt';
+                const { exportRedactedText } = await import('@/lib/fileFormat');
+                await exportRedactedText(redactedText, fileName || 'Workspace.txt', targetFormat);
+                useUiStore.getState().addToast(`Redacted ${targetFormat.toUpperCase()} downloaded.`, 'success');
+
+                const entitiesFound = effectiveTokens.filter(t => t.type !== 'text').length;
+                const rulesApplied = Array.from(new Set(effectiveTokens.filter(t => t.type !== 'text').map(t => t.type)));
+                addAuditLog({
+                    id: 'RUN-' + Math.floor(Math.random() * 10000),
+                    name: fileName || 'Workspace.txt',
+                    size: `${(redactedText.length / 1024).toFixed(1)} KB`,
+                    date: new Date().toLocaleString(),
+                    status: 'Completed' as const,
+                    entitiesDiscovered: entitiesFound,
+                    rulesApplied,
+                });
+                incrementMetrics(1, entitiesFound);
+                return;
+            } catch (err: any) {
+                console.error("Text export failed:", err);
+                useUiStore.getState().addToast(err.message || "Export failed. Try again.", "error");
+                return;
+            } finally {
+                setIsExporting(false);
+                setExportProgress(null);
+            }
+        }
+
         if (!documentId) {
             useUiStore.getState().addToast("No active document. Please upload again.", "error");
             return;
@@ -569,13 +643,21 @@ export default function WorkspacePage() {
             
             let pollCount = 0;
             while (!isComplete) {
+                if (pollCount >= 40) {
+                    throw new Error("Export timed out. Please check the worker status and try again.");
+                }
                 await new Promise(r => setTimeout(r, 1500));
                 pollCount++;
                 const jobStatus = await V3ApiClient.getJobStatus(job_id);
-                status = jobStatus.status;
-                if (status.toUpperCase() === 'COMPLETED') {
+                status = (jobStatus.status || '').toUpperCase();
+                if (status === 'COMPLETED') {
                     isComplete = true;
                     setExportProgress({ current: 100, total: 100, status: 'Zero-Trust Verification Passed! Downloading...' });
+                } else if (status === 'REVIEW_REQUIRED') {
+                    const reason = jobStatus.error_message || 'This document requires human review before export.';
+                    setReviewRequired(reason);
+                    useUiStore.getState().addToast(reason, 'warning');
+                    return;
                 } else if (status === 'FAILED') {
                     throw new Error(jobStatus.error_message || "Redaction & verification failed");
                 } else {
@@ -619,7 +701,8 @@ export default function WorkspacePage() {
         setApprovedIds(ids);
         setActionOverrides(overrides);
         setShowReviewModal(false);
-        await exportSecureFile();
+        setHasReviewed(true);
+        await exportSecureFile(undefined, ids, overrides);
     };
 
     const handleModalConfirm = async (selection: ExportPageSelection, format: string) => {
@@ -663,17 +746,17 @@ export default function WorkspacePage() {
 
     const configPanelContent = (
         <>
-            <div className="p-4 md:p-5 border-b border-[#2A2A2A] shrink-0 flex items-center justify-between">
+            <div className="p-4 md:p-5 border-b border-[rgba(248,250,252,0.08)] shrink-0 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                    <div className="p-1.5 rounded-lg bg-[#FFA500]/10 border border-[#FFA500]/20"><Shield className="w-4 h-4 text-[#FFA500]" /></div>
+                    <div className="p-1.5 rounded-lg bg-[rgba(248,250,252,0.08)] border border-[rgba(248,250,252,0.12)]"><Shield className="w-4 h-4 text-[#F8FAFC]" /></div>
                     <div>
-                        <h2 className="text-sm font-semibold text-white">Redaction Rules</h2>
-                        <p className="text-[10px] text-gray-500 font-mono mt-0.5">{activeRulesCount} active · {totalMatches} matches</p>
+                        <h2 className="text-sm font-semibold text-[#F8FAFC]">Redaction Rules</h2>
+                        <p className="text-[11px] text-[rgba(248,250,252,0.5)] mt-0.5">{activeRulesCount} active · {totalMatches} matches</p>
                     </div>
                 </div>
-                <button onClick={() => setIsDrawerOpen(false)} className="md:hidden p-1.5 text-gray-500 hover:text-white hover:bg-[#3B3B3B] rounded-lg transition-colors cursor-pointer"><X className="w-4 h-4" /></button>
+                <button onClick={() => setIsDrawerOpen(false)} className="md:hidden p-1.5 text-[rgba(248,250,252,0.6)] hover:text-white hover:bg-[#26344E] rounded-full transition-colors cursor-pointer"><X className="w-4 h-4" /></button>
             </div>
-            <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-2">
+            <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-2.5">
                 <TemplateSelector />
                 <ConfidenceSlider value={threshold} onChange={setThreshold} />
                 {RULE_GROUPS.map((group) => {
@@ -682,18 +765,18 @@ export default function WorkspacePage() {
                     const matchInGroup  = groupRules.reduce((sum, r) => sum + (countByRuleType[r.id] || 0), 0);
                     const isOpen        = openGroups[group.label] ?? true;
                     return (
-                        <div key={group.label} className="rounded-xl border border-[#2A2A2A] overflow-hidden bg-[#181818]">
+                        <div key={group.label} className="border-b border-[rgba(248,250,252,0.07)] pb-2">
                             <button onClick={() => setOpenGroups(prev => ({ ...prev, [group.label]: !isOpen }))}
-                                className="w-full flex items-center justify-between px-3.5 py-2.5 hover:bg-[#1E1E1E] transition-colors cursor-pointer group">
+                                className="w-full flex items-center justify-between px-2 py-2.5 hover:bg-[rgba(248,250,252,0.03)] rounded-lg transition-colors cursor-pointer group">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="p-1 rounded-md" style={{ backgroundColor: group.accent + '20', color: group.accent }}>{group.icon}</div>
-                                    <span className="text-xs font-semibold text-white tracking-wide uppercase" style={{ letterSpacing: '0.06em' }}>{group.label}</span>
+                                    <div className="p-1 rounded-md bg-[rgba(248,250,252,0.08)] text-[#F8FAFC]">{group.icon}</div>
+                                    <span className="text-xs font-semibold text-[#F8FAFC] tracking-wide uppercase" style={{ letterSpacing: '0.06em' }}>{group.label}</span>
                                     <div className="flex items-center gap-1">
-                                        <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold border" style={{ backgroundColor: group.accent + '15', color: group.accent, borderColor: group.accent + '30' }}>{activeInGroup}/{groupRules.length}</span>
-                                        {matchInGroup > 0 && <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/5 text-gray-400 border border-white/10">{matchInGroup}</span>}
+                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-medium border border-[rgba(248,250,252,0.16)] bg-[rgba(248,250,252,0.06)] text-[#F8FAFC]">{activeInGroup}/{groupRules.length}</span>
+                                        {matchInGroup > 0 && <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[rgba(248,250,252,0.12)] text-[#F8FAFC]">{matchInGroup}</span>}
                                     </div>
                                 </div>
-                                <ChevronDown className={`w-3.5 h-3.5 text-gray-600 group-hover:text-gray-400 transition-all duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                                <ChevronDown className={`w-3.5 h-3.5 text-[rgba(248,250,252,0.5)] group-hover:text-[#F8FAFC] transition-all duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                             </button>
                             <div className={`transition-all duration-200 ease-in-out overflow-hidden ${isOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}`}>
                                 <div className="px-2 pb-2 space-y-0.5">
@@ -703,14 +786,14 @@ export default function WorkspacePage() {
                                         const matchCount = countByRuleType[rule.id] || 0;
                                         return (
                                             <div key={rule.id} onClick={() => handleToggleRule(rule.id)}
-                                                className={`flex items-center justify-between px-2.5 py-2 rounded-lg transition-all duration-150 cursor-pointer select-none ${isActive ? 'bg-white/[0.04] hover:bg-white/[0.07]' : 'hover:bg-white/[0.03]'}`}>
+                                                className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-all duration-150 cursor-pointer select-none ${isActive ? 'bg-white/[0.05] hover:bg-white/[0.08]' : 'hover:bg-white/[0.03]'}`}>
                                                 <div className="flex items-center gap-2 min-w-0">
-                                                    <div className="shrink-0" style={{ color: isActive ? rule.color : '#4B5563' }}>{rule.icon}</div>
-                                                    <span className={`text-xs truncate ${isActive ? 'text-gray-200 font-medium' : 'text-gray-500'}`}>{rule.label}</span>
-                                                    {isActive && matchCount > 0 && <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold shrink-0" style={{ backgroundColor: rule.color + '25', color: rule.color }}>{matchCount}</span>}
+                                                    <div className="shrink-0" style={{ color: isActive ? '#F8FAFC' : 'rgba(248,250,252,0.35)' }}>{rule.icon}</div>
+                                                    <span className={`text-xs truncate ${isActive ? 'text-[#F8FAFC] font-medium' : 'text-[rgba(248,250,252,0.5)]'}`}>{rule.label}</span>
+                                                    {isActive && matchCount > 0 && <span className="px-1.5 py-0.5 rounded-full text-[9px] font-semibold shrink-0 bg-[rgba(248,250,252,0.12)] text-[#F8FAFC]">{matchCount}</span>}
                                                 </div>
-                                                <div className={`relative w-8 h-4 rounded-full transition-all duration-200 shrink-0 ml-2 ${isActive ? '' : 'bg-[#2A2A2A]'}`} style={isActive ? { backgroundColor: rule.color + 'CC' } : {}}>
-                                                    <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow-sm transition-all duration-200 ${isActive ? 'left-[18px]' : 'left-0.5'}`} />
+                                                <div className={`relative w-8 h-4 rounded-full transition-all duration-200 shrink-0 ml-2 ${isActive ? 'bg-[#F8FAFC]' : 'bg-[rgba(248,250,252,0.16)]'}`}>
+                                                    <div className={`absolute top-0.5 w-3 h-3 rounded-full shadow-sm transition-all duration-200 ${isActive ? 'left-[18px] bg-[#131A26]' : 'left-0.5 bg-[#F8FAFC]'}`} />
                                                 </div>
                                             </div>
                                         );
@@ -720,18 +803,18 @@ export default function WorkspacePage() {
                         </div>
                     );
                 })}
-                <div className="rounded-xl border border-[#2A2A2A] overflow-hidden bg-[#181818]">
-                    <button onClick={() => setCustomOpen(!customOpen)} className="w-full flex items-center justify-between px-3.5 py-2.5 hover:bg-[#1E1E1E] transition-colors cursor-pointer group">
+                <div className="border-b border-[rgba(248,250,252,0.07)] pb-2">
+                    <button onClick={() => setCustomOpen(!customOpen)} className="w-full flex items-center justify-between px-2 py-2.5 hover:bg-[rgba(248,250,252,0.03)] rounded-lg transition-colors cursor-pointer group">
                         <div className="flex items-center gap-2.5">
-                            <div className="p-1 rounded-md bg-[#8B5CF6]/15" style={{ color: '#8B5CF6' }}><Hash className="w-3.5 h-3.5" /></div>
-                            <span className="text-xs font-semibold text-white tracking-wide uppercase" style={{ letterSpacing: '0.06em' }}>Custom Regex</span>
-                            {customRules.length > 0 && <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold border bg-[#8B5CF6]/15 text-[#8B5CF6] border-[#8B5CF6]/30">{customRules.filter(r => r.isActive).length}/{customRules.length}</span>}
+                            <div className="p-1 rounded-md bg-[rgba(248,250,252,0.08)] text-[#F8FAFC]"><Hash className="w-3.5 h-3.5" /></div>
+                            <span className="text-xs font-semibold text-[#F8FAFC] tracking-wide uppercase" style={{ letterSpacing: '0.06em' }}>Custom Regex</span>
+                            {customRules.length > 0 && <span className="px-2 py-0.5 rounded-full text-[10px] font-medium border bg-[rgba(248,250,252,0.08)] text-[#F8FAFC] border-[rgba(248,250,252,0.16)]">{customRules.filter(r => r.isActive).length}/{customRules.length}</span>}
                         </div>
-                        <ChevronDown className={`w-3.5 h-3.5 text-gray-600 group-hover:text-gray-400 transition-all duration-200 ${customOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`w-3.5 h-3.5 text-[rgba(248,250,252,0.5)] group-hover:text-[#F8FAFC] transition-all duration-200 ${customOpen ? 'rotate-180' : ''}`} />
                     </button>
                     <div className={`transition-all duration-200 ease-in-out overflow-hidden ${customOpen ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}>
                         <div className="px-2 pb-2 space-y-0.5">
-                            {customRules.length === 0 && !addRuleOpen && <p className="text-[11px] text-gray-600 text-center py-3 italic">No custom rules yet.</p>}
+                            {customRules.length === 0 && !addRuleOpen && <p className="text-[11px] text-[rgba(248,250,252,0.55)] text-center py-3 italic">No custom rules yet.</p>}
                             {customRules.map(rule => {
                                 const mc = (countByRuleType[`custom_${rule.id}`] || 0) + (countByRuleType[rule.id] || 0);
                                 return (
@@ -743,98 +826,92 @@ export default function WorkspacePage() {
                                                     <span className={`text-xs truncate ${rule.isActive ? 'text-gray-200 font-medium' : 'text-gray-500'}`}>{rule.label}</span>
                                                     {rule.isActive && mc > 0 && <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold shrink-0" style={{ backgroundColor: rule.color + '25', color: rule.color }}>{mc}</span>}
                                                 </div>
-                                                <p className="text-[9px] text-gray-600 font-mono truncate">{rule.pattern}</p>
+                                                <p className="text-[9px] text-[rgba(248,250,252,0.55)] font-mono truncate">{rule.pattern}</p>
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-1.5 ml-2">
-                                            <div onClick={() => toggleCustomRule(rule.id)} className={`relative w-8 h-4 rounded-full transition-all duration-200 cursor-pointer ${rule.isActive ? '' : 'bg-[#2A2A2A]'}`} style={rule.isActive ? { backgroundColor: rule.color + 'CC' } : {}}>
+                                            <div onClick={() => toggleCustomRule(rule.id)} className={`relative w-8 h-4 rounded-full transition-all duration-200 cursor-pointer ${rule.isActive ? '' : 'bg-[rgba(248,250,252,0.12)]'}`} style={rule.isActive ? { backgroundColor: rule.color + 'CC' } : {}}>
                                                 <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow-sm transition-all duration-200 ${rule.isActive ? 'left-[18px]' : 'left-0.5'}`} />
                                             </div>
-                                            <button onClick={(e) => { e.stopPropagation(); removeCustomRule(rule.id); }} className="p-1 text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all cursor-pointer rounded"><X className="w-3 h-3" /></button>
+                                            <button onClick={(e) => { e.stopPropagation(); removeCustomRule(rule.id); }} className="p-1 text-[rgba(248,250,252,0.55)] hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all cursor-pointer rounded"><X className="w-3 h-3" /></button>
                                         </div>
                                     </div>
                                 );
                             })}
                             {addRuleOpen ? (
-                                <div className="mt-1 p-3 rounded-lg bg-[#1E1E1E] border border-[#3B3B3B] space-y-2.5">
-                                    <input type="text" placeholder="Rule name" value={newRuleLabel} onChange={e => setNewRuleLabel(e.target.value)} className="w-full px-3 py-2 bg-[#141414] border border-[#3B3B3B] text-xs text-white rounded-lg placeholder:text-gray-600 focus:border-[#FFA500]/50 focus:outline-none" />
-                                    <input type="text" placeholder="Regex pattern" value={newRulePattern} onChange={e => setNewRulePattern(e.target.value)} className="w-full px-3 py-2 bg-[#141414] border border-[#3B3B3B] text-xs text-white font-mono rounded-lg placeholder:text-gray-600 focus:border-[#FFA500]/50 focus:outline-none" />
-                                    <div className="flex items-center gap-1.5">{PRESET_COLORS_LIST.map(c => <button key={c} onClick={() => setNewRuleColor(c)} className={`w-5 h-5 rounded-full transition-all cursor-pointer ${newRuleColor === c ? 'ring-2 ring-white ring-offset-1 ring-offset-[#1E1E1E] scale-110' : 'opacity-50 hover:opacity-100'}`} style={{ backgroundColor: c }} />)}</div>
+                                <div className="mt-1 p-3 rounded-lg bg-[#26344E] border border-[#3B3B3B] space-y-2.5">
+                                    <input type="text" placeholder="Rule name" value={newRuleLabel} onChange={e => setNewRuleLabel(e.target.value)} className="w-full px-3 py-2 bg-[#192233] border border-[#3B3B3B] text-xs text-white rounded-lg placeholder:text-[rgba(248,250,252,0.55)] focus:border-[#F8FAFC]/50 focus:outline-none" />
+                                    <input type="text" placeholder="Regex pattern" value={newRulePattern} onChange={e => setNewRulePattern(e.target.value)} className="w-full px-3 py-2 bg-[#192233] border border-[#3B3B3B] text-xs text-white font-mono rounded-lg placeholder:text-[rgba(248,250,252,0.55)] focus:border-[#F8FAFC]/50 focus:outline-none" />
+                                    <div className="flex items-center gap-1.5">{PRESET_COLORS_LIST.map(c => <button key={c} onClick={() => setNewRuleColor(c)} className={`w-5 h-5 rounded-full transition-all cursor-pointer ${newRuleColor === c ? 'ring-2 ring-white ring-offset-1 ring-offset-[#26344E] scale-110' : 'opacity-50 hover:opacity-100'}`} style={{ backgroundColor: c }} />)}</div>
                                     <div className="flex gap-2">
-                                        <button onClick={handleAddRule} disabled={!newRuleLabel.trim() || !newRulePattern.trim()} className="flex-1 py-1.5 bg-[#FFA500] hover:bg-[#ffb733] text-black text-xs font-medium rounded-lg transition-colors disabled:opacity-40 cursor-pointer">Add Rule</button>
-                                        <button onClick={() => { setAddRuleOpen(false); setNewRuleLabel(''); setNewRulePattern(''); }} className="px-3 py-1.5 text-gray-400 hover:text-white bg-[#2A2A2A] text-xs rounded-lg transition-colors cursor-pointer">Cancel</button>
+                                        <button onClick={handleAddRule} disabled={!newRuleLabel.trim() || !newRulePattern.trim()} className="flex-1 py-1.5 bg-[#F8FAFC] hover:bg-[#E2E8F0] text-black text-xs font-medium rounded-lg transition-colors disabled:opacity-40 cursor-pointer">Add Rule</button>
+                                        <button onClick={() => { setAddRuleOpen(false); setNewRuleLabel(''); setNewRulePattern(''); }} className="px-3 py-1.5 text-gray-400 hover:text-white bg-[rgba(248,250,252,0.12)] text-xs rounded-lg transition-colors cursor-pointer">Cancel</button>
                                     </div>
                                 </div>
                             ) : (
-                                <button onClick={() => { setAddRuleOpen(true); setCustomOpen(true); }} className="w-full mt-1 py-2 flex items-center justify-center gap-1.5 text-xs text-gray-500 hover:text-white bg-[#141414] hover:bg-[#1E1E1E] border border-dashed border-[#2A2A2A] hover:border-[#FFA500]/40 rounded-lg transition-all cursor-pointer">
-                                    <span className="text-[#FFA500] text-base leading-none">+</span> Add Pattern
+                                <button onClick={() => { setAddRuleOpen(true); setCustomOpen(true); }} className="w-full mt-1 py-2 flex items-center justify-center gap-1.5 text-xs text-gray-500 hover:text-white bg-[#192233] hover:bg-[#26344E] border border-dashed border-[rgba(248,250,252,0.12)] hover:border-[#F8FAFC]/40 rounded-lg transition-all cursor-pointer">
+                                    <span className="text-[#F8FAFC] text-base leading-none">+</span> Add Pattern
                                 </button>
                             )}
                         </div>
                     </div>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-[#2A2A2A] bg-[#141414]">
-                    <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${redactionFailed ? 'bg-red-500' : 'bg-emerald-500 animate-pulse'}`} />
-                    <span className={`text-[10px] font-mono ${redactionFailed ? 'text-red-400' : 'text-gray-500'}`}>
-                        {redactionFailed ? 'ENGINE OFFLINE' : `ENGINE ACTIVE · V3 · ${activeRulesCount} rules`}
-                    </span>
                 </div>
             </div>
         </>
     );
 
     return (
-        <div className="w-full font-sans flex flex-col md:flex-row h-[calc(100vh-64px)] md:h-screen selection:bg-[#FFA500] selection:text-black relative">
-            <section className="w-full md:w-[62%] lg:w-[68%] flex flex-col border-r border-[#2A2A2A] h-full">
-                <header className="flex items-center justify-between px-4 py-3 bg-[#181818] border-b border-[#2A2A2A] shrink-0">
+        <div className="w-full font-sans flex flex-col md:flex-row h-[calc(100vh-64px)] md:h-screen bg-[#192233] selection:bg-[#F8FAFC] selection:text-[#131A26] relative">
+            <section className="w-full md:w-[62%] lg:w-[68%] flex flex-col h-full relative">
+                <header className="flex items-center justify-between px-6 py-3.5 bg-[#192233] border-b border-[rgba(248,250,252,0.08)] shrink-0">
                     <div className="flex items-center gap-3">
-                        <button className="p-1.5 -ml-1 text-gray-500 hover:text-white transition-colors rounded-lg hover:bg-[#2A2A2A] cursor-pointer"><ChevronLeft className="w-4 h-4" /></button>
+                        <button className="p-1.5 -ml-1 text-gray-500 hover:text-white transition-colors rounded-lg hover:bg-[rgba(248,250,252,0.12)] cursor-pointer"><ChevronLeft className="w-4 h-4" /></button>
                         <div>
                             <div className="flex items-center gap-2">
-                                <FileText className="w-3.5 h-3.5 text-[#FFA500]" />
+                                <FileText className="w-3.5 h-3.5 text-[#F8FAFC]" />
                                 <span className="text-sm font-medium text-white truncate max-w-[200px]">{fileName || 'Workspace.txt'}</span>
                             </div>
-                            <span className="text-[10px] font-mono text-gray-600 hidden md:block">{isCanvas ? 'Canvas Redaction Layer' : 'Live Editable Buffer'}</span>
+                            <span className="text-[10px] font-mono text-[rgba(248,250,252,0.55)] hidden md:block">{isCanvas ? 'Canvas Redaction Layer' : 'Live Editable Buffer'}</span>
                         </div>
                     </div>
                     <div className="flex items-center gap-1.5 md:gap-2">
                         <input type="file" accept=".txt,.csv,.json,.md,.docx,.pdf,.png,.jpg,.jpeg,.webp" className="hidden" ref={fileInputRef} onChange={(e) => { if (e.target.files?.length) handleFileUpload(e.target.files[0]); }} />
-                        <button onClick={handleClearWorkspace} className="p-2 text-gray-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all cursor-pointer"><Trash2 className="w-4 h-4" /></button>
-                        <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-1.5 text-gray-300 hover:text-white bg-[#252525] hover:bg-[#2A2A2A] px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border border-[#2A2A2A]">
+                        <button onClick={handleClearWorkspace} className="p-2 text-[rgba(248,250,252,0.55)] hover:text-red-400 hover:bg-red-500/10 rounded-full transition-all cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                        <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-1.5 text-[#F8FAFC] bg-[#192233] hover:bg-[#26344E] px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border border-[rgba(248,250,252,0.14)]">
                             <UploadCloud className="w-3.5 h-3.5" /><span className="hidden sm:inline">Load File</span>
                         </button>
                         {isCanvas && (
-                            <button onClick={handleFaceRedaction} className="flex items-center gap-1.5 text-gray-300 hover:text-white bg-[#252525] hover:bg-purple-500/15 border border-[#2A2A2A] hover:border-purple-500/30 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer" title="Auto-detect and redact faces">
-                                <ScanFace className="w-3.5 h-3.5 text-purple-400" /><span className="hidden sm:inline">Faces</span>
+                            <button onClick={handleFaceRedaction} className="flex items-center gap-1.5 text-[#F8FAFC] bg-[#192233] hover:bg-[#26344E] border border-[rgba(248,250,252,0.14)] px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer" title="Auto-detect and redact faces">
+                                <ScanFace className="w-3.5 h-3.5" /><span className="hidden sm:inline">Faces</span>
                             </button>
                         )}
                         <button onClick={() => setSplitView(v => !v)}
-                            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${splitView ? 'text-[#FFA500] bg-[#FFA500]/10 border-[#FFA500]/30' : 'text-gray-500 bg-[#252525] border-[#2A2A2A] hover:text-gray-300'}`}>
+                            className={`hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${splitView ? 'text-[#131A26] bg-[#F8FAFC] border-[#F8FAFC]' : 'text-[rgba(248,250,252,0.7)] bg-[#192233] border-[rgba(248,250,252,0.14)] hover:text-[#F8FAFC] hover:bg-[#26344E]'}`}>
                             <Columns2 className="w-3.5 h-3.5" /><span className="hidden sm:inline">{splitView ? 'Split ✓' : 'Split'}</span>
                         </button>
-                        <div className="w-px h-5 bg-[#2A2A2A] mx-1 hidden md:block" />
+                        <div className="w-px h-5 bg-[rgba(248,250,252,0.1)] mx-1 hidden md:block" />
                         <button onClick={() => setHasReviewed(!hasReviewed)}
-                            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${hasReviewed ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30' : 'text-gray-500 bg-[#252525] border-[#2A2A2A] hover:text-gray-300'}`}>
+                            className={`hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${hasReviewed ? 'text-[#F8FAFC] bg-[#F97316]/20 border-[#F97316]/50' : 'text-[rgba(248,250,252,0.75)] bg-[#192233] border-[rgba(248,250,252,0.16)] hover:text-[#F8FAFC] hover:bg-[#26344E]'}`}>
                             <CheckCircle2 className="w-3.5 h-3.5" /> Reviewed
                         </button>
                         <div className="relative group">
                             <button onClick={handleExportClick} disabled={redactionFailed || (!hasReviewed && !isGuest)}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                                     isGuest
-                                        ? 'bg-[#252525] text-gray-500 cursor-pointer border border-[#2A2A2A] hover:border-yellow-500/30 hover:text-yellow-400'
+                                        ? 'bg-[#F97316] hover:bg-[#EA580C] text-white cursor-pointer border border-[#F97316]'
                                         : redactionFailed || !hasReviewed
-                                            ? 'bg-[#252525] text-gray-600 cursor-not-allowed border border-[#2A2A2A]'
-                                            : 'bg-[#FFA500] hover:bg-[#ffb733] text-black cursor-pointer shadow-[0_0_12px_rgba(255,165,0,0.2)]'
+                                            ? 'bg-[#192233] text-[rgba(248,250,252,0.35)] cursor-not-allowed border border-[rgba(248,250,252,0.08)]'
+                                            : 'bg-[#F97316] hover:bg-[#EA580C] text-white cursor-pointer'
                                 }`}>
                                 <Download className="w-3.5 h-3.5" /><span className="hidden sm:inline">Export</span>
                                 {pdfPages.length > 1 && <Layers className="w-3 h-3 opacity-70" />}
                                 <ChevronDown className="w-3 h-3 opacity-60" />
                             </button>
-                            <div className="absolute top-full right-0 mt-1.5 w-28 bg-[#1E1E1E] border border-[#2A2A2A] rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 overflow-hidden p-1">
+                            <div className="absolute top-full right-0 mt-1.5 w-28 bg-[#1E293D] border border-[rgba(248,250,252,0.14)] rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 overflow-hidden p-1">
                                 {(isCanvas ? ['pdf','png','jpg'] as const : ['docx','pdf','txt','md','csv','json'] as const).map(fmt => (
                                     <button key={fmt} disabled={redactionFailed || !hasReviewed}
                                         onClick={(e) => { e.stopPropagation(); (fileType === 'pdf' && pdfPages.length > 1) ? setShowExportModal(true) : exportSecureFile(fmt as any); }}
-                                        className="block w-full text-left px-3 py-1.5 text-[11px] font-mono text-gray-400 hover:bg-[#2A2A2A] hover:text-white uppercase transition-colors disabled:opacity-40 rounded-lg">.{fmt}</button>
+                                        className="block w-full text-left px-3 py-1.5 text-[11px] font-mono text-[rgba(248,250,252,0.7)] hover:bg-[#26344E] hover:text-white uppercase transition-colors disabled:opacity-40 rounded-lg">.{fmt}</button>
                                 ))}
                             </div>
                         </div>
@@ -864,76 +941,75 @@ export default function WorkspacePage() {
                         <button onClick={() => setClassifierBanner(null)} className="text-blue-400/60 hover:text-blue-300 cursor-pointer ml-3"><X className="w-3 h-3" /></button>
                     </div>
                 )}
-                {languageBanner && (
-                    <div style={{
-                        position: 'fixed', top: '72px', left: '50%', transform: 'translateX(-50%)',
-                        zIndex: 200, background: '#080808',
-                        border: '1px solid rgba(245,196,0,0.4)',
-                        padding: '8px 20px',
-                        display: 'flex', alignItems: 'center', gap: '10px',
-                        boxShadow: '0 0 20px rgba(245,196,0,0.1)',
-                        animation: 'slideDown 0.3s ease',
-                    }}>
-                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#F5C400', boxShadow: '0 0 6px #F5C400' }} />
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F5C400' }}>
-                            {languageBanner}
-                        </span>
-                    </div>
-                )}
-                <div className="bg-[#141414] border-b border-[#2A2A2A] px-4 py-1.5 flex items-center gap-3">
+                <div className="bg-[#192233] border-b border-[rgba(248,250,252,0.12)] px-4 py-1.5 flex items-center gap-3">
                     <div className="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap flex-1">
                         {Object.entries(countByRuleType).slice(0, 6).map(([type, count]) => {
                             const isCustom = type.startsWith('custom_');
                             const label    = isCustom ? (customRules.find(r => `custom_${r.id}` === type)?.label || 'Custom') : type;
                             const color    = isCustom ? (customRules.find(r => `custom_${r.id}` === type)?.color || '#8B5CF6') : (ENTITY_COLORS[type] || '#6B7280');
                             return (
-                                <div key={type} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1E1E1E] border border-[#2A2A2A] shrink-0">
+                                <div key={type} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#26344E] border border-[rgba(248,250,252,0.12)] shrink-0">
                                     <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
                                     <span className="text-[10px] font-medium text-gray-400">{count} {label}</span>
                                 </div>
                             );
                         })}
-                        {totalMatches === 0 && <span className="text-[10px] text-gray-600 font-mono italic">No entities detected</span>}
+                        {totalMatches === 0 && <span className="text-[10px] text-[rgba(248,250,252,0.55)] font-mono italic">No entities detected</span>}
                         {approvedIds && <span className="text-[10px] text-emerald-400 font-mono border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded-full">{approvedIds.size} approved</span>}
                     </div>
                     {fileType === 'pdf' && pdfPages.length > 1 && (
-                        <div className="flex items-center gap-1.5 shrink-0 pl-3 border-l border-[#2A2A2A]">
-                            <Layers className="w-3 h-3 text-gray-600" />
+                        <div className="flex items-center gap-1.5 shrink-0 pl-3 border-l border-[rgba(248,250,252,0.12)]">
+                            <Layers className="w-3 h-3 text-[rgba(248,250,252,0.55)]" />
                             <button onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1} className="p-0.5 text-gray-500 hover:text-white disabled:opacity-30 cursor-pointer rounded"><ChevronLeft className="w-3.5 h-3.5" /></button>
                             <span className="text-[10px] font-mono text-gray-400 min-w-[40px] text-center">{currentPage}/{pdfPages.length}</span>
                             <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage === pdfPages.length} className="p-0.5 text-gray-500 hover:text-white disabled:opacity-30 cursor-pointer rounded"><ChevronRight className="w-3.5 h-3.5" /></button>
-                            {pdfPages.length <= 8 && <div className="flex gap-0.5 ml-1">{pdfPages.map((_, i) => <button key={i} onClick={() => goToPage(i + 1)} className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${currentPage === i + 1 ? 'bg-[#FFA500]' : 'bg-[#2A2A2A] hover:bg-gray-500'}`} />)}</div>}
+                            {pdfPages.length <= 8 && <div className="flex gap-0.5 ml-1">{pdfPages.map((_, i) => <button key={i} onClick={() => goToPage(i + 1)} className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${currentPage === i + 1 ? 'bg-[#F8FAFC]' : 'bg-[rgba(248,250,252,0.12)] hover:bg-gray-500'}`} />)}</div>}
                         </div>
                     )}
                 </div>
 
-                <div className={`flex-1 relative bg-[#1A1A1A] overflow-hidden transition-colors duration-300 ${isDragging ? 'bg-[#18181A]' : ''}`}
+                <div className={`flex-1 relative bg-[#192233] overflow-hidden transition-colors duration-300 ${isDragging ? 'bg-[#222F46]' : ''}`}
                     onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }} onDragLeave={() => setIsDragging(false)} onDrop={onDrop}>
                     {isDragging && (
-                        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md border-2 border-[#F5C400]/80 border-dashed m-4 rounded-3xl transition-all duration-300 shadow-[0_0_50px_rgba(245,196,0,0.15)] animate-pulse">
-                            <div className="absolute inset-0 bg-gradient-to-b from-[#F5C400]/5 to-transparent rounded-3xl pointer-events-none" />
+                        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md border-2 border-[#F8FAFC]/80 border-dashed m-4 rounded-3xl transition-all duration-300 shadow-[0_0_50px_rgba(248,250,252,0.15)] animate-pulse">
+                            <div className="absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/5 to-transparent rounded-3xl pointer-events-none" />
                             <div className="flex flex-col items-center gap-4 relative z-10">
-                                <div className="p-5 bg-[#F5C400]/10 rounded-full border border-[#F5C400]/20 shadow-[0_0_30px_rgba(245,196,0,0.2)]">
-                                    <UploadCloud className="w-12 h-12 text-[#F5C400] animate-bounce" />
+                                <div className="p-5 bg-[#F8FAFC]/10 rounded-full border border-[#F8FAFC]/20 shadow-[0_0_30px_rgba(248,250,252,0.2)]">
+                                    <UploadCloud className="w-12 h-12 text-[#F8FAFC] animate-bounce" />
                                 </div>
                                 <div className="text-center">
                                     <span className="text-xl font-bold text-white tracking-wide" style={{ fontFamily: '"Barlow", sans-serif' }}>Drop to Analyze</span>
-                                    <p className="text-sm text-[#F5C400]/80 mt-1" style={{ fontFamily: '"SF Pro Display", sans-serif' }}>Secure workspace ready</p>
+                                    <p className="text-sm text-[#F8FAFC]/80 mt-1" style={{ fontFamily: '"SF Pro Display", sans-serif' }}>Secure workspace ready</p>
                                 </div>
                             </div>
+                        </div>
+                    )}
+                    {reviewRequired && (
+                        <div className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between gap-3 px-5 py-2.5 bg-[#F97316]/15 border-b border-[#F97316]/35 backdrop-blur-sm">
+                            <div className="flex items-center gap-2.5">
+                                <AlertTriangle className="w-4 h-4 text-[#F97316] shrink-0" />
+                                <div>
+                                    <p className="text-xs font-semibold text-[#F8FAFC]">Review Required</p>
+                                    <p className="text-[11px] text-[rgba(248,250,252,0.7)]">{reviewRequired}</p>
+                                </div>
+                            </div>
+                            <button onClick={() => { setHasReviewed(true); setReviewRequired(null); }}
+                                className="rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold px-4 py-1.5 cursor-pointer transition-colors shrink-0">
+                                Mark Reviewed
+                            </button>
                         </div>
                     )}
                     {redactionFailed && (
                         <div className="absolute top-0 left-0 right-0 z-50 flex items-center gap-2.5 px-4 py-2.5 bg-red-900/30 border-b border-red-500/20">
                             <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
-                            <div><p className="text-xs font-semibold text-red-400">Engine Offline</p><p className="text-[10px] text-red-400/60">Backend unreachable at localhost:8000.</p></div>
+                            <div><p className="text-xs font-semibold text-red-400">Service Unavailable</p><p className="text-[10px] text-red-400/60">Could not reach the document processing server.</p></div>
                         </div>
                     )}
                     {isLoading && (
                         <div className="absolute inset-0 z-[60] flex flex-col items-center justify-center bg-black/70 backdrop-blur-sm">
                             <div className="relative">
-                                <div className="w-14 h-14 border-4 border-[#FFA500]/10 border-t-[#FFA500] rounded-full animate-spin" />
-                                <div className="absolute inset-0 flex items-center justify-center"><Activity className="w-5 h-5 text-[#FFA500]/60" /></div>
+                                <div className="w-14 h-14 border-4 border-[#F8FAFC]/10 border-t-[#F8FAFC] rounded-full animate-spin" />
+                                <div className="absolute inset-0 flex items-center justify-center"><Activity className="w-5 h-5 text-[#F8FAFC]/60" /></div>
                             </div>
                             <h2 className="text-base font-semibold text-white mt-5 tracking-wide">{loaderInfo.title}</h2>
                             <p className="text-xs text-gray-500 mt-1.5 font-mono">{loaderInfo.sub}</p>
@@ -943,21 +1019,21 @@ export default function WorkspacePage() {
                     {isCanvas && !splitView && <CanvasEngine />}
                     {isCanvas && splitView && (
                         <div className="flex h-full w-full">
-                            <div className="flex-1 flex flex-col border-r border-[#2A2A2A] overflow-hidden min-w-0">
-                                <div className="px-3 py-1.5 bg-[#111] border-b border-[#2A2A2A] shrink-0 flex items-center gap-2">
+                            <div className="flex-1 flex flex-col border-r border-[rgba(248,250,252,0.12)] overflow-hidden min-w-0">
+                                <div className="px-3 py-1.5 bg-[#111] border-b border-[rgba(248,250,252,0.12)] shrink-0 flex items-center gap-2">
                                     <div className="w-1.5 h-1.5 rounded-full bg-gray-500" /><span className="text-[10px] font-mono text-gray-500 uppercase tracking-wider">Original</span>
                                 </div>
                                 <div className="flex-1 overflow-hidden relative">
                                     {useCanvasStore.getState().imageSrc ? (
                                         <img src={useCanvasStore.getState().imageSrc!} alt="Original" className="w-full h-full object-contain" />
                                     ) : (
-                                        <div className="flex items-center justify-center h-full text-gray-700 text-sm">No document loaded</div>
+                                        <div className="flex items-center justify-center h-full text-[rgba(248,250,252,0.55)] text-sm">No document loaded</div>
                                     )}
                                 </div>
                             </div>
                             <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-                                <div className="px-3 py-1.5 bg-[#111] border-b border-[#2A2A2A] shrink-0 flex items-center gap-2">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-[#FFA500] animate-pulse" /><span className="text-[10px] font-mono text-[#FFA500] uppercase tracking-wider">Redacted</span>
+                                <div className="px-3 py-1.5 bg-[#111] border-b border-[rgba(248,250,252,0.12)] shrink-0 flex items-center gap-2">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#F8FAFC] animate-pulse" /><span className="text-[10px] font-mono text-[#F8FAFC] uppercase tracking-wider">Redacted</span>
                                 </div>
                                 <div className="flex-1 overflow-hidden"><CanvasEngine /></div>
                             </div>
@@ -968,12 +1044,12 @@ export default function WorkspacePage() {
                         <div className="w-full h-full overflow-y-auto">
                             <div className="relative w-full max-w-3xl mx-auto min-h-full">
                                 <div className="relative w-full p-6 md:p-10 pb-32">
-                                    <div className="font-mono text-[13px] leading-[1.8] break-words whitespace-pre-wrap pointer-events-none w-full min-h-[500px]">
+                                    <div className="font-mono text-[13px] leading-[1.8] text-[#E2E8F0] break-words whitespace-pre-wrap pointer-events-none w-full min-h-[500px]">
                                         {renderTokenStream(previewMode === 'redacted', effectiveTokens)}{'\n\n\n'}
                                     </div>
                                     {previewMode === 'original' && (
-                                        <textarea value={rawText} onChange={e => setRawText(e.target.value)}
-                                            className="absolute inset-6 md:inset-10 bottom-32 z-10 bg-transparent text-gray-400/60 font-mono text-[13px] leading-[1.8] resize-none outline-none border-0 p-0 m-0 focus:ring-0 whitespace-pre-wrap break-words overflow-hidden"
+                                        <textarea value={rawText} onChange={e => { setBackendEntities([]); setRawText(e.target.value); }}
+                                            className="absolute inset-6 md:inset-10 bottom-32 z-10 bg-transparent text-transparent caret-white font-mono text-[13px] leading-[1.8] resize-none outline-none border-0 p-0 m-0 focus:ring-0 whitespace-pre-wrap break-words overflow-hidden placeholder:text-[rgba(248,250,252,0.45)]"
                                             spellCheck={false} placeholder="Paste raw text here or drop a file…" />
                                     )}
                                 </div>
@@ -983,24 +1059,24 @@ export default function WorkspacePage() {
 
                     {isTextDoc && splitView && (
                         <div className="flex h-full w-full">
-                            <div className="flex-1 flex flex-col border-r border-[#2A2A2A] overflow-hidden min-w-0">
-                                <div className="px-3 py-1.5 bg-[#111] border-b border-[#2A2A2A] shrink-0 flex items-center gap-2">
+                            <div className="flex-1 flex flex-col border-r border-[rgba(248,250,252,0.12)] overflow-hidden min-w-0">
+                                <div className="px-3 py-1.5 bg-[#111] border-b border-[rgba(248,250,252,0.12)] shrink-0 flex items-center gap-2">
                                     <div className="w-1.5 h-1.5 rounded-full bg-gray-500" /><span className="text-[10px] font-mono text-gray-500 uppercase tracking-wider">Original</span>
                                 </div>
                                 <div className="flex-1 overflow-y-auto relative">
                                     <div className="p-5 pb-20 font-mono text-[13px] leading-[1.8] break-words whitespace-pre-wrap text-gray-300 min-h-full pointer-events-none select-none">
                                         {renderTokenStream(false, tokens)}{'\n\n\n'}
                                     </div>
-                                    <textarea value={rawText} onChange={e => setRawText(e.target.value)}
+                                    <textarea value={rawText} onChange={e => { setBackendEntities([]); setRawText(e.target.value); }}
                                         className="absolute inset-0 w-full h-full bg-transparent text-transparent caret-white font-mono text-[13px] leading-[1.8] resize-none outline-none border-0 p-5 pb-20 focus:ring-0 whitespace-pre-wrap break-words"
                                         spellCheck={false} placeholder="" />
                                 </div>
                             </div>
                             <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-                                <div className="px-3 py-1.5 bg-[#111] border-b border-[#2A2A2A] shrink-0 flex items-center justify-between">
+                                <div className="px-3 py-1.5 bg-[#111] border-b border-[rgba(248,250,252,0.12)] shrink-0 flex items-center justify-between">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-[#FFA500] animate-pulse" />
-                                        <span className="text-[10px] font-mono text-[#FFA500] uppercase tracking-wider">Redacted Preview</span>
+                                        <div className="w-1.5 h-1.5 rounded-full bg-[#F8FAFC] animate-pulse" />
+                                        <span className="text-[10px] font-mono text-[#F8FAFC] uppercase tracking-wider">Redacted Preview</span>
                                     </div>
                                     {approvedIds && <span className="text-[9px] text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">{approvedIds.size} approved</span>}
                                 </div>
@@ -1019,29 +1095,28 @@ export default function WorkspacePage() {
  
                 {/* Upload prompt */}
                 <div className="flex flex-col items-center gap-3 text-center">
-                    <div className="p-4 rounded-2xl bg-[#1E1E1E] border border-[#2A2A2A]">
-                        <UploadCloud className="w-8 h-8 text-gray-600" />
+                    <div className="p-4 rounded-2xl bg-[#26344E] border border-[rgba(248,250,252,0.12)]">
+                        <UploadCloud className="w-8 h-8 text-[rgba(248,250,252,0.55)]" />
                     </div>
                     <div>
                         <p className="text-sm text-gray-400 font-medium">Drop a file or click Load File</p>
-                        <p className="text-xs text-gray-600 mt-1 font-mono">PDF · DOCX · TXT · CSV · IMG</p>
+                        <p className="text-xs text-[rgba(248,250,252,0.55)] mt-1 font-mono">PDF · DOCX · TXT · CSV · IMG</p>
                     </div>
                 </div>
  
-                {/* Divider */}
-                <div className="flex items-center gap-3 w-full">
-                    <div className="flex-1 h-px bg-[#2A2A2A]" />
-                    <span className="text-[10px] font-mono text-gray-700 uppercase tracking-widest">or try a sample</span>
-                    <div className="flex-1 h-px bg-[#2A2A2A]" />
-                </div>
+                    <div className="flex items-center gap-3 w-full">
+                        <div className="flex-1 h-px bg-[rgba(248,250,252,0.12)]" />
+                        <span className="text-[11px] font-mono text-[rgba(248,250,252,0.55)] uppercase tracking-widest">or try a sample</span>
+                        <div className="flex-1 h-px bg-[rgba(248,250,252,0.12)]" />
+                    </div>
  
                 {/* Sample documents */}
-                <div className="w-full grid grid-cols-1 gap-2">
+                <div className="w-full divide-y divide-[rgba(248,250,252,0.07)] border-t border-b border-[rgba(248,250,252,0.07)]">
                     {[
                         {
                             label: "KYC Form",
                             desc:  "Name, Aadhaar, PAN, DOB, address",
-                            color: "#F97316",
+                            color: "#F8FAFC",
                             text:  `KYC VERIFICATION FORM
  
 Full Name: Rahul Sharma
@@ -1143,32 +1218,29 @@ For queries: vikram.singh@company.in | +91 8800991234`,
                         <button
                             key={sample.label}
                             onClick={() => {
+                                setBackendEntities([]);
                                 setRawText(sample.text);
                                 useDocumentStore.getState().setFileMetadata(
                                     `${sample.label.replace(/\s+/g, '_')}.${(sample as any).ext || 'txt'}`,
                                     ((sample as any).ext as any) || 'txt',
                                 );
                             }}
-                            className="w-full flex items-center gap-3 px-4 py-3 bg-[#181818] border border-[#2A2A2A] hover:border-[#FFA500]/40 hover:bg-[#1E1E1E] transition-all text-left group cursor-pointer rounded-lg"
+                            className="w-full flex items-center gap-3 px-2 py-3 hover:bg-[rgba(248,250,252,0.03)] transition-all text-left group cursor-pointer"
                         >
-                            <div className="w-2 h-2 rounded-full shrink-0 transition-all group-hover:scale-125"
-                                style={{ backgroundColor: sample.color }} />
                             <div className="flex-1 min-w-0">
-                                <div className="text-xs font-semibold text-gray-300 group-hover:text-white transition-colors">{sample.label}</div>
-                                <div className="text-[10px] text-gray-600 font-mono mt-0.5">{sample.desc}</div>
+                                <div className="text-xs font-semibold text-[#F8FAFC] transition-colors">{sample.label}</div>
+                                <div className="text-[11px] text-[rgba(248,250,252,0.5)] mt-0.5">{sample.desc}</div>
                             </div>
-                            <span className="text-[10px] font-mono text-gray-700 group-hover:text-[#FFA500] transition-colors shrink-0">Try →</span>
+                            <span className="text-xs text-[rgba(248,250,252,0.45)] group-hover:text-[#F8FAFC] transition-colors shrink-0">Try →</span>
                         </button>
                     ))}
                 </div>
  
                 {/* Keyboard shortcut hint */}
-                <div className="flex items-center gap-4 text-[10px] font-mono text-gray-700">
-                    <span><kbd className="px-1.5 py-0.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded text-[9px]">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded text-[9px]">L</kbd> toggle view</span>
-                    <span className="text-[#2A2A2A]">·</span>
-                    <span><kbd className="px-1.5 py-0.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded text-[9px]">R</kbd> redact flash</span>
-                    <span className="text-[#2A2A2A]">·</span>
-                    <span><kbd className="px-1.5 py-0.5 bg-[#1E1E1E] border border-[#2A2A2A] rounded text-[9px]">Ctrl+Shift+W</kbd> clear</span>
+                <div className="flex items-center gap-4 text-[11px] font-mono text-[rgba(248,250,252,0.6)]">
+                    <span><kbd className="px-2 py-0.5 bg-[#1E293D] border border-[rgba(248,250,252,0.22)] text-[#F8FAFC] rounded text-[10px]">Ctrl</kbd> + <kbd className="px-2 py-0.5 bg-[#1E293D] border border-[rgba(248,250,252,0.22)] text-[#F8FAFC] rounded text-[10px]">L</kbd> toggle view</span>
+                    <span className="text-[rgba(248,250,252,0.3)]">·</span>
+                    <span><kbd className="px-2 py-0.5 bg-[#1E293D] border border-[rgba(248,250,252,0.22)] text-[#F8FAFC] rounded text-[10px]">Ctrl+Shift+W</kbd> clear</span>
                 </div>
             </div>
         </div>
@@ -1177,44 +1249,39 @@ For queries: vikram.singh@company.in | +91 8800991234`,
 
                 {!splitView && (
                     <button onClick={() => setPreviewMode(previewMode === 'original' ? 'redacted' : 'original')}
-                        className="absolute bottom-[4.5rem] md:bottom-6 right-4 md:right-6 z-30 flex items-center gap-2 bg-[#181818] hover:bg-[#222] text-white px-4 py-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.7)] border border-[#2A2A2A] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group">
+                        className="absolute bottom-[4.5rem] md:bottom-6 right-4 md:right-6 z-30 flex items-center gap-2 bg-[#F8FAFC] hover:bg-white/90 text-[#131A26] px-5 py-2.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.45)] border border-[#F8FAFC] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group">
                         {previewMode === 'original'
-                            ? <><Shield className="w-4 h-4 text-[#FFA500]" /><span className="text-xs font-semibold">Lock Document</span></>
-                            : <><Eye className="w-4 h-4 text-gray-400 group-hover:text-white" /><span className="text-xs font-semibold">Edit Original</span></>
+                            ? <><Shield className="w-4 h-4 text-[#131A26]" /><span className="text-xs font-semibold">Lock Document</span></>
+                            : <><Eye className="w-4 h-4 text-[#131A26]" /><span className="text-xs font-semibold">Edit Original</span></>
                         }
                     </button>
                 )}
             </section>
 
-            <aside className="hidden md:flex md:w-[38%] lg:w-[32%] flex-col h-full bg-[#111111] border-l border-[#1E1E1E]">{configPanelContent}</aside>
+            <aside className="hidden md:flex md:w-[38%] lg:w-[32%] flex-col h-full bg-[#172030] border-l border-[rgba(248,250,252,0.08)]">{configPanelContent}</aside>
 
-            <button onClick={() => setIsDrawerOpen(true)} className="md:hidden fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center gap-2 py-3 bg-[#111]/95 backdrop-blur-md border-t border-[#1E1E1E] cursor-pointer" style={{ display: isDrawerOpen ? 'none' : undefined }}>
-                <ChevronUp className="w-4 h-4 text-[#FFA500] animate-bounce" /><span className="text-xs font-medium text-white">Rules</span>
-                {totalMatches > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[#FFA500]/20 text-[#FFA500] text-[9px] font-mono border border-[#FFA500]/30">{totalMatches}</span>}
+            <button onClick={() => setIsDrawerOpen(true)} className="md:hidden fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center gap-2 py-3 bg-[#161F30]/95 backdrop-blur-md border-t border-[rgba(248,250,252,0.1)] cursor-pointer" style={{ display: isDrawerOpen ? 'none' : undefined }}>
+                <ChevronUp className="w-4 h-4 text-[#F8FAFC] animate-bounce" /><span className="text-xs font-medium text-[#F8FAFC]">Rules</span>
+                {totalMatches > 0 && <span className="px-2 py-0.5 rounded-full bg-[rgba(248,250,252,0.14)] text-[#F8FAFC] text-[10px]">{totalMatches}</span>}
             </button>
             {isDrawerOpen && <div className="md:hidden fixed inset-0 z-40 bg-black/70" onClick={() => setIsDrawerOpen(false)} />}
-            <div className={`md:hidden fixed left-0 right-0 bottom-0 z-50 bg-[#111111] border-t border-[#1E1E1E] rounded-t-2xl flex flex-col shadow-2xl transition-transform duration-300 ${isDrawerOpen ? 'translate-y-0' : 'translate-y-full'}`} style={{ maxHeight: '85vh' }}>
-                <div className="flex justify-center pt-3 pb-1 shrink-0"><div className="w-8 h-1 rounded-full bg-[#2A2A2A]" /></div>
+            <div className={`md:hidden fixed left-0 right-0 bottom-0 z-50 bg-[#161F30] border-t border-[rgba(248,250,252,0.1)] rounded-t-2xl flex flex-col shadow-2xl transition-transform duration-300 ${isDrawerOpen ? 'translate-y-0' : 'translate-y-full'}`} style={{ maxHeight: '85vh' }}>
+                <div className="flex justify-center pt-3 pb-1 shrink-0"><div className="w-8 h-1 rounded-full bg-[rgba(248,250,252,0.12)]" /></div>
                 {configPanelContent}
             </div>
 
             <ExportModal isOpen={showExportModal} totalPages={pdfPages.length || 1} currentPage={currentPage} onConfirm={handleModalConfirm} onCancel={() => { if (!isExporting) setShowExportModal(false); }} isExporting={isExporting} />
-            <EntityReviewModal isOpen={showReviewModal} tokens={tokens} onConfirm={(ids, overrides) => {
-                setApprovedIds(ids);
-                setActionOverrides(overrides || {});
-                setShowReviewModal(false);
-                setHasReviewed(true);
-            }} onCancel={() => setShowReviewModal(false)} />
+            <EntityReviewModal isOpen={showReviewModal} tokens={tokens} onConfirm={handleReviewConfirm} onCancel={() => setShowReviewModal(false)} />
             {isExporting && exportProgress && (
                 <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 backdrop-blur-sm pointer-events-none">
-                    <div className="bg-[#1A1A1A] border border-[#2A2A2A] rounded-2xl px-8 py-6 flex flex-col items-center gap-4 min-w-[280px]">
-                        <div className="w-10 h-10 border-4 border-[#FFA500]/20 border-t-[#FFA500] rounded-full animate-spin" />
+                    <div className="bg-[#192233] border border-[rgba(248,250,252,0.12)] rounded-2xl px-8 py-6 flex flex-col items-center gap-4 min-w-[280px]">
+                        <div className="w-10 h-10 border-4 border-[#F8FAFC]/20 border-t-[#F8FAFC] rounded-full animate-spin" />
                         <div className="text-center">
                             <p className="text-sm font-semibold text-white">{exportProgress.status}</p>
                             {exportProgress.total === 100 ? <p className="text-[11px] text-gray-500 mt-1 font-mono">{exportProgress.current}%</p> : <p className="text-[11px] text-gray-500 mt-1 font-mono">{exportProgress.current} / {exportProgress.total} pages</p>}
                         </div>
-                        <div className="w-full h-1.5 bg-[#2A2A2A] rounded-full overflow-hidden">
-                            <div className="h-full bg-[#FFA500] rounded-full transition-all duration-300" style={{ width: `${(exportProgress.current / exportProgress.total) * 100}%` }} />
+                        <div className="w-full h-1.5 bg-[rgba(248,250,252,0.12)] rounded-full overflow-hidden">
+                            <div className="h-full bg-[#F8FAFC] rounded-full transition-all duration-300" style={{ width: `${(exportProgress.current / exportProgress.total) * 100}%` }} />
                         </div>
                     </div>
                 </div>

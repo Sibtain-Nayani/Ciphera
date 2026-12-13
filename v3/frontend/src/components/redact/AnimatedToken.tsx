@@ -25,7 +25,7 @@ export function AnimatedToken({ token, isRedacted, action, accentColor, actionOv
     const [isScrambling,  setIsScrambling]  = useState(false);
     const [showTooltip,   setShowTooltip]   = useState(false);
 
-    const color    = accentColor || '#FFA500';
+    const color    = accentColor || '#F8FAFC';
     const isHindi  = token.language === 'hi';
     const score    = token.score ?? 0;
     const scoreStr = `${(score * 100).toFixed(0)}%`;
@@ -69,8 +69,8 @@ export function AnimatedToken({ token, isRedacted, action, accentColor, actionOv
                 className="inline font-mono rounded-sm cursor-default"
                 style={
                     isRedacted
-                        ? { backgroundColor: color, color: '#1E1E1E', fontWeight: 500, boxShadow: `0 0 5px ${color}66` }
-                        : { backgroundColor: `${color}40`, color: 'transparent' }
+                        ? { backgroundColor: color, color: '#131A26', fontWeight: 600, padding: '1px 4px' }
+                        : { backgroundColor: `${color}22`, color: '#F8FAFC', padding: '1px 3px' }
                 }
                 initial={false}
                 animate={{ opacity: 1, scale: 1 }}
@@ -136,7 +136,7 @@ export function AnimatedToken({ token, isRedacted, action, accentColor, actionOv
                                 display:      'block',
                                 height:       '100%',
                                 width:        `${score * 100}%`,
-                                background:   score >= 0.85 ? '#22c55e' : score >= 0.65 ? '#FFA500' : '#ef4444',
+                                background:   score >= 0.85 ? '#22c55e' : score >= 0.65 ? '#F8FAFC' : '#ef4444',
                                 borderRadius: '2px',
                                 transition:   'width 0.3s',
                             }} />
@@ -144,7 +144,7 @@ export function AnimatedToken({ token, isRedacted, action, accentColor, actionOv
                         <span style={{
                             fontFamily:    'Courier New, monospace',
                             fontSize:      '9px',
-                            color:         score >= 0.85 ? '#22c55e' : score >= 0.65 ? '#FFA500' : '#ef4444',
+                            color:         score >= 0.85 ? '#22c55e' : score >= 0.65 ? '#F8FAFC' : '#ef4444',
                             fontWeight:    700,
                         }}>{scoreStr}</span>
                     </span>
@@ -195,7 +195,7 @@ export function AnimatedToken({ token, isRedacted, action, accentColor, actionOv
 
 export function PlainTextToken({ token, isRedacted }: { token: Token; isRedacted: boolean }) {
     return (
-        <span className={isRedacted ? "text-gray-400" : "text-transparent"}>
+        <span className={isRedacted ? "text-[#CBD5E1]" : "text-[#E2E8F0]"}>
             {token.value}
         </span>
     );

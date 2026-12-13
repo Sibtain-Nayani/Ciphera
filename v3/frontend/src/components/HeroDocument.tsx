@@ -137,21 +137,21 @@ function EngineLogsConsole({ progress }: { progress: number }) {
     textRendering: 'optimizeLegibility',
   };
 
-  let activePhaseText = 'AWAITING DECLASSIFICATION';
-  let activePhaseColor = 'rgba(255,255,255,0.4)';
+  let activePhaseText = 'Ready to Inspect';
+  let activePhaseColor = 'rgba(248,250,252,0.75)';
   
   if (progress >= 0.85) {
-    activePhaseText = 'EXPORT INTEGRITY SECURED';
+    activePhaseText = 'Verification Passed';
     activePhaseColor = '#34d399';
   } else if (progress >= 0.70) {
-    activePhaseText = 'SYNTHETIC DE-IDENTIFICATION';
-    activePhaseColor = '#60a5fa';
+    activePhaseText = 'Masking Applied';
+    activePhaseColor = '#e2e8f0';
   } else if (progress >= 0.45) {
-    activePhaseText = 'DEEP SCANS & ENSEMBLE VOTING';
+    activePhaseText = 'Verifying Entities';
     activePhaseColor = '#f59e0b';
   } else if (progress >= 0.16) {
-    activePhaseText = 'PII SEGMENTATION ACTIVE';
-    activePhaseColor = '#34d399';
+    activePhaseText = 'Scanning Document';
+    activePhaseColor = '#e2e8f0';
   }
 
   return (
@@ -175,7 +175,7 @@ function EngineLogsConsole({ progress }: { progress: number }) {
           marginBottom: '4px',
           ...textSharpness,
         }}>
-          // AI ENGINE DECLASSIFICATION CORE
+          Entity Detection
         </div>
         <div style={{
           fontFamily: "'IBM Plex Mono', monospace",
@@ -240,25 +240,25 @@ function EngineLogsConsole({ progress }: { progress: number }) {
         flexDirection: 'column',
         gap: '6px',
       }}>
-        <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '8px', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '4px', marginBottom: '4px' }}>
-          TERMINAL CORE SHIELD v3.0
+        <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '9px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '5px', marginBottom: '4px' }}>
+          Detected Fields
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {DOC_LINES.map((line, i) => {
             const phase = getLinePhase(i, progress);
             let logText = ``;
-            let logColor = 'rgba(255,255,255,0.15)';
+            let logColor = 'rgba(255,255,255,0.45)';
 
             if (phase === 'idle') {
-              logText = `[WAIT] ${line.type} scanner queued...`;
+              logText = `${line.type}: Ready`;
             } else if (phase === 'scanning') {
-              logText = `[SCAN] Checking token: ${line.type}...`;
-              logColor = 'rgba(255, 255, 255, 0.7)';
+              logText = `Scanning ${line.type}...`;
+              logColor = 'rgba(255, 255, 255, 0.85)';
             } else if (phase === 'found') {
-              logText = `[WARN] Match detected for ${line.type}!`;
+              logText = `Detected ${line.type}`;
               logColor = '#f59e0b';
             } else if (phase === 'redacted') {
-              logText = `[OK] ${line.type} secure redaction applied`;
+              logText = `Redacted ${line.type}`;
               logColor = '#34d399';
             }
 
@@ -305,40 +305,23 @@ export default function HeroDocument({ scrollProgress }: { scrollProgress: numbe
     }
   }, [])
 
-  // 1. Blueprint wireframe bezel opacity based on initial scrolls
-  let wireframeOpacity = 0;
-  if (scrollProgress < 0.04) {
-    wireframeOpacity = scrollProgress / 0.04;
-  } else if (scrollProgress < 0.08) {
-    wireframeOpacity = 1;
-  } else if (scrollProgress < 0.12) {
-    wireframeOpacity = 1 - (scrollProgress - 0.08) / 0.04;
-  }
+  const wireframeOpacity = 0;
+  const techLabelsOpacity = 0;
+  const revealProgress = 1;
+  const revealPercent = 50;
+  const premiumBezelOpacity = 1;
+  const scale = 1;
+  const fadeIn = 1;
 
-  // Corner tech blueprint labels opacity
-  const techLabelsOpacity = 1 - Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.04));
-
-  // 2. Holographic laser reveal logic
-  const revealProgress = Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.06));
-  const revealPercent = revealProgress * 50; // 0% (fully closed center line) to 50% (fully open)
-
-  // Bezel premium metallic device opacity (bootup fade-in)
-  const premiumBezelOpacity = Math.min(1, Math.max(0, (scrollProgress - 0.06) / 0.06));
-
-  // Bezel visual scale (starts slightly smaller, pops into place smoothly)
-  const scale = 0.95 + Math.min(0.05, (scrollProgress / 0.10) * 0.05);
-  const fadeIn = Math.min(1, scrollProgress / 0.04);
-
-  // 3. Secure boot degaussing ripple animation
-  const rippleActive = scrollProgress >= 0.10 && scrollProgress <= 0.14;
-  const rippleProgress = rippleActive ? (scrollProgress - 0.10) / 0.04 : 0;
-  const rippleScale = 0.5 + rippleProgress * 2.5;
-  const rippleOpacity = 1 - rippleProgress;
+  const rippleActive = false;
+  const rippleProgress = 0;
+  const rippleScale = 1;
+  const rippleOpacity = 0;
 
   // 4. Scanner laser coordinates mapping for right side declassification preview
   const activeProgress = Math.min(1, Math.max(0, (scrollProgress - 0.16) / 0.74));
   const laserTop = 12 + activeProgress * 76;
-  const isScanningActive = scrollProgress >= 0.14 && scrollProgress <= 0.93;
+  const isScanningActive = false;
 
   const textSharpness: React.CSSProperties = {
     WebkitFontSmoothing: 'antialiased',
@@ -528,41 +511,24 @@ export default function HeroDocument({ scrollProgress }: { scrollProgress: numbe
                 marginBottom: 'clamp(10px, 1.2vw, 18px)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{
-                    width: '6px', height: '6px', borderRadius: '50%',
-                    background: '#34d399',
-                    boxShadow: '0 0 6px rgba(52,211,153,0.5)',
-                  }} />
                   <span style={{
                     fontFamily: "'Barlow Condensed', sans-serif",
                     fontWeight: 700,
                     fontSize: 'clamp(10px, 0.9vw, 14px)',
                     letterSpacing: '0.12em',
-                    color: 'rgba(255,255,255,0.85)',
+                    color: 'rgba(255,255,255,0.9)',
                     textTransform: 'uppercase',
                     ...textSharpness,
                   }}>Ciphera</span>
-                  <span style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 'clamp(7px, 0.55vw, 9px)',
-                    color: 'rgba(255,255,255,0.3)',
-                    letterSpacing: '0.1em',
-                    ...textSharpness,
-                  }}>v3.0</span>
                 </div>
                 <div style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
                   <span style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 'clamp(6px, 0.5vw, 8px)',
-                    color: '#34d399',
+                    fontSize: 'clamp(7px, 0.55vw, 9px)',
+                    color: 'rgba(248,250,252,0.55)',
                     letterSpacing: '0.08em',
                     ...textSharpness,
-                  }}>● PROCESSING CORE</span>
-                  <div style={{ display: 'flex', gap: '4px', marginLeft: '8px' }}>
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ff5f56', opacity: 0.8 }} />
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ffbd2e', opacity: 0.8 }} />
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#27c93f', opacity: 0.8 }} />
-                  </div>
+                  }}>Active</span>
                 </div>
               </div>
 
@@ -604,15 +570,15 @@ export default function HeroDocument({ scrollProgress }: { scrollProgress: numbe
                       letterSpacing: '0.05em',
                       ...textSharpness,
                     }}>
-                      DOC: employee_records.pdf
+                      employee_records.pdf
                     </span>
                     <span style={{
                       fontFamily: "'IBM Plex Mono', monospace",
                       fontSize: '9px',
-                      color: 'rgba(255,255,255,0.3)',
+                      color: 'rgba(255,255,255,0.45)',
                       ...textSharpness,
                     }}>
-                      CONFIDENTIAL · CLASSIFIED
+                      Protected Record
                     </span>
                   </div>
 

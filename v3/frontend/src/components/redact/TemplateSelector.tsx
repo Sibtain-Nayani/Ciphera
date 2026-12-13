@@ -72,33 +72,33 @@ export const TemplateSelector: React.FC = () => {
             {/* Trigger button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#2A2A2A] bg-[#181818] hover:bg-[#1E1E1E] transition-colors cursor-pointer group"
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl border border-[rgba(248,250,252,0.1)] bg-[#1E293D] hover:bg-[#26344E] transition-colors cursor-pointer group"
             >
                 <div className="flex items-center gap-2">
-                    <div className="p-1 rounded-md bg-[#FFA500]/10 border border-[#FFA500]/20">
-                        <Layers className="w-3.5 h-3.5 text-[#FFA500]" />
+                    <div className="p-1.5 rounded-lg bg-[rgba(248,250,252,0.08)] border border-[rgba(248,250,252,0.12)]">
+                        <Layers className="w-3.5 h-3.5 text-[#F8FAFC]" />
                     </div>
                     <div className="text-left">
-                        <p className="text-xs font-semibold text-white">
+                        <p className="text-xs font-semibold text-[#F8FAFC]">
                             {appliedTemplate ? appliedTemplate.name : 'Redaction Template'}
                         </p>
-                        <p className="text-[9px] text-gray-500 mt-0.5">
+                        <p className="text-[10px] text-[rgba(248,250,252,0.5)] mt-0.5">
                             {appliedTemplate ? appliedTemplate.description.slice(0, 40) + '…' : 'Apply a preset rule configuration'}
                         </p>
                     </div>
                 </div>
-                <ChevronDown className={`w-3.5 h-3.5 text-gray-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-[rgba(248,250,252,0.5)] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {/* Dropdown */}
             {isOpen && (
-                <div className="mt-1.5 rounded-xl border border-[#2A2A2A] bg-[#141414] overflow-hidden shadow-2xl">
+                <div className="mt-1.5 rounded-2xl border border-[rgba(248,250,252,0.12)] bg-[#192233] overflow-hidden shadow-2xl">
 
                     {/* Template list */}
                     <div className="max-h-[280px] overflow-y-auto p-1.5 space-y-0.5">
                         {allTemplates.map(template => (
                             <div key={template.id}
-                                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer transition-all group/item ${appliedId === template.id ? 'bg-[#FFA500]/10 border border-[#FFA500]/20' : 'hover:bg-[#1E1E1E]'}`}
+                                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer transition-all group/item ${appliedId === template.id ? 'bg-[#F8FAFC]/10 border border-[#F8FAFC]/20' : 'hover:bg-[#1E1E1E]'}`}
                                 onClick={() => applyTemplate(template)}
                             >
                                 <span className="text-base shrink-0">{template.icon}</span>
@@ -106,10 +106,10 @@ export const TemplateSelector: React.FC = () => {
                                     <div className="flex items-center gap-1.5">
                                         <p className="text-xs font-semibold text-white truncate">{template.name}</p>
                                         {template.isBuiltIn && (
-                                            <span className="text-[8px] px-1 py-0.5 rounded bg-[#FFA500]/10 text-[#FFA500] border border-[#FFA500]/20 font-mono shrink-0">BUILT-IN</span>
+                                            <span className="text-[8px] px-1 py-0.5 rounded bg-[#F8FAFC]/10 text-[#F8FAFC] border border-[#F8FAFC]/20 font-mono shrink-0">BUILT-IN</span>
                                         )}
                                         {appliedId === template.id && (
-                                            <Check className="w-3 h-3 text-[#FFA500] shrink-0" />
+                                            <Check className="w-3 h-3 text-[#F8FAFC] shrink-0" />
                                         )}
                                     </div>
                                     <p className="text-[9px] text-gray-500 truncate mt-0.5">{template.description}</p>
@@ -119,7 +119,7 @@ export const TemplateSelector: React.FC = () => {
                                 {!template.isBuiltIn && (
                                     <button
                                         onClick={(e) => { e.stopPropagation(); deleteTemplate(template.id); if (appliedId === template.id) setAppliedId(null); }}
-                                        className="p-1 text-gray-600 hover:text-red-400 opacity-0 group-hover/item:opacity-100 transition-all rounded cursor-pointer shrink-0"
+                                        className="p-1 text-[rgba(248,250,252,0.55)] hover:text-red-400 opacity-0 group-hover/item:opacity-100 transition-all rounded cursor-pointer shrink-0"
                                     >
                                         <Trash2 className="w-3 h-3" />
                                     </button>
@@ -136,7 +136,7 @@ export const TemplateSelector: React.FC = () => {
                                 <div className="flex gap-1.5 flex-wrap">
                                     {ICONS.map(icon => (
                                         <button key={icon} onClick={() => setSaveIcon(icon)}
-                                            className={`w-7 h-7 rounded-lg text-base flex items-center justify-center transition-all cursor-pointer ${saveIcon === icon ? 'bg-[#FFA500]/20 ring-1 ring-[#FFA500]' : 'hover:bg-[#2A2A2A]'}`}>
+                                            className={`w-7 h-7 rounded-lg text-base flex items-center justify-center transition-all cursor-pointer ${saveIcon === icon ? 'bg-[#F8FAFC]/20 ring-1 ring-[#F8FAFC]' : 'hover:bg-[#2A2A2A]'}`}>
                                             {icon}
                                         </button>
                                     ))}
@@ -144,16 +144,16 @@ export const TemplateSelector: React.FC = () => {
                                 <input
                                     type="text" placeholder="Template name" value={saveName}
                                     onChange={e => setSaveName(e.target.value)}
-                                    className="w-full px-2.5 py-1.5 bg-[#1A1A1A] border border-[#2A2A2A] text-xs text-white rounded-lg placeholder:text-gray-600 focus:border-[#FFA500]/50 focus:outline-none"
+                                    className="w-full px-2.5 py-1.5 bg-[#1A1A1A] border border-[#2A2A2A] text-xs text-white rounded-lg placeholder:text-[rgba(248,250,252,0.55)] focus:border-[#F8FAFC]/50 focus:outline-none"
                                 />
                                 <input
                                     type="text" placeholder="Short description (optional)" value={saveDesc}
                                     onChange={e => setSaveDesc(e.target.value)}
-                                    className="w-full px-2.5 py-1.5 bg-[#1A1A1A] border border-[#2A2A2A] text-xs text-white rounded-lg placeholder:text-gray-600 focus:border-[#FFA500]/50 focus:outline-none"
+                                    className="w-full px-2.5 py-1.5 bg-[#1A1A1A] border border-[#2A2A2A] text-xs text-white rounded-lg placeholder:text-[rgba(248,250,252,0.55)] focus:border-[#F8FAFC]/50 focus:outline-none"
                                 />
                                 <div className="flex gap-2">
                                     <button onClick={handleSave} disabled={!saveName.trim()}
-                                        className="flex-1 py-1.5 bg-[#FFA500] text-black text-xs font-semibold rounded-lg disabled:opacity-40 cursor-pointer hover:bg-[#ffb733] transition-colors">
+                                        className="flex-1 py-1.5 bg-[#F8FAFC] text-black text-xs font-semibold rounded-lg disabled:opacity-40 cursor-pointer hover:bg-[#E2E8F0] transition-colors">
                                         Save Template
                                     </button>
                                     <button onClick={() => setShowSaveForm(false)}

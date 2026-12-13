@@ -51,15 +51,16 @@
 }
 
 :root {
-  --bg: #080808;           /* Page background — only this */
-  --white: #EFEFEF;        /* Primary text */
-  --yellow: #F5C400;       /* Accent — CTAs, one headline word, status dots, hover reveals */
-  --red: #B91C1C;          /* Eyebrow lines, alert states, CLASSIFICATION badges */
-  --green: #4ade80;        /* COMPLIANT status only */
-  --dim: rgba(239,239,239,0.32);    /* Body/descriptive text */
-  --faint: rgba(239,239,239,0.18);  /* Labels, hints */
-  --ghost: rgba(239,239,239,0.07);  /* Borders */
-  --yellow-tint: rgba(245,196,0,0.15); /* Hover backgrounds */
+  --bg: #131a26;           /* Royal bluish-grey page background */
+  --surface: #1e293d;      /* Elevated card surface */
+  --white: #f8fafc;        /* Primary text */
+  --yellow: #38bdf8;       /* Royal sky-blue accent */
+  --red: #ef4444;          /* Alert states */
+  --green: #4ade80;        /* Verified status */
+  --dim: rgba(248,250,252,0.72);    /* Body/descriptive text */
+  --faint: rgba(248,250,252,0.45);  /* Labels, hints */
+  --ghost: rgba(248,250,252,0.10);  /* Borders */
+  --yellow-tint: rgba(56,189,248,0.12); /* Hover backgrounds */
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

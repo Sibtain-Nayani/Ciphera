@@ -41,35 +41,28 @@ const ACTION_OPTIONS: { value: RedactionAction; label: string; icon: React.React
 ];
 
 function ActionPicker({
-    value, onChange, color,
-}: { value: RedactionAction; onChange: (a: RedactionAction) => void; color: string }) {
+    value, onChange,
+}: { value: RedactionAction; onChange: (a: RedactionAction) => void }) {
     return (
-        <div style={{ display: 'flex', gap: '2px' }}>
-            {ACTION_OPTIONS.map(opt => (
-                <button
-                    key={opt.value}
-                    onClick={(e) => { e.stopPropagation(); onChange(opt.value); }}
-                    title={opt.label}
-                    style={{
-                        padding:         '3px 6px',
-                        borderRadius:    '5px',
-                        border:          `1px solid ${value === opt.value ? color + '60' : 'transparent'}`,
-                        background:      value === opt.value ? color + '20' : 'transparent',
-                        color:           value === opt.value ? color : '#6B7280',
-                        cursor:          'pointer',
-                        display:         'flex',
-                        alignItems:      'center',
-                        gap:             '3px',
-                        fontSize:        '9px',
-                        fontFamily:      'Courier New, monospace',
-                        letterSpacing:   '0.06em',
-                        transition:      'all 0.12s',
-                    }}
-                >
-                    {opt.icon}
-                    <span className="hidden sm:inline">{opt.label}</span>
-                </button>
-            ))}
+        <div className="inline-flex items-center gap-1 rounded-full bg-[#1E293D] p-0.5 border border-[rgba(248,250,252,0.1)]">
+            {ACTION_OPTIONS.map(opt => {
+                const active = value === opt.value;
+                return (
+                    <button
+                        key={opt.value}
+                        onClick={(e) => { e.stopPropagation(); onChange(opt.value); }}
+                        title={opt.label}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-all border-none ${
+                            active
+                                ? 'bg-[#F8FAFC] text-[#131A26]'
+                                : 'bg-transparent text-[rgba(248,250,252,0.6)] hover:text-[#F8FAFC]'
+                        }`}
+                    >
+                        {opt.icon}
+                        <span className="hidden sm:inline">{opt.label}</span>
+                    </button>
+                );
+            })}
         </div>
     );
 }
@@ -77,92 +70,61 @@ function ActionPicker({
 // ── Entity row ────────────────────────────────────────────────────────────────
 const EntityRow: React.FC<{
     token:          Token;
-    color:          string;
     isApproved:     boolean;
     actionOverride: RedactionAction;
     onToggle:       () => void;
     onActionChange: (a: RedactionAction) => void;
-}> = ({ token, color, isApproved, actionOverride, onToggle, onActionChange }) => {
+}> = ({ token, isApproved, actionOverride, onToggle, onActionChange }) => {
     const score    = token.score ?? 0;
     const isHindi  = token.language === 'hi';
 
     return (
         <div
-            className={`rounded-xl transition-all ${isApproved ? 'bg-white/[0.03]' : 'opacity-40'}`}
-            style={{ border: `1px solid ${isApproved ? color + '25' : 'transparent'}`, marginBottom: '2px' }}
+            onClick={onToggle}
+            className={`flex items-center justify-between gap-4 py-3.5 px-3 border-b border-[rgba(248,250,252,0.07)] cursor-pointer hover:bg-[rgba(248,250,252,0.03)] transition-colors ${isApproved ? '' : 'opacity-65'}`}
         >
-            {/* Main row */}
-            <div
-                onClick={onToggle}
-                className="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-white/[0.03] rounded-xl transition-all"
-            >
-                {/* Checkbox */}
+            <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="shrink-0">
                     {isApproved
-                        ? <CheckSquare className="w-4 h-4" style={{ color }} />
-                        : <Square className="w-4 h-4 text-gray-600" />
+                        ? <CheckSquare className="w-4 h-4 text-[#F97316]" />
+                        : <Square className="w-4 h-4 text-[rgba(248,250,252,0.45)]" />
                     }
                 </div>
-
-                {/* Value + confidence */}
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                        <p className={`text-sm font-mono font-medium truncate ${isApproved ? 'text-white' : 'text-gray-500'}`}>
+                        <p className={`text-sm font-mono font-medium truncate m-0 ${isApproved ? 'text-[#F8FAFC]' : 'text-[rgba(248,250,252,0.55)] line-through'}`}>
                             {token.value}
                         </p>
                         {isHindi && (
-                            <span style={{
-                                fontSize: '8px', fontFamily: 'sans-serif',
-                                color: color, opacity: 0.8,
-                                border: `1px solid ${color}40`,
-                                borderRadius: '3px', padding: '0 3px',
-                            }}>हि</span>
+                            <span className="text-[10px] text-[#F97316] border border-[#F97316]/40 rounded px-1">हि</span>
                         )}
                     </div>
-                    {/* Score bar */}
                     {token.score !== undefined && (
-                        <div className="flex items-center gap-2 mt-1">
-                            <div className="h-1 w-20 bg-[#2A2A2A] rounded-full overflow-hidden">
-                                <div className="h-full rounded-full transition-all duration-300"
-                                    style={{
-                                        width:      `${score * 100}%`,
-                                        background: score >= 0.85 ? '#22c55e' : score >= 0.65 ? '#FFA500' : '#ef4444',
-                                    }} />
+                        <div className="flex items-center gap-2.5 mt-1">
+                            <div className="h-1 w-20 bg-[rgba(248,250,252,0.1)] rounded-full overflow-hidden">
+                                <div className="h-full rounded-full transition-all duration-300 bg-[#F8FAFC]"
+                                    style={{ width: `${score * 100}%` }} />
                             </div>
-                            <span className="text-[9px] text-gray-600 font-mono">
-                                {(score * 100).toFixed(0)}% confidence
-                                {token.source ? ` · ${token.source}` : ''}
+                            <span className="text-[11px] text-[rgba(248,250,252,0.55)]">
+                                {(score * 100).toFixed(0)}% confidence{token.source ? ` · ${token.source}` : ''}
                             </span>
                         </div>
                     )}
-                    {/* ML reasoning — collapsed, shown on token hover in workspace */}
                     {token.mlReasoning && (
-                        <p className="text-[9px] text-gray-600 mt-0.5 font-mono truncate">
+                        <p className="text-[11px] text-[rgba(248,250,252,0.5)] mt-0.5 truncate m-0">
                             {token.mlReasoning}
                         </p>
                     )}
                 </div>
-
-                {/* Shield icon */}
-                {isApproved
-                    ? <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 opacity-60 shrink-0" />
-                    : <ShieldOff   className="w-3.5 h-3.5 text-gray-600 shrink-0" />
-                }
             </div>
 
-            {/* Action override row — only shown when approved */}
-            {isApproved && (
-                <div className="px-10 pb-2.5 flex items-center gap-2">
-                    <span style={{
-                        fontFamily:  'Courier New, monospace',
-                        fontSize:    '8px',
-                        color:       '#4B5563',
-                        letterSpacing:'0.1em',
-                        textTransform:'uppercase',
-                    }}>Action:</span>
-                    <ActionPicker value={actionOverride} onChange={onActionChange} color={color} />
-                </div>
-            )}
+            <div className="flex items-center gap-2 shrink-0">
+                {isApproved ? (
+                    <ActionPicker value={actionOverride} onChange={onActionChange} />
+                ) : (
+                    <span className="text-[11px] text-[rgba(248,250,252,0.45)] px-2">Skipped</span>
+                )}
+            </div>
         </div>
     );
 };
@@ -227,190 +189,160 @@ export const EntityReviewModal: React.FC<EntityReviewModalProps> = ({
     const approvedCount = approved.size;
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center">
-            <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onCancel} />
-            <div className="relative z-10 w-full max-w-2xl mx-4 bg-[#1A1A1A] border border-[#2A2A2A] rounded-2xl shadow-2xl flex flex-col max-h-[88vh]">
-
-                {/* Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[#2A2A2A] shrink-0">
+        <div className="fixed inset-0 z-[100] bg-[#192233] flex flex-col">
+            {/* Full-page Header */}
+            <header className="border-b border-[rgba(248,250,252,0.08)] px-6 md:px-10 py-5 shrink-0">
+                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 className="text-[#F8FAFC] uppercase m-0" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1, letterSpacing: '0.02em' }}>
+                            Human-in-the-Loop Review
+                        </h1>
+                        <p className="text-xs text-[rgba(248,250,252,0.6)] mt-1.5 mb-0">
+                            Approve detected entities, choose per-entity redaction actions, then export.
+                        </p>
+                    </div>
                     <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                        <button onClick={onCancel}
+                            className="rounded-full px-5 py-2 border border-[rgba(248,250,252,0.16)] text-[rgba(248,250,252,0.8)] hover:text-[#F8FAFC] hover:border-[rgba(248,250,252,0.35)] text-xs font-medium transition-all cursor-pointer bg-transparent">
+                            Cancel
+                        </button>
+                        <button onClick={() => onConfirm(approved, actionOverrides)}
+                            className="rounded-full flex items-center gap-2 px-6 py-2 bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold transition-all cursor-pointer border-none">
+                            <CheckCircle2 className="w-4 h-4" />
+                            Export {approvedCount} Redacted
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            {/* Controls & Filter Bar */}
+            <div className="border-b border-[rgba(248,250,252,0.08)] px-6 md:px-10 py-3.5 shrink-0">
+                <div className="max-w-6xl mx-auto flex flex-col gap-3">
+                    <div className="flex items-center justify-between flex-wrap gap-3">
+                        <div className="flex items-center gap-5 text-xs">
+                            <span className="text-[#F8FAFC] font-semibold">{approvedCount} will redact</span>
+                            <span className="text-[rgba(248,250,252,0.5)]">{sensitiveTokens.length - approvedCount} pass through</span>
+                            {hasHindi && (
+                                <span className="text-[#F97316] font-medium">{sensitiveTokens.filter(t => t.language === 'hi').length} Hindi</span>
+                            )}
+                            {approvedCount === 0 && (
+                                <span className="flex items-center gap-1.5 text-[#F97316] font-medium">
+                                    <AlertTriangle className="w-3.5 h-3.5" />
+                                    No entities selected — export will be unredacted
+                                </span>
+                            )}
                         </div>
-                        <div>
-                            <h2 className="text-sm font-semibold text-white">Human-in-the-Loop Review</h2>
-                            <p className="text-[11px] text-gray-500 mt-0.5">
-                                Approve entities, choose per-entity redaction action, then export
-                            </p>
+                        <div className="flex items-center gap-3">
+                            <button onClick={approveAll} className="rounded-full px-3.5 py-1 text-xs font-medium bg-[#F8FAFC] text-[#131A26] hover:bg-white/90 cursor-pointer border-none">Approve All</button>
+                            <button onClick={rejectAll} className="rounded-full px-3.5 py-1 text-xs font-medium bg-transparent text-[rgba(248,250,252,0.7)] border border-[rgba(248,250,252,0.16)] hover:text-[#F8FAFC] cursor-pointer">Reject All</button>
                         </div>
                     </div>
-                    <button onClick={onCancel} className="p-1.5 text-gray-500 hover:text-white hover:bg-[#2A2A2A] rounded-lg transition-colors cursor-pointer">
-                        <X className="w-4 h-4" />
-                    </button>
-                </div>
 
-                {/* Stats bar */}
-                <div className="px-5 py-2.5 bg-[#141414] border-b border-[#2A2A2A] flex items-center justify-between shrink-0 flex-wrap gap-2">
-                    <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-1.5">
-                            <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                            <span className="text-xs text-gray-400 font-mono">{approvedCount} will redact</span>
+                    <div className="flex flex-wrap gap-2 items-center">
+                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                            <button onClick={() => setFilterType('all')}
+                                className={`px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap border ${filterType === 'all' ? 'bg-[#F8FAFC] text-[#131A26] border-[#F8FAFC]' : 'text-[rgba(248,250,252,0.65)] border-[rgba(248,250,252,0.14)] hover:text-[#F8FAFC]'}`}>
+                                All ({sensitiveTokens.length})
+                            </button>
+                            {entityTypes.map(type => {
+                                const count = sensitiveTokens.filter(t => t.type === type).length;
+                                const active = filterType === type;
+                                return (
+                                    <button key={type} onClick={() => setFilterType(type)}
+                                        className={`px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap border ${active ? 'bg-[#F8FAFC] text-[#131A26] border-[#F8FAFC]' : 'text-[rgba(248,250,252,0.65)] border-[rgba(248,250,252,0.14)] hover:text-[#F8FAFC]'}`}>
+                                        {TYPE_LABELS[type] || type} ({count})
+                                    </button>
+                                );
+                            })}
                         </div>
-                        <div className="flex items-center gap-1.5">
-                            <div className="w-2 h-2 rounded-full bg-gray-600" />
-                            <span className="text-xs text-gray-400 font-mono">{sensitiveTokens.length - approvedCount} pass through</span>
-                        </div>
+                        <div className="flex-1" />
                         {hasHindi && (
-                            <div className="flex items-center gap-1.5">
-                                <span style={{ fontFamily: 'sans-serif', fontSize: '10px', color: '#F97316', border: '1px solid #F9731640', borderRadius: '3px', padding: '0 4px' }}>हि</span>
-                                <span className="text-xs text-gray-500 font-mono">{sensitiveTokens.filter(t => t.language === 'hi').length} Hindi</span>
+                            <div className="flex items-center gap-1">
+                                {(['all', 'en', 'hi'] as const).map(lang => (
+                                    <button key={lang} onClick={() => setFilterLang(lang)}
+                                        className={`px-3 py-1 rounded-full text-xs transition-all cursor-pointer border ${filterLang === lang ? 'bg-[#F97316] text-white border-[#F97316]' : 'border-transparent text-[rgba(248,250,252,0.6)] hover:text-[#F8FAFC]'}`}>
+                                        {lang === 'all' ? 'All langs' : lang === 'hi' ? 'हिंदी' : 'English'}
+                                    </button>
+                                ))}
                             </div>
                         )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <button onClick={approveAll} className="text-[11px] text-emerald-400 hover:text-emerald-300 cursor-pointer font-medium">Approve All</button>
-                        <span className="text-gray-700">·</span>
-                        <button onClick={rejectAll} className="text-[11px] text-gray-500 hover:text-gray-300 cursor-pointer">Reject All</button>
-                    </div>
-                </div>
-
-                {/* Filter + sort controls */}
-                <div className="px-4 py-2 border-b border-[#2A2A2A] shrink-0 flex flex-wrap gap-2 items-center">
-                    {/* Type filter tabs */}
-                    <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                        <button onClick={() => setFilterType('all')}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap ${filterType === 'all' ? 'bg-[#FFA500]/15 text-[#FFA500] border border-[#FFA500]/30' : 'text-gray-500 hover:text-gray-300 hover:bg-[#2A2A2A]'}`}>
-                            All ({sensitiveTokens.length})
-                        </button>
-                        {entityTypes.map(type => {
-                            const color = ENTITY_COLORS[type] || '#6B7280';
-                            const count = sensitiveTokens.filter(t => t.type === type).length;
-                            return (
-                                <button key={type} onClick={() => setFilterType(type)}
-                                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap border ${filterType === type ? 'opacity-100' : 'opacity-50 hover:opacity-80 border-transparent bg-[#2A2A2A]'}`}
-                                    style={filterType === type ? { backgroundColor: color + '20', color, borderColor: color + '40' } : {}}>
-                                    {TYPE_LABELS[type] || type} ({count})
-                                </button>
-                            );
-                        })}
-                    </div>
-
-                    {/* Spacer */}
-                    <div className="flex-1" />
-
-                    {/* Language filter — only shown if Hindi entities present */}
-                    {hasHindi && (
-                        <div className="flex items-center gap-1">
-                            {(['all', 'en', 'hi'] as const).map(lang => (
-                                <button key={lang} onClick={() => setFilterLang(lang)}
-                                    className={`px-2 py-1 rounded text-[10px] font-mono transition-all cursor-pointer ${filterLang === lang ? 'bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/30' : 'text-gray-600 hover:text-gray-400'}`}>
-                                    {lang === 'all' ? 'All langs' : lang === 'hi' ? 'हिंदी' : 'English'}
+                        <div className="inline-flex items-center gap-1 rounded-full bg-[#1E293D] p-0.5 border border-[rgba(248,250,252,0.1)]">
+                            {(['type', 'score', 'position'] as const).map(s => (
+                                <button key={s} onClick={() => setSortMode(s)}
+                                    className={`px-3 py-1 rounded-full text-xs transition-all cursor-pointer capitalize border-none ${sortMode === s ? 'bg-[#F8FAFC] text-[#131A26] font-semibold' : 'bg-transparent text-[rgba(248,250,252,0.6)] hover:text-[#F8FAFC]'}`}>
+                                    {s}
                                 </button>
                             ))}
                         </div>
-                    )}
-
-                    {/* Sort */}
-                    <div className="flex items-center gap-1">
-                        {(['type', 'score', 'position'] as const).map(s => (
-                            <button key={s} onClick={() => setSortMode(s)}
-                                className={`px-2 py-1 rounded text-[10px] font-mono transition-all cursor-pointer capitalize ${sortMode === s ? 'bg-[#2A2A2A] text-white' : 'text-gray-600 hover:text-gray-400'}`}>
-                                {s}
-                            </button>
-                        ))}
                     </div>
                 </div>
+            </div>
 
-                {/* Entity list */}
-                <div className="flex-1 overflow-y-auto p-3">
+            {/* Full-page Entity Workspace */}
+            <div className="flex-1 overflow-y-auto px-6 md:px-10 py-6">
+                <div className="max-w-6xl mx-auto">
                     {sorted.length === 0 && (
-                        <div className="flex flex-col items-center justify-center py-12 text-gray-600">
+                        <div className="flex flex-col items-center justify-center py-16 text-[rgba(248,250,252,0.55)]">
                             <ShieldCheck className="w-8 h-8 mb-2 opacity-40" />
                             <p className="text-sm">No entities match current filter</p>
                         </div>
                     )}
 
                     {filterType === 'all' && filterLang === 'all'
-                        // Grouped by type
                         ? entityTypes.map(type => {
                             const group = sensitiveTokens.filter(t => t.type === type);
-                            const color = ENTITY_COLORS[type] || '#6B7280';
                             const sortedGroup = sortMode === 'score'
                                 ? [...group].sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
                                 : group;
                             return (
-                                <div key={type} className="mb-4">
-                                    {/* Group header */}
-                                    <div className="flex items-center justify-between px-2 py-1.5 mb-1">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
-                                            <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>
+                                <div key={type} className="mb-8">
+                                    <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-[rgba(248,250,252,0.12)] flex-wrap gap-2">
+                                        <div className="flex items-center gap-2.5">
+                                            <span className="text-sm font-bold uppercase tracking-wider text-[#F8FAFC]">
                                                 {TYPE_LABELS[type] || type}
                                             </span>
-                                            <span className="text-[10px] text-gray-600 font-mono">{group.length} detected</span>
+                                            <span className="text-xs text-[rgba(248,250,252,0.5)]">{group.length} detected</span>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            {/* Bulk approve/reject */}
-                                            <button onClick={() => approveType(type)} className="text-[10px] text-emerald-400 hover:text-emerald-300 cursor-pointer">all</button>
-                                            <span className="text-gray-700 text-[10px]">/</span>
-                                            <button onClick={() => rejectType(type)} className="text-[10px] text-gray-500 hover:text-gray-300 cursor-pointer">none</button>
-                                            {/* Bulk action for type */}
-                                            <span className="text-gray-700 text-[10px] ml-1">·</span>
+                                        <div className="flex items-center gap-2.5">
+                                            <button onClick={() => approveType(type)} className="text-xs font-medium text-[#F8FAFC] hover:underline cursor-pointer bg-transparent border-none">Select all</button>
+                                            <span className="text-[rgba(248,250,252,0.3)]">/</span>
+                                            <button onClick={() => rejectType(type)} className="text-xs text-[rgba(248,250,252,0.55)] hover:text-[#F8FAFC] cursor-pointer bg-transparent border-none">None</button>
                                             <ActionPicker
                                                 value={actionOverrides[group[0]?.id] ?? 'replace'}
                                                 onChange={a => setActionForType(type, a)}
-                                                color={color}
                                             />
                                         </div>
                                     </div>
-                                    {sortedGroup.map(token => (
-                                        <EntityRow
-                                            key={token.id}
-                                            token={token}
-                                            color={color}
-                                            isApproved={approved.has(token.id)}
-                                            actionOverride={actionOverrides[token.id] ?? 'replace'}
-                                            onToggle={() => toggleOne(token.id)}
-                                            onActionChange={a => setAction(token.id, a)}
-                                        />
-                                    ))}
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8">
+                                        {sortedGroup.map(token => (
+                                            <EntityRow
+                                                key={token.id}
+                                                token={token}
+                                                isApproved={approved.has(token.id)}
+                                                actionOverride={actionOverrides[token.id] ?? 'replace'}
+                                                onToggle={() => toggleOne(token.id)}
+                                                onActionChange={a => setAction(token.id, a)}
+                                            />
+                                        ))}
+                                    </div>
                                 </div>
                             );
                         })
-                        // Flat list (when filtered)
-                        : sorted.map(token => (
-                            <EntityRow
-                                key={token.id}
-                                token={token}
-                                color={ENTITY_COLORS[token.type] || '#6B7280'}
-                                isApproved={approved.has(token.id)}
-                                actionOverride={actionOverrides[token.id] ?? 'replace'}
-                                onToggle={() => toggleOne(token.id)}
-                                onActionChange={a => setAction(token.id, a)}
-                            />
-                        ))
+                        : (
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8">
+                                {sorted.map(token => (
+                                    <EntityRow
+                                        key={token.id}
+                                        token={token}
+                                        isApproved={approved.has(token.id)}
+                                        actionOverride={actionOverrides[token.id] ?? 'replace'}
+                                        onToggle={() => toggleOne(token.id)}
+                                        onActionChange={a => setAction(token.id, a)}
+                                    />
+                                ))}
+                            </div>
+                        )
                     }
-                </div>
-
-                {/* Footer */}
-                <div className="px-5 py-4 border-t border-[#2A2A2A] flex items-center gap-3 shrink-0">
-                    {approvedCount === 0 && (
-                        <div className="flex items-center gap-1.5 text-amber-400 text-xs mr-auto">
-                            <AlertTriangle className="w-3.5 h-3.5" />
-                            No entities selected — export will be unredacted
-                        </div>
-                    )}
-                    <div className="ml-auto flex gap-3">
-                        <button onClick={onCancel}
-                            className="px-4 py-2 border border-[#2A2A2A] text-gray-400 hover:text-white hover:bg-[#2A2A2A] rounded-xl text-sm font-medium transition-all cursor-pointer">
-                            Cancel
-                        </button>
-                        <button onClick={() => onConfirm(approved, actionOverrides)}
-                            className="flex items-center gap-2 px-5 py-2 bg-[#FFA500] hover:bg-[#ffb733] text-black rounded-xl text-sm font-semibold transition-all cursor-pointer">
-                            <CheckCircle2 className="w-4 h-4" />
-                            Export {approvedCount} Redacted
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>

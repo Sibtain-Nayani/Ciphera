@@ -63,7 +63,7 @@ export function Tooltip({ children, content, position = 'top', delay = 0.2 }: To
                             {content}
                         </span>
                         {/* Subtle accent line */}
-                        <div className="absolute left-0 bottom-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#F5C400]/50 to-transparent" />
+                        <div className="absolute left-0 bottom-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#F8FAFC]/50 to-transparent" />
                     </motion.div>
                 )}
             </AnimatePresence>

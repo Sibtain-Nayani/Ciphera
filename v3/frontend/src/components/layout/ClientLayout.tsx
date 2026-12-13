@@ -84,10 +84,10 @@ function GlobalCursor() {
     const isText=cursorState==='text', isBtn=cursorState==='button';
     return (
         <>
-            <div ref={cursorRef} style={{ position:'fixed',top:0,left:0,width:isText?'80px':'16px',height:isText?'12px':'16px',border:'1px solid #F5C400',borderRadius:isText?'0':'50%',background:isBtn?'#F5C400':'transparent',pointerEvents:'none',zIndex:99999,opacity:visible?1:0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'width 0.15s ease,height 0.15s ease,background 0.15s ease,border-radius 0.15s ease,opacity 0.15s ease' }} />
+            <div ref={cursorRef} style={{ position:'fixed',top:0,left:0,width:isText?'80px':'16px',height:isText?'12px':'16px',border:'1px solid #F8FAFC',borderRadius:isText?'0':'50%',background:isBtn?'#F8FAFC':'transparent',pointerEvents:'none',zIndex:99999,opacity:visible?1:0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'width 0.15s ease,height 0.15s ease,background 0.15s ease,border-radius 0.15s ease,opacity 0.15s ease' }} />
             {trail.current.map((_,index)=>{
                 const size=6-index;
-                return <div key={index} id={`cursor-trail-dot-${index}`} style={{ position:'fixed',top:0,left:0,width:`${size}px`,height:`${size}px`,background:'#F5C400',borderRadius:'50%',pointerEvents:'none',zIndex:99998,opacity:visible?0.7-(index*0.08):0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'opacity 0.15s ease' }} />;
+                return <div key={index} id={`cursor-trail-dot-${index}`} style={{ position:'fixed',top:0,left:0,width:`${size}px`,height:`${size}px`,background:'#F8FAFC',borderRadius:'50%',pointerEvents:'none',zIndex:99998,opacity:visible?0.7-(index*0.08):0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'opacity 0.15s ease' }} />;
             })}
         </>
     );
@@ -110,6 +110,7 @@ function ClientLayoutInner({ children }: { children: React.ReactNode }) {
     const isAuth    = pathname === "/login" || pathname === "/register";
     const mainRef   = useRef<HTMLDivElement>(null);
     const [scrollPercent, setScrollPercent] = useState(0);
+    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const { user, loading, isGuest } = useAuth();
 
     // ── Client-side protection ────────────────────────────────────────────────
@@ -148,24 +149,10 @@ function ClientLayoutInner({ children }: { children: React.ReactNode }) {
     return (
         <>
             <GlobalCursor />
-            <KeyboardEasterEgg />
 
-            {/* Scroll progress — landing only */}
-            {isLanding && (
-                <div style={{ position:'fixed',right:'12px',top:'40px',bottom:'40px',width:'32px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'space-between',pointerEvents:'none',zIndex:9999 }}>
-                    <span style={{ fontFamily:"'IBM Plex Mono',monospace",fontSize:'11px',color:'#F5C400',letterSpacing:'0.18em',fontWeight:'bold' }}>▲</span>
-                    <div style={{ width:'2px',background:'rgba(239,239,239,0.05)',flexGrow:1,margin:'12px 0',position:'relative',borderRadius:'1px',overflow:'hidden' }}>
-                        <div style={{ position:'absolute',top:0,left:0,width:'100%',height:`${scrollPercent}%`,background:'#F5C400',transition:'height 0.08s ease-out' }} />
-                    </div>
-                    <span style={{ fontFamily:"'IBM Plex Mono',monospace",fontSize:'11px',color:'#F5C400',letterSpacing:'0.18em',fontWeight:'bold' }}>
-                        {String(Math.round(scrollPercent)).padStart(3,'0')}%
-                    </span>
-                </div>
-            )}
-
-            <div className="flex h-screen overflow-hidden">
-                {!isLanding && !isAuth && <AppSidebar />}
-                <main ref={mainRef} className="flex-1 overflow-y-auto overflow-x-hidden min-w-0">
+            <div className="flex h-screen overflow-hidden bg-[#192233]">
+                {!isLanding && !isAuth && <AppSidebar collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(c => !c)} />}
+                <main ref={mainRef} className={`flex-1 overflow-y-auto overflow-x-hidden min-w-0 transition-all duration-200 ${!isLanding && !isAuth ? (sidebarCollapsed ? 'md:pl-[100px]' : 'md:pl-[264px]') : ''}`}>
                     {children}
                 </main>
             </div>

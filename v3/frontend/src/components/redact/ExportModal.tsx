@@ -100,13 +100,13 @@ export const ExportModal: React.FC<ExportModalProps> = ({
             {/* Modal */}
             <div className="relative z-10 w-full max-w-[420px] bg-[#0d0d0d] border border-[#222] rounded-2xl shadow-2xl overflow-hidden ring-1 ring-white/5 flex flex-col">
                 {/* Top decorative gradient */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#FFA500]/50 to-transparent opacity-50" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#F8FAFC]/50 to-transparent opacity-50" />
 
                 {/* Header */}
                 <div className="flex items-start justify-between px-6 py-5 border-b border-[#222] bg-white/[0.02]">
                     <div className="flex items-center gap-4">
-                        <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#FFA500]/20 to-[#FFA500]/5 border border-[#FFA500]/20 shadow-inner">
-                            <FileDown className="w-5 h-5 text-[#FFA500]" />
+                        <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#F8FAFC]/20 to-[#F8FAFC]/5 border border-[#F8FAFC]/20 shadow-inner">
+                            <FileDown className="w-5 h-5 text-[#F8FAFC]" />
                         </div>
                         <div>
                             <h2 className="text-[15px] font-medium text-gray-100 tracking-tight">Export Redacted Document</h2>
@@ -129,15 +129,15 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
                             <div className="space-y-2.5">
                                 {/* All pages */}
-                                <label className={`flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 group ${mode === 'all' ? 'border-[#FFA500]/40 bg-[#FFA500]/[0.08]' : 'border-[#222] hover:border-[#333] hover:bg-white/[0.02]'}`}>
+                                <label className={`flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 group ${mode === 'all' ? 'border-[#F8FAFC]/40 bg-[#F8FAFC]/[0.08]' : 'border-[#222] hover:border-[#333] hover:bg-white/[0.02]'}`}>
                                     <div className="flex items-center justify-center relative w-5 h-5">
                                         <input type="radio" name="pageMode" value="all" checked={mode === 'all'} onChange={() => setMode('all')} className="absolute opacity-0 w-full h-full cursor-pointer" />
-                                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${mode === 'all' ? 'border-[#FFA500]' : 'border-gray-600 group-hover:border-gray-400'}`}>
-                                            {mode === 'all' && <div className="w-2 h-2 rounded-full bg-[#FFA500]" />}
+                                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${mode === 'all' ? 'border-[#F8FAFC]' : 'border-gray-600 group-hover:border-gray-400'}`}>
+                                            {mode === 'all' && <div className="w-2 h-2 rounded-full bg-[#F8FAFC]" />}
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-3 flex-1">
-                                        <div className={`p-1.5 rounded-lg transition-colors ${mode === 'all' ? 'bg-[#FFA500]/10 text-[#FFA500]' : 'bg-[#222] text-gray-400'}`}>
+                                        <div className={`p-1.5 rounded-lg transition-colors ${mode === 'all' ? 'bg-[#F8FAFC]/10 text-[#F8FAFC]' : 'bg-[#222] text-gray-400'}`}>
                                             <Layers className="w-4 h-4" />
                                         </div>
                                         <div>
@@ -146,20 +146,20 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                                         </div>
                                     </div>
                                     {mode === 'all' && (
-                                        <span className="text-[10px] font-mono font-medium text-[#FFA500] bg-[#FFA500]/10 border border-[#FFA500]/20 px-2 py-0.5 rounded-md shadow-sm">{totalPages} pages</span>
+                                        <span className="text-[10px] font-mono font-medium text-[#F8FAFC] bg-[#F8FAFC]/10 border border-[#F8FAFC]/20 px-2 py-0.5 rounded-md shadow-sm">{totalPages} pages</span>
                                     )}
                                 </label>
 
                                 {/* Current page */}
-                                <label className={`flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 group ${mode === 'current' ? 'border-[#FFA500]/40 bg-[#FFA500]/[0.08]' : 'border-[#222] hover:border-[#333] hover:bg-white/[0.02]'}`}>
+                                <label className={`flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 group ${mode === 'current' ? 'border-[#F8FAFC]/40 bg-[#F8FAFC]/[0.08]' : 'border-[#222] hover:border-[#333] hover:bg-white/[0.02]'}`}>
                                     <div className="flex items-center justify-center relative w-5 h-5">
                                         <input type="radio" name="pageMode" value="current" checked={mode === 'current'} onChange={() => setMode('current')} className="absolute opacity-0 w-full h-full cursor-pointer" />
-                                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${mode === 'current' ? 'border-[#FFA500]' : 'border-gray-600 group-hover:border-gray-400'}`}>
-                                            {mode === 'current' && <div className="w-2 h-2 rounded-full bg-[#FFA500]" />}
+                                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${mode === 'current' ? 'border-[#F8FAFC]' : 'border-gray-600 group-hover:border-gray-400'}`}>
+                                            {mode === 'current' && <div className="w-2 h-2 rounded-full bg-[#F8FAFC]" />}
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-3 flex-1">
-                                        <div className={`p-1.5 rounded-lg transition-colors ${mode === 'current' ? 'bg-[#FFA500]/10 text-[#FFA500]' : 'bg-[#222] text-gray-400'}`}>
+                                        <div className={`p-1.5 rounded-lg transition-colors ${mode === 'current' ? 'bg-[#F8FAFC]/10 text-[#F8FAFC]' : 'bg-[#222] text-gray-400'}`}>
                                             <CheckSquare className="w-4 h-4" />
                                         </div>
                                         <div>
@@ -168,21 +168,21 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                                         </div>
                                     </div>
                                     {mode === 'current' && (
-                                        <span className="text-[10px] font-mono font-medium text-[#FFA500] bg-[#FFA500]/10 border border-[#FFA500]/20 px-2 py-0.5 rounded-md shadow-sm">p.{currentPage}</span>
+                                        <span className="text-[10px] font-mono font-medium text-[#F8FAFC] bg-[#F8FAFC]/10 border border-[#F8FAFC]/20 px-2 py-0.5 rounded-md shadow-sm">p.{currentPage}</span>
                                     )}
                                 </label>
 
                                 {/* Custom range */}
-                                <div className={`flex flex-col gap-3 p-3.5 rounded-xl border transition-all duration-200 ${mode === 'range' ? 'border-[#FFA500]/40 bg-[#FFA500]/[0.08]' : 'border-[#222] hover:border-[#333] hover:bg-white/[0.02]'}`}>
+                                <div className={`flex flex-col gap-3 p-3.5 rounded-xl border transition-all duration-200 ${mode === 'range' ? 'border-[#F8FAFC]/40 bg-[#F8FAFC]/[0.08]' : 'border-[#222] hover:border-[#333] hover:bg-white/[0.02]'}`}>
                                     <label className="flex items-center gap-4 cursor-pointer group">
                                         <div className="flex items-center justify-center relative w-5 h-5">
                                             <input type="radio" name="pageMode" value="range" checked={mode === 'range'} onChange={() => setMode('range')} className="absolute opacity-0 w-full h-full cursor-pointer" />
-                                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${mode === 'range' ? 'border-[#FFA500]' : 'border-gray-600 group-hover:border-gray-400'}`}>
-                                                {mode === 'range' && <div className="w-2 h-2 rounded-full bg-[#FFA500]" />}
+                                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${mode === 'range' ? 'border-[#F8FAFC]' : 'border-gray-600 group-hover:border-gray-400'}`}>
+                                                {mode === 'range' && <div className="w-2 h-2 rounded-full bg-[#F8FAFC]" />}
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-3 flex-1">
-                                            <div className={`p-1.5 rounded-lg transition-colors ${mode === 'range' ? 'bg-[#FFA500]/10 text-[#FFA500]' : 'bg-[#222] text-gray-400'}`}>
+                                            <div className={`p-1.5 rounded-lg transition-colors ${mode === 'range' ? 'bg-[#F8FAFC]/10 text-[#F8FAFC]' : 'bg-[#222] text-gray-400'}`}>
                                                 <Hash className="w-4 h-4" />
                                             </div>
                                             <div>
@@ -191,7 +191,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                                             </div>
                                         </div>
                                         {mode === 'range' && getPageCount() > 0 && (
-                                            <span className="text-[10px] font-mono font-medium text-[#FFA500] bg-[#FFA500]/10 border border-[#FFA500]/20 px-2 py-0.5 rounded-md shadow-sm">{getPageCount()} pages</span>
+                                            <span className="text-[10px] font-mono font-medium text-[#F8FAFC] bg-[#F8FAFC]/10 border border-[#F8FAFC]/20 px-2 py-0.5 rounded-md shadow-sm">{getPageCount()} pages</span>
                                         )}
                                     </label>
 
@@ -202,7 +202,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                                                 value={rangeInput}
                                                 onChange={e => validateRange(e.target.value)}
                                                 placeholder={`e.g. 1-3,5,7 (1–${totalPages})`}
-                                                className={`w-full px-3.5 py-2.5 bg-[#080808] border text-sm text-gray-100 font-mono rounded-xl placeholder:text-gray-600 transition-all focus:outline-none ${rangeError ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500/30 shadow-[0_0_10px_rgba(239,68,68,0.1)]' : 'border-[#333] focus:border-[#FFA500]/60 focus:ring-1 focus:ring-[#FFA500]/20 shadow-inner'}`}
+                                                className={`w-full px-3.5 py-2.5 bg-[#080808] border text-sm text-gray-100 font-mono rounded-xl placeholder:text-[rgba(248,250,252,0.55)] transition-all focus:outline-none ${rangeError ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500/30 shadow-[0_0_10px_rgba(239,68,68,0.1)]' : 'border-[#333] focus:border-[#F8FAFC]/60 focus:ring-1 focus:ring-[#F8FAFC]/20 shadow-inner'}`}
                                                 autoFocus
                                             />
                                             {rangeError && (
@@ -228,7 +228,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                                 <button key={fmt} onClick={() => setFormat(fmt)}
                                     className={`flex-1 py-2 rounded-lg text-[13px] font-semibold uppercase tracking-wide transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${format === fmt ? 'bg-[#222] text-white shadow-sm ring-1 ring-white/10' : 'text-gray-500 hover:text-gray-300 hover:bg-white/[0.02]'}`}>
                                     .{fmt}
-                                    {fmt === 'pdf' && format === 'pdf' && <span className="text-[9px] text-[#FFA500] font-medium ml-1 bg-[#FFA500]/10 px-1.5 py-0.5 rounded uppercase tracking-wider">Rec</span>}
+                                    {fmt === 'pdf' && format === 'pdf' && <span className="text-[9px] text-[#F8FAFC] font-medium ml-1 bg-[#F8FAFC]/10 px-1.5 py-0.5 rounded uppercase tracking-wider">Rec</span>}
                                 </button>
                             ))}
                         </div>
@@ -277,7 +277,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                                  getPageCount() > 0 ? `${getPageCount()} page${getPageCount() > 1 ? 's' : ''}` : '—'}
                             </span>
                             {' '}as a{' '}
-                            <span className="text-[#FFA500] font-semibold">.{format.toUpperCase()}</span>
+                            <span className="text-[#F8FAFC] font-semibold">.{format.toUpperCase()}</span>
                             {' '}file with all redactions baked in and cryptographically verified.
                         </p>
                     </div>
@@ -291,7 +291,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     <button
                         onClick={handleConfirm}
                         disabled={isExporting || (mode === 'range' && (!!rangeError || !rangeInput.trim()))}
-                        className="flex-1 py-2.5 bg-[#FFA500] hover:bg-[#ffb733] text-black rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,165,0,0.15)] hover:shadow-[0_0_25px_rgba(255,165,0,0.25)]"
+                        className="flex-1 py-2.5 bg-[#F8FAFC] hover:bg-[#E2E8F0] text-black rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(248,250,252,0.15)] hover:shadow-[0_0_25px_rgba(248,250,252,0.25)]"
                     >
                         {isExporting ? (
                             <>

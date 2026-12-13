@@ -13,33 +13,28 @@ import Link from "next/link";
 // ── Shared input style ────────────────────────────────────────────────────────
 const INPUT: React.CSSProperties = {
     width: "100%",
-    background: "#0a0a0a",
-    border: "1px solid rgba(239,239,239,0.15)",
+    background: "#131A26",
+    border: "1px solid rgba(248,250,252,0.15)",
+    borderRadius: "12px",
     padding: "11px 42px 11px 14px",
     fontFamily: '"Barlow", sans-serif',
     fontSize: "13px",
-    color: "#EFEFEF",
+    color: "#F8FAFC",
     outline: "none",
     boxSizing: "border-box",
     transition: "border-color 0.15s",
-    letterSpacing: "0.04em",
+    letterSpacing: "0.02em",
 };
 
 // ── Section wrapper ───────────────────────────────────────────────────────────
-function Section({ title, children, eyebrow }: {
-    title: string; children: React.ReactNode; eyebrow?: string;
+function Section({ title, children }: {
+    title: string; children: React.ReactNode;
 }) {
     return (
-        <div style={{ marginBottom: "32px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
-                <div style={{ width: "18px", height: "2px", background: "#F5C400", flexShrink: 0 }} />
-                <span style={{ fontFamily: '"Barlow", sans-serif', fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: "#F5C400" }}>
-                    {eyebrow || title}
-                </span>
-            </div>
-            <div style={{ border: "1px solid rgba(239,239,239,0.1)", background: "#111113", overflow: "hidden" }}>
-                <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(239,239,239,0.07)", background: "#0D0D0D" }}>
-                    <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "16px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#EFEFEF" }}>
+        <div style={{ marginBottom: "28px" }}>
+            <div style={{ border: "1px solid rgba(248,250,252,0.1)", borderRadius: "16px", background: "#1E293D", overflow: "hidden" }}>
+                <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(248,250,252,0.07)", background: "#192233" }}>
+                    <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "16px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#F8FAFC" }}>
                         {title}
                     </span>
                 </div>
@@ -53,8 +48,8 @@ function Section({ title, children, eyebrow }: {
 function Field({ label, value }: { label: string; value: string }) {
     return (
         <div style={{ marginBottom: "16px" }}>
-            <div style={{ fontFamily: '"Barlow", sans-serif', fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(239,239,239,0.5)", marginBottom: "5px", fontWeight: 500 }}>{label}</div>
-            <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "15px", fontWeight: 500, color: "#EFEFEF" }}>{value || "—"}</div>
+            <div style={{ fontFamily: '"Barlow", sans-serif', fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(248,250,252,0.5)", marginBottom: "5px", fontWeight: 500 }}>{label}</div>
+            <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "15px", fontWeight: 500, color: "#F8FAFC" }}>{value || "—"}</div>
         </div>
     );
 }
@@ -74,7 +69,7 @@ function ChangePasswordForm() {
         : next.length < 12 && !/[^a-zA-Z0-9]/.test(next) ? 2
         : 3;
     const strengthLabel = ["", "WEAK", "MODERATE", "STRONG"];
-    const strengthColor = ["", "#ef4444", "#F5C400", "#4ade80"];
+    const strengthColor = ["", "#ef4444", "#F8FAFC", "#4ade80"];
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -109,24 +104,24 @@ function ChangePasswordForm() {
                 { label: "New Password",     val: next,    set: setNext,    show: showNext, toggle: () => setShowNext(v => !v), auto: "new-password" },
             ] as const).map(({ label, val, set, show, toggle, auto }) => (
                 <div key={label}>
-                    <label style={{ fontFamily: '"Barlow", sans-serif', fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: "#EFEFEF", display: "block", marginBottom: "5px" }}>{label}</label>
+                    <label style={{ fontFamily: '"Barlow", sans-serif', fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: "#F8FAFC", display: "block", marginBottom: "5px" }}>{label}</label>
                     <div style={{ position: "relative" }}>
                         <input type={show ? "text" : "password"} required autoComplete={auto}
                             value={val} onChange={e => set(e.target.value)}
                             style={INPUT}
-                            onFocus={e => e.currentTarget.style.borderColor = "rgba(245,196,0,0.5)"}
-                            onBlur={e  => e.currentTarget.style.borderColor = "rgba(239,239,239,0.15)"} />
+                            onFocus={e => e.currentTarget.style.borderColor = "rgba(248,250,252,0.5)"}
+                            onBlur={e  => e.currentTarget.style.borderColor = "rgba(248,250,252,0.15)"} />
                         <button type="button" onClick={toggle}
-                            style={{ position: "absolute", right: "12px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "rgba(239,239,239,0.35)", padding: 0, transition: "color 0.15s" }}
-                            onMouseEnter={e => e.currentTarget.style.color = "#EFEFEF"}
-                            onMouseLeave={e => e.currentTarget.style.color = "rgba(239,239,239,0.35)"}>
+                            style={{ position: "absolute", right: "12px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "rgba(248,250,252,0.35)", padding: 0, transition: "color 0.15s" }}
+                            onMouseEnter={e => e.currentTarget.style.color = "#F8FAFC"}
+                            onMouseLeave={e => e.currentTarget.style.color = "rgba(248,250,252,0.35)"}>
                             {show ? <EyeOff style={{ width: 14, height: 14 }} /> : <Eye style={{ width: 14, height: 14 }} />}
                         </button>
                     </div>
                     {/* Strength bar for new password */}
                     {auto === "new-password" && next.length > 0 && (
                         <div style={{ marginTop: "6px" }}>
-                            <div style={{ height: "2px", background: "rgba(239,239,239,0.08)", display: "flex", gap: "2px" }}>
+                            <div style={{ height: "2px", background: "rgba(248,250,252,0.08)", display: "flex", gap: "2px" }}>
                                 {[1,2,3].map(i => (
                                     <div key={i} style={{ flex: 1, background: i <= strength ? strengthColor[strength] : "transparent", transition: "background 0.2s" }} />
                                 ))}
@@ -138,9 +133,9 @@ function ChangePasswordForm() {
             ))}
 
             <button type="submit" disabled={busy}
-                style={{ background: busy ? "rgba(245,196,0,0.5)" : "#F5C400", color: "#080808", border: "none", padding: "11px 22px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "7px", transition: "all 0.15s", alignSelf: "flex-start", marginTop: "4px" }}
-                onMouseEnter={e => { if (!busy) e.currentTarget.style.background = "#ffe166"; }}
-                onMouseLeave={e => { if (!busy) e.currentTarget.style.background = "#F5C400"; }}>
+                style={{ background: busy ? "rgba(248,250,252,0.5)" : "#F8FAFC", color: "#131A26", border: "none", borderRadius: "9999px", padding: "10px 22px", fontSize: "12px", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "7px", transition: "all 0.15s", alignSelf: "flex-start", marginTop: "4px" }}
+                onMouseEnter={e => { if (!busy) e.currentTarget.style.opacity = "0.9"; }}
+                onMouseLeave={e => { if (!busy) e.currentTarget.style.opacity = "1"; }}>
                 {busy && <Loader2 style={{ width: 12, height: 12, animation: "spin 1s linear infinite" }} />}
                 {busy ? "Updating…" : "Update Password →"}
             </button>
@@ -172,7 +167,7 @@ function ActiveSessions() {
     };
 
     if (loading) return (
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "20px 0", color: "rgba(239,239,239,0.35)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "20px 0", color: "rgba(248,250,252,0.35)" }}>
             <Loader2 style={{ width: 14, height: 14, animation: "spin 1s linear infinite" }} />
             <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase" }}>Loading sessions…</span>
         </div>
@@ -183,38 +178,38 @@ function ActiveSessions() {
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginBottom: "20px" }}>
                 {sessions.map((s, i) => (
                     <div key={s.session_id}
-                        style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "14px 16px", border: `1px solid ${i === 0 ? "rgba(245,196,0,0.25)" : "rgba(239,239,239,0.07)"}`, background: i === 0 ? "rgba(245,196,0,0.03)" : "transparent", transition: "all 0.15s" }}>
-                        <Monitor style={{ width: 16, height: 16, color: i === 0 ? "#F5C400" : "rgba(239,239,239,0.3)", flexShrink: 0, marginTop: 2 }} />
+                        style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "14px 16px", borderRadius: "12px", border: `1px solid ${i === 0 ? "rgba(248,250,252,0.22)" : "rgba(248,250,252,0.07)"}`, background: i === 0 ? "rgba(248,250,252,0.03)" : "transparent", transition: "all 0.15s" }}>
+                        <Monitor style={{ width: 16, height: 16, color: i === 0 ? "#F8FAFC" : "rgba(248,250,252,0.3)", flexShrink: 0, marginTop: 2 }} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
-                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "14px", fontWeight: 600, color: "#EFEFEF" }}>
+                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "14px", fontWeight: 600, color: "#F8FAFC" }}>
                                     {(s.device_hint || "Unknown device").slice(0, 60)}
                                 </span>
                                 {i === 0 && (
-                                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", fontWeight: 700, letterSpacing: "0.12em", color: "#F5C400", border: "1px solid rgba(245,196,0,0.4)", padding: "2px 7px", background: "rgba(245,196,0,0.08)", textTransform: "uppercase" }}>CURRENT</span>
+                                    <span style={{ fontSize: "10px", fontWeight: 600, color: "#F8FAFC", border: "1px solid rgba(248,250,252,0.3)", borderRadius: "9999px", padding: "2px 8px", background: "rgba(248,250,252,0.08)" }}>Current</span>
                                 )}
                             </div>
-                            <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", color: "rgba(239,239,239,0.35)", letterSpacing: "0.08em" }}>
+                            <div style={{ fontSize: "11px", color: "rgba(248,250,252,0.45)" }}>
                                 {s.ip_address} · Last active {new Date(s.last_used_at).toLocaleString()}
                             </div>
                         </div>
                     </div>
                 ))}
                 {sessions.length === 0 && (
-                    <div style={{ padding: "20px", textAlign: "center", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(239,239,239,0.3)" }}>
+                    <div style={{ padding: "20px", textAlign: "center", fontSize: "12px", color: "rgba(248,250,252,0.4)" }}>
                         No active sessions found
                     </div>
                 )}
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <button onClick={load} disabled={loading}
-                    style={{ display: "flex", alignItems: "center", gap: "6px", background: "transparent", border: "1px solid rgba(239,239,239,0.1)", color: "rgba(239,239,239,0.4)", padding: "8px 14px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.14em", textTransform: "uppercase", cursor: "pointer", transition: "all 0.15s" }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(245,196,0,0.4)"; e.currentTarget.style.color = "#F5C400"; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(239,239,239,0.1)"; e.currentTarget.style.color = "rgba(239,239,239,0.4)"; }}>
-                    <RefreshCw style={{ width: 11, height: 11 }} /> Refresh
+                    style={{ display: "flex", alignItems: "center", gap: "6px", background: "transparent", border: "1px solid rgba(248,250,252,0.14)", borderRadius: "9999px", color: "rgba(248,250,252,0.65)", padding: "8px 16px", fontSize: "11px", fontWeight: 500, cursor: "pointer", transition: "all 0.15s" }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(248,250,252,0.4)"; e.currentTarget.style.color = "#F8FAFC"; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(248,250,252,0.14)"; e.currentTarget.style.color = "rgba(248,250,252,0.65)"; }}>
+                    <RefreshCw style={{ width: 12, height: 12 }} /> Refresh
                 </button>
                 <button onClick={logoutAll} disabled={busy}
-                    style={{ display: "flex", alignItems: "center", gap: "6px", background: "transparent", border: "1px solid rgba(185,28,28,0.35)", color: "#fca5a5", padding: "8px 16px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, cursor: busy ? "not-allowed" : "pointer", transition: "all 0.15s" }}
+                    style={{ display: "flex", alignItems: "center", gap: "6px", background: "transparent", border: "1px solid rgba(185,28,28,0.35)", borderRadius: "9999px", color: "#fca5a5", padding: "8px 16px", fontSize: "11px", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer", transition: "all 0.15s" }}
                     onMouseEnter={e => { e.currentTarget.style.background = "rgba(185,28,28,0.12)"; e.currentTarget.style.borderColor = "rgba(185,28,28,0.6)"; }}
                     onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(185,28,28,0.35)"; }}>
                     <LogOut style={{ width: 11, height: 11 }} />
@@ -243,47 +238,43 @@ export default function AccountPage() {
     };
 
     if (loading || !user) return (
-        <div style={{ minHeight: "100vh", background: "#0D0D0D", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Loader2 style={{ width: 18, height: 18, color: "#F5C400", animation: "spin 1s linear infinite" }} />
+        <div style={{ minHeight: "100vh", background: "#192233", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Loader2 style={{ width: 18, height: 18, color: "#F8FAFC", animation: "spin 1s linear infinite" }} />
             <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
         </div>
     );
 
     return (
-        <div style={{ maxWidth: "820px", margin: "0 auto", padding: "40px 32px", cursor: "none" }}>
+        <div style={{ maxWidth: "820px", margin: "0 auto", padding: "40px 32px" }}>
 
             {/* ── Page header ─────────────────────────────────────────────── */}
-            <header style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "36px", flexWrap: "wrap", gap: "16px", paddingBottom: "24px", borderBottom: "1px solid rgba(239,239,239,0.07)" }}>
+            <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "28px", flexWrap: "wrap", gap: "16px", paddingBottom: "24px", borderBottom: "1px solid rgba(248,250,252,0.08)" }}>
                 <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
-                        <div style={{ width: "18px", height: "2px", background: "#F5C400" }} />
-                        <span style={{ fontFamily: '"Barlow", sans-serif', fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: "#F5C400" }}>// ACCOUNT</span>
-                    </div>
-                    <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(32px,4vw,48px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#EFEFEF", margin: 0, lineHeight: 1 }}>
+                    <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(32px,4vw,48px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#F8FAFC", margin: 0, lineHeight: 1 }}>
                         {user.full_name}
                     </h1>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px", flexWrap: "wrap" }}>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "11px", color: "rgba(239,239,239,0.5)", letterSpacing: "0.08em" }}>{user.email}</span>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#F5C400", border: "1px solid rgba(245,196,0,0.3)", padding: "2px 8px", background: "rgba(245,196,0,0.05)" }}>
+                        <span style={{ fontSize: "12px", color: "rgba(248,250,252,0.55)" }}>{user.email}</span>
+                        <span style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#F8FAFC", border: "1px solid rgba(248,250,252,0.22)", borderRadius: "9999px", padding: "2px 10px", background: "rgba(248,250,252,0.06)" }}>
                             {(user.plan || "FREE").toUpperCase()}
                         </span>
                         {user.role && user.role !== "user" && (
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(239,239,239,0.5)", border: "1px solid rgba(239,239,239,0.1)", padding: "2px 8px" }}>
+                            <span style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(248,250,252,0.6)", border: "1px solid rgba(248,250,252,0.12)", borderRadius: "9999px", padding: "2px 10px" }}>
                                 {user.role.toUpperCase()}
                             </span>
                         )}
                     </div>
                 </div>
                 <button onClick={handleLogout}
-                    style={{ display: "flex", alignItems: "center", gap: "7px", background: "transparent", border: "1px solid rgba(239,239,239,0.12)", color: "rgba(239,239,239,0.5)", padding: "9px 18px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, cursor: "pointer", transition: "all 0.15s" }}
-                    onMouseEnter={e => { e.currentTarget.style.color = "#EFEFEF"; e.currentTarget.style.borderColor = "rgba(239,239,239,0.35)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = "rgba(239,239,239,0.5)"; e.currentTarget.style.borderColor = "rgba(239,239,239,0.12)"; }}>
-                    <LogOut style={{ width: 12, height: 12 }} /> Sign Out
+                    style={{ display: "flex", alignItems: "center", gap: "7px", background: "#1E293D", border: "1px solid rgba(248,250,252,0.14)", borderRadius: "9999px", color: "rgba(248,250,252,0.75)", padding: "9px 18px", fontSize: "12px", fontWeight: 500, cursor: "pointer", transition: "all 0.15s" }}
+                    onMouseEnter={e => { e.currentTarget.style.color = "#F8FAFC"; e.currentTarget.style.borderColor = "rgba(248,250,252,0.35)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = "rgba(248,250,252,0.75)"; e.currentTarget.style.borderColor = "rgba(248,250,252,0.14)"; }}>
+                    <LogOut style={{ width: 13, height: 13 }} /> Sign Out
                 </button>
             </header>
 
             {/* ── Sub-nav ──────────────────────────────────────────────────── */}
-            <nav style={{ display: "flex", gap: "0", borderBottom: "1px solid rgba(239,239,239,0.08)", marginBottom: "32px" }}>
+            <nav style={{ display: "inline-flex", gap: "6px", background: "#1E293D", border: "1px solid rgba(248,250,252,0.08)", borderRadius: "9999px", padding: "5px", marginBottom: "32px" }}>
                 {[
                     { label: "Profile",      href: "/account" },
                     { label: "Organisation", href: "/account/organisation" },
@@ -292,7 +283,7 @@ export default function AccountPage() {
                     const active = pathname === tab.href;
                     return (
                         <Link key={tab.href} href={tab.href}
-                            style={{ fontFamily: '"Barlow", sans-serif', fontWeight: active ? 700 : 500, fontSize: "12px", letterSpacing: "0.18em", textTransform: "uppercase", color: active ? "#F5C400" : "rgba(239,239,239,0.6)", textDecoration: "none", padding: "12px 24px", borderBottom: `2px solid ${active ? "#F5C400" : "transparent"}`, background: active ? "rgba(245,196,0,0.03)" : "transparent", transition: "all 0.15s" }}>
+                            style={{ fontWeight: 600, fontSize: "12px", borderRadius: "9999px", color: active ? "#131A26" : "rgba(248,250,252,0.65)", textDecoration: "none", padding: "8px 18px", background: active ? "#F8FAFC" : "transparent", transition: "all 0.15s" }}>
                             {tab.label}
                         </Link>
                     );
@@ -300,7 +291,7 @@ export default function AccountPage() {
             </nav>
 
             {/* ── Profile info ─────────────────────────────────────────────── */}
-            <Section title="Profile Information" eyebrow="// Identity">
+            <Section title="Profile Information">
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 32px" }}>
                     <Field label="Full Name"       value={user.full_name} />
                     <Field label="Email"           value={user.email} />
@@ -312,12 +303,12 @@ export default function AccountPage() {
             </Section>
 
             {/* ── Change password ───────────────────────────────────────────── */}
-            <Section title="Change Password" eyebrow="// Security">
+            <Section title="Change Password">
                 <ChangePasswordForm />
             </Section>
 
             {/* ── Active sessions ───────────────────────────────────────────── */}
-            <Section title="Active Sessions" eyebrow="// Sessions">
+            <Section title="Active Sessions">
                 <ActiveSessions />
             </Section>
 

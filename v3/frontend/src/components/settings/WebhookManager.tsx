@@ -32,7 +32,7 @@ const inputStyle: React.CSSProperties = {
     fontSize: '11px',
     fontWeight: 500,
     background: '#0d0d0d',
-    border: '1px solid rgba(239,239,239,0.15)',
+    border: '1px solid rgba(248,250,252,0.15)',
     color: '#EFEFEF',
     padding: '10px 16px',
     width: '100%',
@@ -177,13 +177,13 @@ export const WebhookManager: React.FC = () => {
                     <h3 style={{ fontFamily: '"Barlow", sans-serif', fontSize: '18px', fontWeight: 700, color: '#EFEFEF', margin: 0, letterSpacing: '0.03em' }}>
                         WEBHOOK INTEGRATIONS
                     </h3>
-                    <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: '13px', fontWeight: 400, color: 'rgba(239,239,239,0.6)', lineHeight: 1.7, marginTop: '6px' }}>
+                    <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: '13px', fontWeight: 400, color: 'rgba(248,250,252,0.6)', lineHeight: 1.7, marginTop: '6px' }}>
                         Receive real-time push notifications when async jobs or redactions complete.
                     </p>
                 </div>
                 {!showCreate && !createdSecret && (
                     <button onClick={() => setShowCreate(true)}
-                        className="flex items-center gap-2 bg-[rgba(245,196,0,0.1)] hover:bg-[rgba(245,196,0,0.2)] text-[#F5C400] transition-colors border border-[rgba(245,196,0,0.2)] px-4 py-2"
+                        className="flex items-center gap-2 bg-[rgba(248,250,252,0.1)] hover:bg-[rgba(248,250,252,0.2)] text-[#F8FAFC] transition-colors border border-[rgba(248,250,252,0.2)] px-4 py-2"
                         style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em' }}>
                         <Plus size={14} /> NEW WEBHOOK
                     </button>
@@ -203,7 +203,7 @@ export const WebhookManager: React.FC = () => {
                     <h4 style={{ fontFamily: '"Barlow", sans-serif', fontSize: '16px', fontWeight: 700, color: '#4ade80', marginBottom: '8px' }}>
                         WEBHOOK REGISTERED SUCCESSFULLY
                     </h4>
-                    <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: '14px', color: 'rgba(239,239,239,0.7)', marginBottom: '16px' }}>
+                    <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: '14px', color: 'rgba(248,250,252,0.7)', marginBottom: '16px' }}>
                         Please save your signing secret below. <strong>It will not be shown again.</strong><br/>
                         Use this secret to verify the <span style={{ color: '#EFEFEF', fontFamily: '"IBM Plex Mono", monospace', fontSize: '12px' }}>X-Ciphera-Signature</span> HMAC-SHA256 header.
                     </p>
@@ -213,12 +213,12 @@ export const WebhookManager: React.FC = () => {
                             {createdSecret}
                         </div>
                         <button onClick={() => handleCopy(createdSecret, 'secret')}
-                            className="bg-[#0d0d0d] border border-[rgba(239,239,239,0.2)] hover:bg-[rgba(239,239,239,0.1)] text-[#EFEFEF] px-4 py-3 transition-colors flex items-center justify-center min-w-[50px]">
+                            className="bg-[#0d0d0d] border border-[rgba(248,250,252,0.2)] hover:bg-[rgba(248,250,252,0.1)] text-[#EFEFEF] px-4 py-3 transition-colors flex items-center justify-center min-w-[50px]">
                             {copied === 'secret' ? <Check size={16} className="text-[#4ade80]" /> : <Copy size={16} />}
                         </button>
                     </div>
                     <button onClick={() => setCreatedSecret(null)}
-                        className="mt-6 text-[#EFEFEF] border border-[rgba(239,239,239,0.2)] hover:bg-[rgba(239,239,239,0.05)] px-6 py-2 transition-colors"
+                        className="mt-6 text-[#EFEFEF] border border-[rgba(248,250,252,0.2)] hover:bg-[rgba(248,250,252,0.05)] px-6 py-2 transition-colors"
                         style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em' }}>
                         I HAVE SAVED MY SECRET
                     </button>
@@ -226,36 +226,36 @@ export const WebhookManager: React.FC = () => {
             )}
 
             {showCreate && !createdSecret && (
-                <div className="p-6 bg-[#131315] border border-[rgba(239,239,239,0.15)] animate-stage-in">
+                <div className="p-6 bg-[#131315] border border-[rgba(248,250,252,0.15)] animate-stage-in">
                     <h4 style={{ fontFamily: '"Barlow", sans-serif', fontSize: '16px', fontWeight: 700, color: '#EFEFEF', marginBottom: '20px' }}>
                         REGISTER WEBHOOK
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2 md:col-span-2">
-                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(239,239,239,0.5)', textTransform: 'uppercase' }}>Webhook URL</label>
+                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(248,250,252,0.5)', textTransform: 'uppercase' }}>Webhook URL</label>
                             <input value={url} onChange={e => setUrl(e.target.value)} placeholder="https://api.yourdomain.com/webhooks/ciphera" style={inputStyle} />
                         </div>
                         <div className="space-y-2">
-                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(239,239,239,0.5)', textTransform: 'uppercase' }}>Description (Optional)</label>
+                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(248,250,252,0.5)', textTransform: 'uppercase' }}>Description (Optional)</label>
                             <input value={desc} onChange={e => setDesc(e.target.value)} placeholder="e.g. Production Billing" style={inputStyle} />
                         </div>
                         <div className="space-y-2">
-                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(239,239,239,0.5)', textTransform: 'uppercase' }}>API Key ID Scope (Optional)</label>
+                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(248,250,252,0.5)', textTransform: 'uppercase' }}>API Key ID Scope (Optional)</label>
                             <input value={apiKeyId} onChange={e => setApiKeyId(e.target.value)} placeholder="key_... (Leave blank for all)" style={inputStyle} />
                         </div>
                         <div className="space-y-2 md:col-span-2">
-                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(239,239,239,0.5)', textTransform: 'uppercase' }}>Events to subscribe to (comma separated)</label>
+                            <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: 'rgba(248,250,252,0.5)', textTransform: 'uppercase' }}>Events to subscribe to (comma separated)</label>
                             <input value={events} onChange={e => setEvents(e.target.value)} placeholder="redaction.complete, webhook.test" style={inputStyle} />
                         </div>
                     </div>
                     <div className="flex gap-4 mt-8">
                         <button onClick={createWebhook} disabled={createBusy || !url.trim()}
-                            className="bg-[#F5C400] hover:bg-[#d4a900] text-black px-6 py-2 transition-colors flex items-center gap-2 disabled:opacity-50"
+                            className="bg-[#F8FAFC] hover:bg-[#E2E8F0] text-black px-6 py-2 transition-colors flex items-center gap-2 disabled:opacity-50"
                             style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em' }}>
                             {createBusy ? <Loader2 size={14} className="animate-spin" /> : 'REGISTER'}
                         </button>
                         <button onClick={() => setShowCreate(false)}
-                            className="bg-transparent border border-[rgba(239,239,239,0.2)] hover:bg-[rgba(239,239,239,0.05)] text-[#EFEFEF] px-6 py-2 transition-colors"
+                            className="bg-transparent border border-[rgba(248,250,252,0.2)] hover:bg-[rgba(248,250,252,0.05)] text-[#EFEFEF] px-6 py-2 transition-colors"
                             style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em' }}>
                             CANCEL
                         </button>
@@ -266,54 +266,54 @@ export const WebhookManager: React.FC = () => {
             {!createdSecret && (
                 <div className="space-y-4">
                     {loading ? (
-                        <div className="py-10 text-center text-[rgba(239,239,239,0.4)]">
+                        <div className="py-10 text-center text-[rgba(248,250,252,0.4)]">
                             <Loader2 className="mx-auto animate-spin mb-4" />
                             <p style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px' }}>LOADING WEBHOOKS...</p>
                         </div>
                     ) : webhooks.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center py-16 bg-[#131315] border border-[rgba(239,239,239,0.15)] animate-stage-in relative overflow-hidden">
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#F5C400] blur-[100px] rounded-full opacity-[0.03] pointer-events-none" />
+                        <div className="flex flex-col items-center justify-center py-16 bg-[#131315] border border-[rgba(248,250,252,0.15)] animate-stage-in relative overflow-hidden">
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#F8FAFC] blur-[100px] rounded-full opacity-[0.03] pointer-events-none" />
                             <div className="p-4 rounded-2xl bg-[#1A1A1A] border border-[#2A2A2A] mb-4 relative z-10">
-                                <WebhookIcon className="w-8 h-8 text-[#F5C400]/60" />
+                                <WebhookIcon className="w-8 h-8 text-[#F8FAFC]/60" />
                             </div>
                             <h4 style={{ fontFamily: '"Barlow", sans-serif', fontSize: '18px', fontWeight: 700, color: '#EFEFEF', marginBottom: '8px' }} className="relative z-10">
                                 No Webhooks Registered
                             </h4>
-                            <p style={{ fontFamily: '"SF Pro Display", sans-serif', fontSize: '13px', color: 'rgba(239,239,239,0.5)', maxWidth: '300px', textAlign: 'center', marginBottom: '24px' }} className="relative z-10">
+                            <p style={{ fontFamily: '"SF Pro Display", sans-serif', fontSize: '13px', color: 'rgba(248,250,252,0.5)', maxWidth: '300px', textAlign: 'center', marginBottom: '24px' }} className="relative z-10">
                                 Register a webhook to receive real-time push notifications when asynchronous redaction jobs complete.
                             </p>
                             <button onClick={() => setShowCreate(true)}
-                                className="flex items-center gap-2 bg-[rgba(245,196,0,0.1)] hover:bg-[rgba(245,196,0,0.2)] text-[#F5C400] transition-colors border border-[rgba(245,196,0,0.2)] px-6 py-2.5 relative z-10"
+                                className="flex items-center gap-2 bg-[rgba(248,250,252,0.1)] hover:bg-[rgba(248,250,252,0.2)] text-[#F8FAFC] transition-colors border border-[rgba(248,250,252,0.2)] px-6 py-2.5 relative z-10"
                                 style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em' }}>
                                 <Plus size={14} /> NEW WEBHOOK
                             </button>
                         </div>
                     ) : (
                         webhooks.map((wh) => (
-                            <div key={wh.webhook_id} className="bg-[#131315] border border-[rgba(239,239,239,0.15)] relative group">
-                                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[rgba(245,196,0,0.5)]" />
+                            <div key={wh.webhook_id} className="bg-[#131315] border border-[rgba(248,250,252,0.15)] relative group">
+                                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[rgba(248,250,252,0.5)]" />
                                 
                                 <div className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-3 mb-2">
                                             <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '13px', color: '#EFEFEF' }}>{wh.webhook_id}</span>
                                             {wh.description && (
-                                                <span className="px-2 py-0.5 bg-[rgba(239,239,239,0.05)] text-[10px] text-[rgba(239,239,239,0.7)]" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
+                                                <span className="px-2 py-0.5 bg-[rgba(248,250,252,0.05)] text-[10px] text-[rgba(248,250,252,0.7)]" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
                                                     {wh.description}
                                                 </span>
                                             )}
                                             {wh.api_key_id && (
-                                                <span className="px-2 py-0.5 bg-[rgba(245,196,0,0.1)] text-[#F5C400] text-[10px]" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
+                                                <span className="px-2 py-0.5 bg-[rgba(248,250,252,0.1)] text-[#F8FAFC] text-[10px]" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
                                                     SCOPED: {wh.api_key_id.substring(0,8)}...
                                                 </span>
                                             )}
                                         </div>
-                                        <p style={{ fontFamily: '"SF Pro Display", sans-serif', fontSize: '13px', color: 'rgba(239,239,239,0.5)', wordBreak: 'break-all' }}>
+                                        <p style={{ fontFamily: '"SF Pro Display", sans-serif', fontSize: '13px', color: 'rgba(248,250,252,0.5)', wordBreak: 'break-all' }}>
                                             {wh.url}
                                         </p>
                                         <div className="mt-3 flex gap-2 flex-wrap">
                                             {wh.events.map(ev => (
-                                                <span key={ev} className="px-2 py-0.5 border border-[rgba(239,239,239,0.1)] text-[10px] text-[#EFEFEF] opacity-70" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
+                                                <span key={ev} className="px-2 py-0.5 border border-[rgba(248,250,252,0.1)] text-[10px] text-[#EFEFEF] opacity-70" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
                                                     {ev}
                                                 </span>
                                             ))}
@@ -322,19 +322,19 @@ export const WebhookManager: React.FC = () => {
                                     <div className="flex gap-2">
                                         <Tooltip content="Send Test Ping">
                                             <button onClick={() => pingWebhook(wh.webhook_id)} disabled={pinging === wh.webhook_id}
-                                                className="p-2 border border-[rgba(239,239,239,0.15)] hover:bg-[rgba(245,196,0,0.1)] hover:text-[#F5C400] hover:border-[#F5C400] text-[rgba(239,239,239,0.5)] transition-colors">
+                                                className="p-2 border border-[rgba(248,250,252,0.15)] hover:bg-[rgba(248,250,252,0.1)] hover:text-[#F8FAFC] hover:border-[#F8FAFC] text-[rgba(248,250,252,0.5)] transition-colors">
                                                 {pinging === wh.webhook_id ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
                                             </button>
                                         </Tooltip>
                                         <Tooltip content="Delivery History">
                                             <button onClick={() => loadDeliveries(wh.webhook_id)}
-                                                className="p-2 border border-[rgba(239,239,239,0.15)] hover:bg-[rgba(239,239,239,0.1)] text-[rgba(239,239,239,0.5)] hover:text-[#EFEFEF] transition-colors">
+                                                className="p-2 border border-[rgba(248,250,252,0.15)] hover:bg-[rgba(248,250,252,0.1)] text-[rgba(248,250,252,0.5)] hover:text-[#EFEFEF] transition-colors">
                                                 <Activity size={16} />
                                             </button>
                                         </Tooltip>
                                         <Tooltip content="Delete Webhook">
                                             <button onClick={() => setDeleteWebhookId(wh.webhook_id)}
-                                                className="p-2 border border-[rgba(239,239,239,0.15)] hover:bg-[rgba(239,68,68,0.1)] hover:text-[#ef4444] hover:border-[#ef4444] text-[rgba(239,239,239,0.5)] transition-colors">
+                                                className="p-2 border border-[rgba(248,250,252,0.15)] hover:bg-[rgba(239,68,68,0.1)] hover:text-[#ef4444] hover:border-[#ef4444] text-[rgba(248,250,252,0.5)] transition-colors">
                                                 <Trash2 size={16} />
                                             </button>
                                         </Tooltip>
@@ -349,21 +349,21 @@ export const WebhookManager: React.FC = () => {
                                 )}
 
                                 {showDeliveries === wh.webhook_id && (
-                                    <div className="border-t border-[rgba(239,239,239,0.15)] bg-[#0d0d0d] p-5">
+                                    <div className="border-t border-[rgba(248,250,252,0.15)] bg-[#0d0d0d] p-5">
                                         <h5 style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', color: '#EFEFEF', marginBottom: '12px' }}>RECENT DELIVERIES</h5>
                                         {deliveries.length === 0 ? (
-                                            <p className="text-[12px] text-[rgba(239,239,239,0.4)]">No deliveries recorded in the last 7 days.</p>
+                                            <p className="text-[12px] text-[rgba(248,250,252,0.4)]">No deliveries recorded in the last 7 days.</p>
                                         ) : (
                                             <div className="space-y-2">
                                                 {deliveries.map(d => (
-                                                    <div key={d.delivery_id} className="flex items-center justify-between p-2 border border-[rgba(239,239,239,0.05)] bg-[#131315]">
+                                                    <div key={d.delivery_id} className="flex items-center justify-between p-2 border border-[rgba(248,250,252,0.05)] bg-[#131315]">
                                                         <div className="flex items-center gap-3">
                                                             <div className={`w-1.5 h-1.5 rounded-full ${d.status === 'success' ? 'bg-[#4ade80]' : 'bg-[#ef4444]'}`} />
-                                                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', color: 'rgba(239,239,239,0.8)' }}>
+                                                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', color: 'rgba(248,250,252,0.8)' }}>
                                                                 {d.event}
                                                             </span>
                                                         </div>
-                                                        <div className="flex items-center gap-4 text-[10px] text-[rgba(239,239,239,0.5)]" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
+                                                        <div className="flex items-center gap-4 text-[10px] text-[rgba(248,250,252,0.5)]" style={{ fontFamily: '"IBM Plex Mono", monospace' }}>
                                                             {d.http_status_code && <span>HTTP {d.http_status_code}</span>}
                                                             {d.response_time_ms && <span>{d.response_time_ms}ms</span>}
                                                             <span>{d.delivered_at ? new Date(d.delivered_at).toLocaleString() : '—'}</span>

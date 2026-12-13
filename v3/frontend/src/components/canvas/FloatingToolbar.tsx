@@ -23,7 +23,7 @@ export const FloatingToolbar: React.FC = () => {
                         key={tool.id}
                         onClick={() => setActiveTool(tool.id)}
                         className={`p-3 rounded-lg transition-all duration-200 group relative ${isActive
-                            ? 'bg-[#FFA500] text-black shadow-[0_0_15px_rgba(255,165,0,0.3)]'
+                            ? 'bg-[#F8FAFC] text-black shadow-[0_0_15px_rgba(248,250,252,0.3)]'
                             : 'text-gray-400 hover:text-white hover:bg-[#2A2A2A]'
                             }`}
                         title={tool.label}

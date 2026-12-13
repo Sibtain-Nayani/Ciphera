@@ -31,13 +31,13 @@ export function MobileDrawer() {
                         animate={{ x: 0 }}
                         exit={{ x: "-100%" }}
                         transition={designTokens.animations.drawerSpring}
-                        className="fixed inset-y-0 left-0 w-64 bg-[#141414] border-r border-[#3B3B3B] z-50 md:hidden flex flex-col p-4"
+                        className="fixed inset-y-0 left-0 w-64 bg-[#1B2538] border-r border-[#3B3B3B] z-50 md:hidden flex flex-col p-4"
                     >
                         <div className="flex items-center justify-between mb-8">
                             <span className="font-semibold text-xl text-white">Navigation</span>
                             <button
                                 onClick={() => setMobileMenu(false)}
-                                className="w-8 h-8 rounded-full bg-[#1E1E1E] flex items-center justify-center text-muted-foreground hover:text-white transition-colors"
+                                className="w-8 h-8 rounded-full bg-[#26344E] flex items-center justify-center text-muted-foreground hover:text-white transition-colors"
                             >
                                 ✕
                             </button>
@@ -49,7 +49,7 @@ export function MobileDrawer() {
                                 onClick={() => setMobileMenu(false)}
                                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${pathname === "/dashboard"
                                         ? "bg-primary text-black"
-                                        : "bg-transparent text-gray-400 hover:text-white hover:bg-[#1E1E1E]"
+                                        : "bg-transparent text-gray-400 hover:text-white hover:bg-[#26344E]"
                                     }`}
                             >
                                 <LayoutDashboard className="w-5 h-5 shrink-0" />
@@ -60,7 +60,7 @@ export function MobileDrawer() {
                                 onClick={() => setMobileMenu(false)}
                                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${pathname === "/redact"
                                         ? "bg-primary text-black"
-                                        : "bg-transparent text-gray-400 hover:text-white hover:bg-[#1E1E1E]"
+                                        : "bg-transparent text-gray-400 hover:text-white hover:bg-[#26344E]"
                                     }`}
                             >
                                 <ShieldCheck className="w-5 h-5 shrink-0" />
@@ -71,7 +71,7 @@ export function MobileDrawer() {
                                 onClick={() => setMobileMenu(false)}
                                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${pathname === "/settings"
                                         ? "bg-primary text-black"
-                                        : "bg-transparent text-gray-400 hover:text-white hover:bg-[#1E1E1E]"
+                                        : "bg-transparent text-gray-400 hover:text-white hover:bg-[#26344E]"
                                     }`}
                             >
                                 <Settings className="w-5 h-5 shrink-0" />

@@ -66,7 +66,7 @@ export const ShapeLayer: React.FC<ShapeLayerProps> = ({
     const getFill = (type: string): string => {
         switch (type) {
             case 'mask':  return '#F0F0F0';            // white paper camouflage
-            case 'blur':  return 'rgba(255,165,0,0.6)'; // orange review indicator
+            case 'blur':  return 'rgba(248,250,252,0.6)'; // orange review indicator
             default:      return '#1C1C1C';             // solid dark — classic redaction
         }
     };
@@ -74,7 +74,7 @@ export const ShapeLayer: React.FC<ShapeLayerProps> = ({
     const getStroke = (type: string): string => {
         switch (type) {
             case 'mask': return '#CCCCCC';
-            case 'blur': return '#FFA500';
+            case 'blur': return '#F8FAFC';
             default:     return '#111111';
         }
     };
@@ -179,10 +179,10 @@ export const ShapeLayer: React.FC<ShapeLayerProps> = ({
             {!isLocked && (
                 <Transformer
                     ref={transformerRef}
-                    anchorStroke="#FFA500"
-                    anchorFill="#FFA500"
+                    anchorStroke="#F8FAFC"
+                    anchorFill="#F8FAFC"
                     anchorSize={7}
-                    borderStroke="#FFA500"
+                    borderStroke="#F8FAFC"
                     borderDash={[3, 3]}
                     boundBoxFunc={(oldBox, newBox) => {
                         if (newBox.width < 5 || newBox.height < 5) return oldBox;

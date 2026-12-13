@@ -4,172 +4,268 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-    LayoutDashboard, ShieldCheck, Settings,
-    Layers, ChevronLeft, ChevronRight, LogOut, UserPlus, Lock,
+    LayoutDashboard,
+    ShieldCheck,
+    Settings,
+    Layers,
+    ChevronLeft,
+    ChevronRight,
+    LogOut,
+    UserPlus,
+    Lock,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { Logo } from "@/components/layout/Logo";
 
 const NAV = [
-    { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard",        sublabel: "Analytics overview" },
-    { href: "/redact",    icon: ShieldCheck,     label: "Workspace",        sublabel: "Document sanitization" },
-    { href: "/batch",     icon: Layers,          label: "Batch Processing", sublabel: "Automated redaction" },
-    { href: "/settings",  icon: Settings,        label: "Settings",         sublabel: "Engine configuration" },
+    { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+    { href: "/redact", icon: ShieldCheck, label: "Workspace" },
+    { href: "/batch", icon: Layers, label: "Batch" },
+    { href: "/settings", icon: Settings, label: "Settings" },
 ];
 
-export function AppSidebar() {
-    const pathname            = usePathname();
-    const router              = useRouter();
+export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?: boolean; onToggleCollapse?: () => void }) {
+    const pathname = usePathname();
+    const router = useRouter();
     const { user, logout, isGuest } = useAuth();
-    const [collapsed, setCollapsed] = useState(false);
 
     const handleLogout = async () => {
         await logout();
-        // Clear both cookies — real account and guest
         document.cookie = "ciphera_authed=; path=/; max-age=0; SameSite=Lax";
         document.cookie = "ciphera_guest=; path=/; max-age=0; SameSite=Lax";
         router.replace("/");
     };
 
     return (
-        <aside style={{
-            width: collapsed ? "72px" : "260px",
-            background: "#080808",
-            borderRight: "1px solid rgba(239,239,239,0.07)",
-            transition: "width 0.25s ease",
-            display: "flex", flexDirection: "column",
-            flexShrink: 0, height: "100vh",
-        }}>
-
-            {/* ── Logo ─────────────────────────────────────────────────── */}
-            <Link href="/" style={{ height: "64px", display: "flex", alignItems: "center", gap: "12px", padding: "0 20px", borderBottom: "1px solid rgba(239,239,239,0.07)", textDecoration: "none", flexShrink: 0 }}>
-                <div style={{ width: "28px", height: "28px", background: "#F5C400", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <ShieldCheck style={{ width: "16px", height: "16px", color: "#080808" }} />
-                </div>
+        <aside
+            className="hidden md:flex flex-col fixed left-4 top-1/2 -translate-y-1/2 z-40"
+            style={{
+                width: collapsed ? "72px" : "236px",
+                height: "fit-content",
+                maxHeight: "calc(100vh - 32px)",
+                background: "#192233",
+                border: "1px solid rgba(248, 250, 252, 0.14)",
+                borderRadius: "24px",
+                transition: "width 0.25s ease",
+                overflow: "hidden",
+            }}
+        >
+            {/* Brand Header */}
+            <Link
+                href="/"
+                style={{
+                    height: "64px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: collapsed ? "center" : "flex-start",
+                    gap: "10px",
+                    padding: collapsed ? "0" : "0 20px",
+                    borderBottom: "1px solid rgba(248,250,252,0.08)",
+                    textDecoration: "none",
+                    flexShrink: 0,
+                }}
+            >
+                <Logo className="w-7 h-7 shrink-0" />
                 {!collapsed && (
-                    <div style={{ display: "flex", flexDirection: "column" }}>
-                        <div style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "20px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#EFEFEF", lineHeight: 1 }}>Ciphera</div>
-                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.15em", color: "rgba(239,239,239,0.4)", textTransform: "uppercase", marginTop: "3px" }}>V3</div>
-                    </div>
+                    <span
+                        style={{
+                            fontFamily: '"Barlow Condensed", sans-serif',
+                            fontWeight: 900,
+                            fontSize: "19px",
+                            letterSpacing: "0.10em",
+                            textTransform: "uppercase",
+                            color: "#F8FAFC",
+                            lineHeight: 1,
+                        }}
+                    >
+                        Ciphera
+                    </span>
                 )}
             </Link>
 
-            {/* ── Nav ──────────────────────────────────────────────────── */}
-            <nav style={{ flex: 1, padding: "12px 10px", display: "flex", flexDirection: "column", gap: "4px", overflow: "hidden" }}>
-                {NAV.map(({ href, icon: Icon, label, sublabel }) => {
+            {/* Pill Navigation */}
+            <nav
+                style={{
+                    flex: 1,
+                    padding: "16px 12px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "6px",
+                    overflowY: "auto",
+                }}
+            >
+                {NAV.map(({ href, icon: Icon, label }) => {
                     const active = pathname === href || pathname.startsWith(href + "/");
                     const isLocked = isGuest && href === "/batch";
                     return (
-                        <Link key={href} href={isLocked ? "/register?prompt=batch_restricted" : href} style={{
-                            display: "flex", alignItems: "center", gap: "12px",
-                            padding: "12px 14px",
-                            borderLeft: active ? "3px solid #F5C400" : "3px solid transparent",
-                            background: active ? "rgba(245,196,0,0.06)" : "transparent",
-                            opacity: isLocked ? 0.65 : 1,
-                            textDecoration: "none", transition: "all 0.15s",
-                            position: "relative",
-                        }}
-                            onMouseEnter={e => { if (!active) { e.currentTarget.style.background = "rgba(239,239,239,0.03)"; e.currentTarget.style.borderLeft = "3px solid rgba(245,196,0,0.3)"; } }}
-                            onMouseLeave={e => { if (!active) { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderLeft = "3px solid transparent"; } }}>
-                            <Icon style={{ width: "18px", height: "18px", color: active ? "#F5C400" : "rgba(239,239,239,0.4)", flexShrink: 0, transition: "color 0.15s" }} />
+                        <Link
+                            key={href}
+                            href={isLocked ? "/register?prompt=batch_restricted" : href}
+                            title={collapsed ? label : undefined}
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: collapsed ? "center" : "flex-start",
+                                gap: "12px",
+                                padding: collapsed ? "11px" : "10px 16px",
+                                borderRadius: "9999px",
+                                background: active ? "#F8FAFC" : "transparent",
+                                color: active ? "#131A26" : "rgba(248,250,252,0.75)",
+                                opacity: isLocked ? 0.6 : 1,
+                                textDecoration: "none",
+                                transition: "all 0.15s ease",
+                                fontFamily: '"SF Pro Display", -apple-system, sans-serif',
+                                fontWeight: active ? 600 : 500,
+                                fontSize: "13px",
+                            }}
+                            onMouseEnter={(e) => {
+                                if (!active) {
+                                    e.currentTarget.style.background = "rgba(248,250,252,0.07)";
+                                    e.currentTarget.style.color = "#F8FAFC";
+                                }
+                            }}
+                            onMouseLeave={(e) => {
+                                if (!active) {
+                                    e.currentTarget.style.background = "transparent";
+                                    e.currentTarget.style.color = "rgba(248,250,252,0.75)";
+                                }
+                            }}
+                        >
+                            <Icon style={{ width: "17px", height: "17px", flexShrink: 0 }} />
                             {!collapsed && (
-                                <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: "2px", flex: 1 }}>
-                                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                                        <div style={{ fontFamily: '"Barlow", sans-serif', fontWeight: 600, fontSize: "14px", letterSpacing: "0.02em", color: active ? "#EFEFEF" : "rgba(239,239,239,0.7)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", transition: "color 0.15s" }}>{label}</div>
-                                        {isLocked && (
-                                            <span style={{ display: "inline-flex", alignItems: "center", gap: "3px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", color: "#F5C400", background: "rgba(245,196,0,0.12)", border: "1px solid rgba(245,196,0,0.3)", padding: "1px 5px", borderRadius: "2px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                                                <Lock style={{ width: 8, height: 8 }} />
-                                                PRO
-                                            </span>
-                                        )}
-                                    </div>
-                                    <div style={{ fontFamily: '"Barlow", sans-serif', fontSize: "11px", color: "rgba(239,239,239,0.5)", whiteSpace: "nowrap" }}>{sublabel}</div>
-                                </div>
+                                <span style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                    {label}
+                                </span>
                             )}
+                            {!collapsed && isLocked && <Lock style={{ width: 12, height: 12, opacity: 0.6 }} />}
                         </Link>
                     );
                 })}
             </nav>
 
-            {/* ── Bottom — user / guest ─────────────────────────────────── */}
-            <div style={{ borderTop: "1px solid rgba(239,239,239,0.07)", flexShrink: 0 }}>
-
-                {/* Real account row */}
+            {/* Footer User & Collapse */}
+            <div style={{ borderTop: "1px solid rgba(248,250,252,0.08)", padding: "12px", flexShrink: 0 }}>
                 {user && !isGuest && (
-                    <Link href="/account" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", textDecoration: "none", borderBottom: "1px solid rgba(239,239,239,0.07)", transition: "background 0.15s" }}
-                        onMouseEnter={e => e.currentTarget.style.background = "rgba(239,239,239,0.04)"}
-                        onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                        {/* Avatar */}
-                        <div style={{ width: "32px", height: "32px", background: "rgba(245,196,0,0.15)", border: "1px solid rgba(245,196,0,0.3)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                            <span style={{ fontFamily: '"Barlow", sans-serif', fontWeight: 700, fontSize: "16px", color: "#F5C400" }}>
-                                {user.full_name?.[0]?.toUpperCase() || "U"}
-                            </span>
+                    <Link
+                        href="/account"
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: collapsed ? "center" : "flex-start",
+                            gap: "10px",
+                            padding: "8px 10px",
+                            borderRadius: "14px",
+                            textDecoration: "none",
+                            marginBottom: "8px",
+                            transition: "background 0.15s",
+                        }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(248,250,252,0.06)")}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                    >
+                        <div
+                            style={{
+                                width: "30px",
+                                height: "30px",
+                                background: "rgba(248,250,252,0.12)",
+                                border: "1px solid rgba(248,250,252,0.22)",
+                                borderRadius: "50%",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                flexShrink: 0,
+                                color: "#F8FAFC",
+                                fontWeight: 700,
+                                fontSize: "13px",
+                            }}
+                        >
+                            {user.full_name?.[0]?.toUpperCase() || "U"}
                         </div>
                         {!collapsed && (
                             <div style={{ minWidth: 0, flex: 1 }}>
-                                <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontWeight: 600, fontSize: "14px", color: "#EFEFEF", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user.full_name}</div>
-                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#F5C400", marginTop: "2px" }}>{user.plan} plan</div>
+                                <div style={{ fontSize: "13px", fontWeight: 600, color: "#F8FAFC", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                    {user.full_name}
+                                </div>
+                                <div style={{ fontSize: "11px", color: "rgba(248,250,252,0.5)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                    {user.email}
+                                </div>
                             </div>
                         )}
                     </Link>
                 )}
 
-                {/* Guest row — show sign up CTA instead of account link */}
                 {user && isGuest && !collapsed && (
-                    <div style={{ padding: "12px 16px", borderBottom: "1px solid rgba(239,239,239,0.07)" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
-                            <div style={{ width: "32px", height: "32px", background: "rgba(239,239,239,0.06)", border: "1px solid rgba(239,239,239,0.12)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                                <span style={{ fontFamily: '"Barlow", sans-serif', fontWeight: 700, fontSize: "16px", color: "rgba(239,239,239,0.4)" }}>G</span>
-                            </div>
-                            <div>
-                                <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontWeight: 600, fontSize: "13px", color: "rgba(239,239,239,0.6)" }}>Guest Session</div>
-                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(239,239,239,0.3)", marginTop: "2px" }}>Data not saved</div>
-                            </div>
-                        </div>
-                        <Link href="/register" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "7px 0", background: "rgba(245,196,0,0.08)", border: "1px solid rgba(245,196,0,0.25)", textDecoration: "none", transition: "all 0.15s" }}
-                            onMouseEnter={e => { e.currentTarget.style.background = "rgba(245,196,0,0.14)"; e.currentTarget.style.borderColor = "rgba(245,196,0,0.5)"; }}
-                            onMouseLeave={e => { e.currentTarget.style.background = "rgba(245,196,0,0.08)"; e.currentTarget.style.borderColor = "rgba(245,196,0,0.25)"; }}>
-                            <UserPlus style={{ width: 12, height: 12, color: "#F5C400" }} />
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: "#F5C400" }}>Save your work →</span>
-                        </Link>
-                    </div>
+                    <Link
+                        href="/register"
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "6px",
+                            padding: "8px 12px",
+                            borderRadius: "9999px",
+                            background: "#F8FAFC",
+                            color: "#131A26",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            textDecoration: "none",
+                            marginBottom: "8px",
+                        }}
+                    >
+                        <UserPlus style={{ width: 13, height: 13 }} />
+                        <span>Save your work</span>
+                    </Link>
                 )}
 
-                {/* Collapsed guest avatar */}
-                {user && isGuest && collapsed && (
-                    <div style={{ padding: "12px 16px", borderBottom: "1px solid rgba(239,239,239,0.07)", display: "flex", justifyContent: "center" }}>
-                        <div style={{ width: "32px", height: "32px", background: "rgba(239,239,239,0.06)", border: "1px solid rgba(239,239,239,0.12)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                            <span style={{ fontFamily: '"Barlow", sans-serif', fontWeight: 700, fontSize: "16px", color: "rgba(239,239,239,0.4)" }}>G</span>
-                        </div>
-                    </div>
-                )}
-
-                {/* Status + collapse + logout */}
-                <div style={{ padding: "10px 14px", paddingBottom: "12px" }}>
-                    {!collapsed && (
-                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(239,239,239,0.4)", display: "flex", alignItems: "center", gap: "7px", marginBottom: "10px" }}>
-                            <div style={{ width: 7, height: 7, background: "#22c55e", borderRadius: "50%", flexShrink: 0, boxShadow: "0 0 8px rgba(34,197,94,0.5)" }} />
-                            Local inference active
-                        </div>
-                    )}
-                    <div style={{ display: "flex", gap: "6px" }}>
-                        <button onClick={() => setCollapsed(c => !c)}
-                            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: collapsed ? "center" : "flex-start", gap: "7px", padding: "7px 0", background: "transparent", border: "none", cursor: "pointer", color: "rgba(239,239,239,0.4)", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.1em", textTransform: "uppercase", transition: "color 0.15s" }}
-                            onMouseEnter={e => e.currentTarget.style.color = "#EFEFEF"}
-                            onMouseLeave={e => e.currentTarget.style.color = "rgba(239,239,239,0.4)"}>
-                            {collapsed
-                                ? <ChevronRight style={{ width: 15, height: 15 }} />
-                                : <><ChevronLeft style={{ width: 15, height: 15 }} /><span>Collapse</span></>
-                            }
-                        </button>
-                        {user && (
-                            <button onClick={handleLogout} title={isGuest ? "Exit guest session" : "Sign out"}
-                                style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "7px 10px", background: "transparent", border: "none", cursor: "pointer", color: "rgba(239,239,239,0.4)", transition: "color 0.15s" }}
-                                onMouseEnter={e => e.currentTarget.style.color = isGuest ? "#F5C400" : "#fca5a5"}
-                                onMouseLeave={e => e.currentTarget.style.color = "rgba(239,239,239,0.4)"}>
-                                <LogOut style={{ width: 15, height: 15 }} />
-                            </button>
+                <div style={{ display: "flex", flexDirection: collapsed ? "column" : "row", alignItems: "center", gap: "6px" }}>
+                    <button
+                        type="button"
+                        onClick={onToggleCollapse}
+                        style={{
+                            width: collapsed ? "100%" : undefined,
+                            flex: collapsed ? undefined : 1,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: collapsed ? "center" : "flex-start",
+                            gap: "6px",
+                            padding: "8px 10px",
+                            borderRadius: "9999px",
+                            background: "rgba(248,250,252,0.06)",
+                            border: "none",
+                            cursor: "pointer",
+                            color: "rgba(248,250,252,0.75)",
+                            fontSize: "11px",
+                            fontWeight: 500,
+                        }}
+                    >
+                        {collapsed ? (
+                            <ChevronRight style={{ width: 14, height: 14 }} />
+                        ) : (
+                            <>
+                                <ChevronLeft style={{ width: 14, height: 14 }} />
+                                <span>Collapse</span>
+                            </>
                         )}
-                    </div>
+                    </button>
+                    {user && (
+                        <button
+                            type="button"
+                            onClick={handleLogout}
+                            title={isGuest ? "Exit guest session" : "Sign out"}
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                padding: "8px 10px",
+                                borderRadius: "9999px",
+                                background: "rgba(248,250,252,0.05)",
+                                border: "none",
+                                cursor: "pointer",
+                                color: "rgba(248,250,252,0.7)",
+                            }}
+                        >
+                            <LogOut style={{ width: 14, height: 14 }} />
+                        </button>
+                    )}
                 </div>
             </div>
         </aside>

@@ -12,14 +12,13 @@ import { useAuth } from '@/context/AuthContext';
 import { extractTextFromFile } from '@/lib/fileFormat';
 import { convertPdfToImages } from '@/lib/pdfRenderer';
 import { api, apiFetch, publicFetch } from '@/lib/api';
-import { PageLoader } from '@/components/layout/PageLoader';
 
 const ENTITY_COLORS: Record<string, string> = {
-    email: '#F5C400', phone: '#F5C400', creditCard: '#F5C400', ssn: '#F5C400',
-    names: '#F5C400', dob: '#F5C400', date: '#F5C400', url: '#F5C400', ip: '#F5C400',
-    aadhaar: '#F5C400', pan: '#F5C400', gst: '#F5C400', ifsc: '#F5C400',
-    voterId: '#F5C400', passport: '#F5C400', vehicleReg: '#F5C400',
-    'Visual Extractor': '#F5C400',
+    email: '#F8FAFC', phone: '#F8FAFC', creditCard: '#F8FAFC', ssn: '#F8FAFC',
+    names: '#F8FAFC', dob: '#F8FAFC', date: '#F8FAFC', url: '#F8FAFC', ip: '#F8FAFC',
+    aadhaar: '#F8FAFC', pan: '#F8FAFC', gst: '#F8FAFC', ifsc: '#F8FAFC',
+    voterId: '#F8FAFC', passport: '#F8FAFC', vehicleReg: '#F8FAFC',
+    'Visual Extractor': '#F8FAFC',
 };
 
 const ENTITY_LABELS: Record<string, string> = {
@@ -293,21 +292,14 @@ export default function DashboardPage() {
     const entitiesMasked = isMounted ? totalEntities : 0;
 
     return (
-        <PageLoader page="dashboard">
-        <div className="w-full p-6 md:p-10 selection:bg-[#F5C400] selection:text-black min-h-screen bg-[#0d0d0d]">
-            <main className="max-w-7xl mx-auto space-y-10 pb-16">
+        <div className="w-full p-6 md:p-10 selection:bg-[#F8FAFC] selection:text-[#131A26] min-h-screen bg-[#192233]">
+            <main className="max-w-7xl mx-auto space-y-8 pb-16">
 
                 {/* ── HEADER ─────────────────────────────────────────────── */}
-                <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 animate-header-in border-b border-[rgba(239,239,239,0.07)]">
+                <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 animate-header-in border-b border-[rgba(248,250,252,0.08)]">
                     <div>
-                        <div className="flex items-center gap-3 mb-3 w-fit animate-eyebrow-in" style={{ clipPath: 'inset(0 100% 0 0)' }}>
-                            <div className="w-[24px] h-[2px] bg-[#B91C1C] shrink-0" />
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 500, letterSpacing: '0.24em', color: '#ff4d4d', textTransform: 'uppercase' }}>
-                                // OVERVIEW
-                            </span>
-                        </div>
                         {/* Time-aware greeting with user name */}
-                        <h1 className="text-[#EFEFEF] uppercase animate-title-in opacity-0 drop-shadow-md"
+                        <h1 className="text-[#F8FAFC] uppercase animate-title-in opacity-0"
                             style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: 'clamp(36px, 4vw, 56px)', lineHeight: 1, letterSpacing: '0.02em' }}>
                             {getGreeting()}{user?.full_name ? `, ${user.full_name.split(' ')[0].toUpperCase()}.` : '.'}
                         </h1>
@@ -315,20 +307,15 @@ export default function DashboardPage() {
                         <div className="animate-subline-in opacity-0 flex items-center gap-3 flex-wrap mt-3">
                             {user && (
                                 <>
-                                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 500, letterSpacing: '0.14em', color: 'rgba(239,239,239,0.5)' }}>
+                                    <span className="text-xs font-medium text-[rgba(248,250,252,0.55)]">
                                         {user.email}
                                     </span>
-                                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 600, letterSpacing: '0.16em', color: '#F5C400', border: '1px solid rgba(245,196,0,0.3)', padding: '2px 8px', background: 'rgba(245,196,0,0.05)', textTransform: 'uppercase' }}>
+                                    <span className="rounded-full text-[10px] font-semibold tracking-wider uppercase text-[#F8FAFC] border border-[rgba(248,250,252,0.2)] px-3 py-0.5 bg-[rgba(248,250,252,0.06)]">
                                         {user.plan || 'FREE'}
                                     </span>
                                     {user.role && user.role !== 'user' && (
-                                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 500, letterSpacing: '0.14em', color: 'rgba(239,239,239,0.4)', border: '1px solid rgba(239,239,239,0.1)', padding: '2px 8px', textTransform: 'uppercase' }}>
+                                        <span className="rounded-full text-[10px] font-medium tracking-wider uppercase text-[rgba(248,250,252,0.55)] border border-[rgba(248,250,252,0.1)] px-3 py-0.5">
                                             {user.role}
-                                        </span>
-                                    )}
-                                    {groqHealthy && (
-                                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 500, letterSpacing: '0.12em', color: 'rgba(245,196,0,0.7)', textTransform: 'uppercase' }}>
-                                            ✓ ML Scoring Active
                                         </span>
                                     )}
                                 </>
@@ -336,120 +323,134 @@ export default function DashboardPage() {
                         </div>
                     </div>
 
-                    {/* Right side — status + report button */}
+                    {/* Right side — sync + report button */}
                     <div className="flex items-center gap-3 flex-wrap">
-                        {/* Backend status */}
-                        <div style={{ border: `1px solid ${backendOnline ? 'rgba(74,222,128,0.4)' : 'rgba(239,239,239,0.1)'}`, padding: '8px 20px', background: backendOnline ? 'rgba(74,222,128,0.05)' : 'transparent' }}
-                            className="flex items-center gap-3 shadow-[0_0_15px_rgba(74,222,128,0.1)]">
-                            <div className="w-1.5 h-1.5" style={{ borderRadius: '50%', background: backendOnline ? '#4ade80' : '#6B7280', boxShadow: backendOnline ? '0 0 8px rgba(74,222,128,0.8)' : 'none', animation: backendOnline ? 'pulse-dot 1.4s ease-in-out infinite' : 'none' }} />
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 600, letterSpacing: '0.16em', color: backendOnline ? '#4ade80' : '#6B7280', textTransform: 'uppercase' }}>
-                                {backendOnline ? 'LOCAL INFERENCE · ACTIVE' : 'ENGINE OFFLINE'}
-                            </span>
-                        </div>
                         {/* Refresh */}
                         <button onClick={fetchBackendData} disabled={loadingBackend}
-                            className="flex items-center gap-2 transition-all cursor-pointer border border-[rgba(239,239,239,0.1)] bg-transparent hover:border-[rgba(245,196,0,0.4)] hover:text-[#F5C400]"
-                            style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 500, letterSpacing: '0.14em', color: 'rgba(239,239,239,0.4)', padding: '8px 14px', textTransform: 'uppercase' }}>
-                            <RefreshCw className="w-3 h-3" style={{ animation: loadingBackend ? 'spin 1s linear infinite' : 'none' }} />
+                            className="flex items-center gap-2 rounded-full transition-all cursor-pointer border border-[rgba(248,250,252,0.15)] bg-[#1E293D] hover:bg-[#26344E] hover:border-[rgba(248,250,252,0.35)] text-[#F8FAFC] px-4 py-2 text-xs font-medium">
+                            <RefreshCw className="w-3.5 h-3.5" style={{ animation: loadingBackend ? 'spin 1s linear infinite' : 'none' }} />
                             Sync
                         </button>
                         {/* Download report */}
                         {allLogs.length > 0 && !isGuest && (
                             <button onClick={handleDownloadReport} disabled={isDownloading}
-                                className="flex items-center gap-2 bg-[#F5C400] text-[#080808] hover:bg-[#ffe166] hover:shadow-[0_0_15px_rgba(245,196,0,0.4)] transition-all border-none cursor-pointer group"
-                                style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', padding: '10px 24px', textTransform: 'uppercase' }}>
+                                className="flex items-center gap-2 rounded-full bg-[#F8FAFC] text-[#131A26] hover:bg-white/90 transition-all border-none cursor-pointer px-5 py-2.5 text-xs font-semibold tracking-wide">
                                 <Download className="w-3.5 h-3.5" />
-                                {isDownloading ? 'GENERATING…' : 'DOWNLOAD REPORT →'}
+                                {isDownloading ? 'Generating...' : 'Download Report'}
                             </button>
                         )}
                     </div>
                 </header>
 
-                {/* ── STATS ROW ───────────────────────────────────────────── */}
-                <section className="bg-[#131315] border border-[rgba(239,239,239,0.07)] relative overflow-hidden" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0 }}>
-                    <div className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-[#F5C400] to-transparent w-full opacity-50" style={{ animation: 'scanline-horizontal 4s linear infinite' }} />
-
+                {/* ── METRICS STRIP (OPEN, BORDERLESS) ───────────────────── */}
+                <section className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(248,250,252,0.08)] border-b border-[rgba(248,250,252,0.08)] pb-8">
                     {[
-                        { label: 'Documents secured',  value: docsSecured,    sub: 'All sessions',   idx: '01' },
-                        { label: 'Entities removed',   value: entitiesMasked, sub: 'Lifetime total',  idx: '02' },
-                        { label: 'Top entity type',    value: topThreat,      sub: 'Most detected',  idx: '03', smallText: true },
-                        { label: 'Active recognisers', value: isMounted ? activeRulesCount : 0, sub: 'Detection rules', idx: '04' },
+                        { label: 'Documents secured',  value: docsSecured,    sub: 'All sessions' },
+                        { label: 'Entities removed',   value: entitiesMasked, sub: 'Lifetime total' },
+                        { label: 'Top entity type',    value: topThreat,      sub: 'Most detected', smallText: true },
+                        { label: 'Active recognisers', value: isMounted ? activeRulesCount : 0, sub: 'Detection rules' },
                     ].map((s, i) => (
-                        <div key={i} className="relative bg-transparent border-r border-[rgba(239,239,239,0.07)] last:border-r-0" style={{ padding: '32px 36px' }}>
-                            <div className="absolute top-4 right-5" style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF' }}>
-                                {s.idx}
-                            </div>
-                            <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em', marginBottom: '16px' }}>
+                        <div key={i} className="py-3 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between">
+                            <div className="text-xs font-medium text-[rgba(248,250,252,0.55)] mb-3">
                                 {s.label}
                             </div>
                             <div className="relative">
-                                {!statsVisible && <div className="absolute inset-0 bg-[#EFEFEF] z-10" />}
-                                <div className="text-[#EFEFEF]" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: s.smallText ? '40px' : '64px', lineHeight: 1, opacity: statsVisible ? 1 : 0 }}>
+                                {!statsVisible && <div className="absolute inset-0 bg-[#F8FAFC]/10 rounded-lg z-10" />}
+                                <div className="text-[#F8FAFC]" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: s.smallText ? '36px' : '54px', lineHeight: 1, opacity: statsVisible ? 1 : 0 }}>
                                     {s.value}
                                 </div>
                             </div>
-                            <p style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em', marginTop: '12px' }}>
+                            <p className="text-[11px] text-[rgba(248,250,252,0.45)] mt-2.5 mb-0">
                                 {s.sub}
                             </p>
                         </div>
                     ))}
                 </section>
 
-                {/* ── CHARTS + DROPZONE ───────────────────────────────────── */}
-                <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* ── QUICK UPLOAD + SHORTCUTS ────────────────────────────── */}
+                <section ref={uploadRef} className={`grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-center border-b border-[rgba(248,250,252,0.08)] pb-8 opacity-0 transition-all duration-[450ms] ${uploadVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`}>
+                    {/* Dashed Dropzone */}
+                    <div className={`group rounded-2xl border border-dashed ${isDragging ? 'border-[#F8FAFC] bg-[rgba(248,250,252,0.04)]' : 'border-[rgba(248,250,252,0.18)]'} flex items-center gap-5 p-6 relative overflow-hidden hover:border-[rgba(248,250,252,0.4)] transition-all cursor-pointer`}
+                        onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                        onDragLeave={() => setIsDragging(false)}
+                        onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files?.length) handleFileUploadGlobal(e.dataTransfer.files[0]); }}>
+                        <input type="file" accept=".txt,.csv,.json,.md,.docx,.pdf,.png,.jpg,.jpeg,.webp"
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                            onChange={e => { if (e.target.files?.length) handleFileUploadGlobal(e.target.files[0]); }} />
+                        <div className="p-3.5 rounded-full bg-[rgba(248,250,252,0.05)] text-[rgba(248,250,252,0.65)] group-hover:text-[#F8FAFC] transition-colors shrink-0">
+                            <UploadCloud className="w-6 h-6" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <h2 className="text-[#F8FAFC] uppercase tracking-wide m-0" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: '20px' }}>Drop Document to Redact</h2>
+                            <p className="text-xs text-[rgba(248,250,252,0.55)] mt-0.5 mb-0">Drag &amp; drop or click to open in workspace · PDF, TXT, DOCX, IMG</p>
+                        </div>
+                    </div>
+
+                    {/* Clean Hairline Action List */}
+                    <div className="divide-y divide-[rgba(248,250,252,0.08)]">
+                        {[
+                            { href: '/redact',   icon: <Plus className="w-4 h-4" />,     label: 'New Redaction', sub: 'Open workspace' },
+                            { href: '/batch',    icon: <Layers className="w-4 h-4" />,   label: 'Batch Upload',  sub: 'Process multiple files' },
+                            { href: '/settings', icon: <Settings className="w-4 h-4" />, label: 'Settings',      sub: 'Rules & API keys' },
+                        ].map(action => (
+                            <Link key={action.href} href={action.href} className="group flex items-center gap-3 py-3 px-2 hover:bg-[rgba(248,250,252,0.03)] transition-colors no-underline">
+                                <span className="text-[rgba(248,250,252,0.55)] group-hover:text-[#F8FAFC] transition-colors">{action.icon}</span>
+                                <span className="text-xs font-semibold text-[#F8FAFC] flex-1">{action.label}</span>
+                                <span className="text-[11px] text-[rgba(248,250,252,0.45)]">{action.sub}</span>
+                                <ChevronRight className="w-3.5 h-3.5 text-[rgba(248,250,252,0.35)] group-hover:text-[#F8FAFC] transition-colors" />
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+
+                {/* ── ANALYTICS ROW (OPEN CANVAS, HAIRLINE SPLIT) ────────── */}
+                <section className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 border-b border-[rgba(248,250,252,0.08)] pb-8">
 
                     {/* Bar chart */}
-                    <div ref={chartRef} className={`group bg-[#131315] border border-[rgba(239,239,239,0.07)] flex flex-col opacity-0 transition-all duration-[450ms] hover:border-[rgba(245,196,0,0.3)] hover:shadow-[0_0_20px_rgba(245,196,0,0.05)] ${chartVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`}>
-                        <div className="bg-[#111113] border-b border-[rgba(239,239,239,0.07)] flex justify-between items-center" style={{ padding: '16px 24px' }}>
-                            <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em' }}>// 7-day activity</span>
-                            <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 500, color: '#EFEFEF' }}>Telemetry core</span>
+                    <div ref={chartRef} className={`lg:pr-8 lg:border-r lg:border-[rgba(248,250,252,0.08)] flex flex-col opacity-0 transition-all duration-[450ms] ${chartVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`}>
+                        <div className="flex justify-between items-baseline mb-5">
+                            <span className="text-sm font-semibold text-[#F8FAFC]">7-day activity</span>
+                            <span className="text-xs text-[rgba(248,250,252,0.45)]">Entities detected per day</span>
                         </div>
-                        <div className="flex-1 flex flex-col bg-transparent" style={{ padding: '24px' }}>
-                            <p style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em', marginBottom: '28px' }}>
-                                Entities detected per active day
-                            </p>
+                        <div className="flex-1 flex flex-col">
                             {dailyVolume.every((d: any) => d.count === 0) ? (
-                                <div className="flex-1 flex items-center justify-center text-[rgba(239,239,239,0.5)] font-mono text-xs">NO LOGS RECORDED</div>
+                                <div className="flex-1 flex items-center justify-center text-[rgba(248,250,252,0.5)] text-xs min-h-[160px]">No activity recorded</div>
                             ) : (
-                                <div className="flex-1 flex items-end gap-[2px] min-h-[160px] relative">
+                                <div className="flex-1 flex items-end gap-2.5 min-h-[170px] relative">
                                     <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
-                                        {[...Array(4)].map((_, i) => <div key={i} className="w-full h-px bg-[rgba(239,239,239,0.06)]" />)}
+                                        {[...Array(4)].map((_, i) => <div key={i} className="w-full h-px bg-[rgba(248,250,252,0.06)]" />)}
                                     </div>
                                     {dailyVolume.map((d: any, i: number) => (
                                         <div key={i} className="flex-1 flex flex-col items-center gap-2 relative z-10 h-full justify-end group/bar cursor-default" title={`${d.day}: ${d.count} entities`}>
-                                            <div className="w-full bg-[#F5C400] transition-all duration-700 relative group-hover/bar:bg-[#ffe166] group-hover/bar:shadow-[0_0_12px_rgba(245,196,0,0.6)]"
-                                                style={{ height: `${Math.max(2, (d.count / maxBar) * 100)}%`, opacity: d.count > 0 ? 1 : 0.3 }} />
-                                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 400, color: 'rgba(239,239,239,0.6)' }} className="group-hover/bar:text-[#F5C400]">{d.day}</span>
+                                            <div className="w-full rounded-t-md bg-[#F8FAFC] transition-all duration-700 relative group-hover/bar:bg-white"
+                                                style={{ height: `${Math.max(2, (d.count / maxBar) * 100)}%`, opacity: d.count > 0 ? 1 : 0.2 }} />
+                                            <span className="text-[10px] text-[rgba(248,250,252,0.5)] group-hover/bar:text-[#F8FAFC]">{d.day}</span>
                                         </div>
                                     ))}
                                 </div>
                             )}
                         </div>
-                        <div className="border-t border-[rgba(239,239,239,0.07)] flex justify-between" style={{ padding: '12px 24px', fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 500, color: '#EFEFEF' }}>
-                            <span>7–6 days</span><span>Telemetry core</span><span>Today</span>
-                        </div>
                     </div>
 
                     {/* Entity breakdown */}
-                    <div ref={breakdownRef} className={`group bg-[#131315] border border-[rgba(239,239,239,0.07)] flex flex-col opacity-0 transition-all duration-[450ms] hover:border-[rgba(245,196,0,0.3)] hover:shadow-[0_0_20px_rgba(245,196,0,0.05)] ${breakdownVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`} style={{ transitionDelay: '60ms' }}>
-                        <div className="bg-[#111113] border-b border-[rgba(239,239,239,0.07)] flex justify-between items-center" style={{ padding: '16px 24px' }}>
-                            <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em' }}>// Entity breakdown</span>
-                            <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 500, color: '#EFEFEF' }}>Detected entity types</span>
+                    <div ref={breakdownRef} className={`flex flex-col opacity-0 transition-all duration-[450ms] ${breakdownVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`} style={{ transitionDelay: '60ms' }}>
+                        <div className="flex justify-between items-baseline mb-4">
+                            <span className="text-sm font-semibold text-[#F8FAFC]">Entity breakdown</span>
+                            <span className="text-xs text-[rgba(248,250,252,0.45)]">Detected types</span>
                         </div>
-                        <div className="flex-1 flex flex-col bg-transparent">
+                        <div className="flex-1 flex flex-col">
                             {!entityBreakdown.length ? (
-                                <div className="flex-1 flex items-center justify-center text-[rgba(239,239,239,0.5)] font-mono text-xs">NO THREAT SIGNATURES</div>
+                                <div className="flex-1 flex items-center justify-center text-[rgba(248,250,252,0.5)] text-xs min-h-[160px]">No entities detected yet</div>
                             ) : (
-                                <div className="flex-1 overflow-y-auto" style={{ padding: '8px 0' }}>
+                                <div className="flex-1 overflow-y-auto max-h-[220px] divide-y divide-[rgba(248,250,252,0.07)]">
                                     {entityBreakdown.map((e: any, i: number) => (
-                                        <div key={e.type} className="border-b border-[rgba(239,239,239,0.07)] hover:bg-[rgba(245,196,0,0.04)] transition-colors relative overflow-hidden group/row" style={{ padding: '12px 24px' }}>
-                                            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#F5C400] scale-y-0 group-hover/row:scale-y-100 transition-transform duration-300" />
-                                            <div className="grid grid-cols-[1fr_auto] mb-2">
-                                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', transition: 'color 0.2s', letterSpacing: '0.02em' }} className="group-hover/row:text-[#F5C400]">{e.label}</span>
-                                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#F5C400' }}>{e.count}</span>
+                                        <div key={e.type} className="py-2.5 group/row">
+                                            <div className="grid grid-cols-[1fr_auto] mb-1.5">
+                                                <span className="text-xs font-medium text-[#F8FAFC]">{e.label}</span>
+                                                <span className="text-xs font-semibold text-[#F8FAFC]">{e.count}</span>
                                             </div>
-                                            <div className="h-[2px] bg-[rgba(239,239,239,0.08)] mt-1">
-                                                <div className="h-full bg-[#F5C400] transition-all duration-[800ms] ease-out shadow-[0_0_8px_rgba(245,196,0,0.4)] group-hover/row:bg-[#ffe166]"
+                                            <div className="h-1 rounded-full bg-[rgba(248,250,252,0.08)] overflow-hidden">
+                                                <div className="h-full rounded-full bg-[#F8FAFC] transition-all duration-[800ms] ease-out"
                                                     style={{ width: breakdownVisible ? `${(e.count / maxPie) * 100}%` : '0%', transitionDelay: `${i * 80}ms` }} />
                                             </div>
                                         </div>
@@ -458,65 +459,17 @@ export default function DashboardPage() {
                             )}
                         </div>
                     </div>
-
-                    {/* Quick actions + dropzone */}
-                    <div ref={uploadRef} className={`flex flex-col gap-3 opacity-0 transition-all duration-[450ms] ${uploadVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`} style={{ transitionDelay: '120ms' }}>
-                        {/* Quick actions */}
-                        {[
-                            { href: '/redact',  icon: <Plus className="w-3.5 h-3.5" />,   label: 'NEW REDACTION',  sub: 'Open workspace' },
-                            { href: '/batch',   icon: <Layers className="w-3.5 h-3.5" />, label: 'BATCH UPLOAD',   sub: 'Process queue' },
-                            { href: '/settings',icon: <Settings className="w-3.5 h-3.5" />,label: 'SETTINGS',      sub: 'Rules & config' },
-                        ].map(action => (
-                            <Link key={action.href} href={action.href} style={{ textDecoration: 'none' }}>
-                                <div className="group flex items-center gap-3 bg-[#131315] border border-[rgba(239,239,239,0.1)] hover:border-[#F5C400] hover:bg-[rgba(245,196,0,0.02)] transition-all cursor-pointer" style={{ padding: '14px 20px' }}>
-                                    <div className="text-[rgba(239,239,239,0.5)] group-hover:text-[#F5C400] transition-colors flex-shrink-0">{action.icon}</div>
-                                    <div className="flex-1 min-w-0">
-                                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 600, letterSpacing: '0.16em', color: '#EFEFEF', textTransform: 'uppercase' }} className="group-hover:text-[#F5C400] transition-colors">{action.label}</div>
-                                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 400, letterSpacing: '0.1em', color: 'rgba(239,239,239,0.4)', marginTop: '2px' }}>{action.sub}</div>
-                                    </div>
-                                    <ChevronRight className="w-3.5 h-3.5 text-[rgba(239,239,239,0.2)] group-hover:text-[#F5C400] transition-colors flex-shrink-0" />
-                                </div>
-                            </Link>
-                        ))}
-
-                        {/* Dropzone */}
-                        <div className={`group bg-[#131315] border flex-1 ${isDragging ? 'border-[#F5C400] shadow-[0_0_20px_rgba(245,196,0,0.15)] bg-[rgba(245,196,0,0.02)]' : 'border-[rgba(239,239,239,0.15)]'} flex flex-col relative overflow-hidden hover:border-[#F5C400] transition-all cursor-pointer`}
-                            onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                            onDragLeave={() => setIsDragging(false)}
-                            onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files?.length) handleFileUploadGlobal(e.dataTransfer.files[0]); }}>
-                            <div className="absolute left-0 right-0 h-[1px] bg-[#F5C400] opacity-0 group-hover:opacity-40 transition-opacity" style={{ animation: 'scanline-vertical 3s linear infinite' }} />
-                            <div className="bg-[#111113] border-b border-[rgba(239,239,239,0.07)]" style={{ padding: '16px 24px', position: 'relative', zIndex: 2 }}>
-                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em' }}>// Upload document</span>
-                            </div>
-                            <input type="file" accept=".txt,.csv,.json,.md,.docx,.pdf,.png,.jpg,.jpeg,.webp"
-                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                onChange={e => { if (e.target.files?.length) handleFileUploadGlobal(e.target.files[0]); }} />
-                            <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center relative z-2" style={{ padding: '24px' }}>
-                                <div className="relative">
-                                    <div className="absolute inset-0 bg-[#F5C400] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 rounded-full" />
-                                    <UploadCloud className="w-10 h-10 transition-transform duration-500 group-hover:-translate-y-2 group-hover:text-[#F5C400]" style={{ color: 'rgba(239,239,239,0.4)' }} />
-                                </div>
-                                <h2 className="text-[#EFEFEF] uppercase tracking-wide group-hover:text-[#F5C400] transition-colors" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: '20px' }}>UPLOAD DOCUMENT</h2>
-                                <p style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 400, color: 'rgba(239,239,239,0.6)' }}>Drag & drop or click to select</p>
-                                <div className="flex flex-wrap justify-center gap-[8px] mt-2">
-                                    {['PDF','TXT','DOCX','IMG'].map(e => (
-                                        <span key={e} className="border border-[rgba(239,239,239,0.2)] text-[rgba(239,239,239,0.6)] transition-all group-hover:border-[#F5C400] group-hover:text-[#F5C400]" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 500, letterSpacing: '0.14em', padding: '4px 12px', background: 'rgba(17,17,19,0.5)' }}>{e}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </section>
 
                 {/* ── API KEY USAGE ────────────────────────────────────────── */}
                 {apiKeys.length > 0 && !isGuest && (
-                    <section ref={keyRef} className={`bg-[#131315] border border-[rgba(239,239,239,0.07)] opacity-0 transition-all duration-[450ms] ${keyVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`}>
-                        <div className="bg-[#111113] border-b border-[rgba(239,239,239,0.07)] flex justify-between items-center" style={{ padding: '16px 24px' }}>
+                    <section ref={keyRef} className={`rounded-2xl overflow-hidden bg-[#1E293D] border border-[rgba(248,250,252,0.08)] opacity-0 transition-all duration-[450ms] ${keyVisible ? 'translate-y-0 opacity-100' : 'translate-y-[12px]'}`}>
+                        <div className="bg-[#1E293D] border-b border-[rgba(248,250,252,0.08)] flex justify-between items-center px-6 py-4">
                             <div className="flex items-center gap-3">
-                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em' }}>// API Keys</span>
-                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 500, color: 'rgba(239,239,239,0.4)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{apiKeys.length} active</span>
+                                <span className="text-sm font-semibold text-[#F8FAFC]">API Keys</span>
+                                <span className="rounded-full text-[11px] font-medium text-[rgba(248,250,252,0.55)] bg-[rgba(248,250,252,0.06)] px-2.5 py-0.5">{apiKeys.length} active</span>
                             </div>
-                            <Link href="/account/api-keys" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', color: '#F5C400', textDecoration: 'none', textTransform: 'uppercase' }}>MANAGE →</Link>
+                            <Link href="/account/api-keys" className="rounded-full text-xs font-medium text-[#F8FAFC] hover:bg-[rgba(248,250,252,0.08)] px-3 py-1 transition-colors no-underline">Manage →</Link>
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(apiKeys.length, 2)}, 1fr)` }}>
                             {apiKeys.slice(0, 2).map((key: any, i: number) => {
@@ -525,14 +478,14 @@ export default function DashboardPage() {
                                 // Approximate current rpm from recent usage (last minute calls from daily_volume)
                                 const recentCalls = usage?.daily_volume?.slice(-1)[0]?.calls ?? 0;
                                 const rpmPct  = Math.min((recentCalls / rpm) * 100, 100);
-                                const barColor = rpmPct >= 95 ? '#ef4444' : rpmPct >= 80 ? '#F5C400' : '#F5C400';
+                                const barColor = rpmPct >= 95 ? '#ef4444' : rpmPct >= 80 ? '#F8FAFC' : '#F8FAFC';
 
                                 return (
-                                    <div key={key.key_id} style={{ padding: '20px 24px', borderRight: i === 0 && apiKeys.length > 1 ? '1px solid rgba(239,239,239,0.07)' : 'none' }}>
+                                    <div key={key.key_id} style={{ padding: '20px 24px', borderRight: i === 0 && apiKeys.length > 1 ? '1px solid rgba(248,250,252,0.07)' : 'none' }}>
                                         <div className="flex items-start justify-between mb-3">
                                             <div>
-                                                <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 600, color: '#EFEFEF', marginBottom: '2px' }}>{key.name}</div>
-                                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', color: 'rgba(239,239,239,0.35)', letterSpacing: '0.12em' }}>{key.key_prefix}</div>
+                                                <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 600, color: '#F8FAFC', marginBottom: '2px' }}>{key.name}</div>
+                                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', color: 'rgba(248,250,252,0.35)', letterSpacing: '0.12em' }}>{key.key_prefix}</div>
                                             </div>
                                             <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', fontWeight: 600, letterSpacing: '0.12em', color: key.is_active ? '#4ade80' : '#ef4444', border: `1px solid ${key.is_active ? 'rgba(74,222,128,0.25)' : 'rgba(239,68,68,0.25)'}`, padding: '2px 8px', background: key.is_active ? 'rgba(74,222,128,0.05)' : 'transparent', textTransform: 'uppercase' }}>
                                                 {key.is_active ? 'ACTIVE' : 'REVOKED'}
@@ -545,18 +498,18 @@ export default function DashboardPage() {
                                                 { label: 'Last used',      value: key.last_used_at ? new Date(key.last_used_at).toLocaleDateString() : 'Never' },
                                             ].map(stat => (
                                                 <div key={stat.label}>
-                                                    <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,239,239,0.3)', marginBottom: '3px' }}>{stat.label}</div>
-                                                    <div style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: '18px', color: '#F5C400' }}>{stat.value}</div>
+                                                    <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(248,250,252,0.3)', marginBottom: '3px' }}>{stat.label}</div>
+                                                    <div style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: '18px', color: '#F8FAFC' }}>{stat.value}</div>
                                                 </div>
                                             ))}
                                         </div>
                                         {/* Rate limit bar */}
                                         <div>
                                             <div className="flex justify-between mb-1">
-                                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', letterSpacing: '0.12em', color: 'rgba(239,239,239,0.3)', textTransform: 'uppercase' }}>Rate utilisation</span>
+                                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', letterSpacing: '0.12em', color: 'rgba(248,250,252,0.3)', textTransform: 'uppercase' }}>Rate utilisation</span>
                                                 <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', color: barColor }}>{recentCalls}/{rpm} rpm</span>
                                             </div>
-                                            <div className="h-[3px] bg-[rgba(239,239,239,0.06)]">
+                                            <div className="h-[3px] bg-[rgba(248,250,252,0.06)]">
                                                 <div style={{ height: '100%', width: `${rpmPct}%`, background: barColor, transition: 'width 0.8s ease, background 0.3s ease', boxShadow: `0 0 6px ${barColor}40` }} />
                                             </div>
                                         </div>
@@ -571,11 +524,10 @@ export default function DashboardPage() {
                 <section ref={tableRef}>
                     <div className="flex items-center gap-3 mb-5 flex-wrap justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-[24px] h-[2px] bg-[#B91C1C] shrink-0" />
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 500, color: '#ff4d4d', textTransform: 'uppercase' }}>// SESSION HISTORY</span>
+                            <span className="text-sm font-semibold text-[#F8FAFC]">Document History</span>
                             {allLogs.length > 0 && (
-                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 500, color: '#4ade80', border: '1px solid rgba(74,222,128,0.3)', padding: '4px 12px', background: 'rgba(74,222,128,0.05)' }}>
-                                    INTEGRITY VERIFIED
+                                <span className="rounded-full text-[10px] font-semibold tracking-wider text-[#E2E8F0] border border-[rgba(248,250,252,0.2)] px-3 py-0.5 bg-[rgba(248,250,252,0.06)]">
+                                    Integrity Verified
                                 </span>
                             )}
                         </div>
@@ -584,20 +536,18 @@ export default function DashboardPage() {
                             <div className="flex items-center gap-2">
                                 <input
                                     type="text"
-                                    placeholder="Search by ID or filename…"
+                                    placeholder="Search by ID or filename..."
                                     value={logSearch}
                                     onChange={e => { setLogSearch(e.target.value); setLogPage(0); }}
-                                    style={{ background: '#131315', border: '1px solid rgba(239,239,239,0.1)', color: '#EFEFEF', fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', letterSpacing: '0.1em', padding: '8px 14px', outline: 'none', width: '240px', transition: 'border-color 0.15s' }}
-                                    onFocus={e => e.currentTarget.style.borderColor = 'rgba(245,196,0,0.5)'}
-                                    onBlur={e  => e.currentTarget.style.borderColor = 'rgba(239,239,239,0.1)'}
+                                    className="rounded-full bg-[#1E293D] border border-[rgba(248,250,252,0.12)] text-[#F8FAFC] text-xs px-4 py-2 outline-none w-60 focus:border-[rgba(248,250,252,0.4)] transition-colors"
                                 />
                             </div>
                         )}
                     </div>
 
-                    <div className="bg-[#131315] border border-[rgba(239,239,239,0.15)] shadow-lg">
+                    <div className="border-t border-b border-[rgba(248,250,252,0.08)]">
                         {/* Header */}
-                        <div className="bg-[#111113] border-b border-[rgba(239,239,239,0.15)] flex" style={{ padding: '14px 24px', fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '15px', fontWeight: 500, color: '#EFEFEF', letterSpacing: '0.02em' }}>
+                        <div className="border-b border-[rgba(248,250,252,0.08)] flex px-2 py-3 text-xs font-semibold text-[rgba(248,250,252,0.55)] uppercase tracking-wider">
                             <div className="flex-1">Session ID</div>
                             <div className="flex-1">Document</div>
                             <div className="flex-1">Timestamp</div>
@@ -607,8 +557,8 @@ export default function DashboardPage() {
 
                         <div className="overflow-hidden bg-transparent">
                             {allLogs.length === 0 ? (
-                                <div className="text-center italic tracking-wider uppercase py-12" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 400, color: 'rgba(239,239,239,0.5)' }}>
-                                    [ No secure telemetry runs logged in this sandbox ]
+                                <div className="text-center py-12 text-xs text-[rgba(248,250,252,0.5)]">
+                                    No document redactions recorded yet.
                                 </div>
                             ) : pagedLogs.map((log: any, i: number) => {
                                 const logId    = log.id || log.run_id || `log-${i}`;
@@ -618,31 +568,30 @@ export default function DashboardPage() {
                                 return (
                                     <React.Fragment key={logId}>
                                         <div
-                                            className={`group flex items-center hover:bg-[rgba(245,196,0,0.04)] transition-all duration-[400ms] border-b border-[rgba(239,239,239,0.07)] last:border-b-0 ${tableVisible ? 'translate-x-0 opacity-100' : '-translate-x-[12px] opacity-0'} relative cursor-pointer`}
-                                            style={{ padding: '18px 24px', transitionDelay: `${i * 40}ms` }}
+                                            className={`group flex items-center hover:bg-[rgba(248,250,252,0.04)] transition-all duration-[400ms] border-b border-[rgba(248,250,252,0.07)] last:border-b-0 ${tableVisible ? 'translate-x-0 opacity-100' : '-translate-x-[12px] opacity-0'} relative cursor-pointer px-6 py-4`}
+                                            style={{ transitionDelay: `${i * 40}ms` }}
                                             onClick={() => setExpandedLogId(isExpanded ? null : logId)}>
-                                            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#F5C400] scale-y-0 group-hover:scale-y-100 transition-transform duration-300" />
-                                            <div className="flex-1" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 600, color: '#F5C400', letterSpacing: '0.1em' }}>{logId}</div>
-                                            <div className="flex-1 truncate pr-4" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 400, color: 'rgba(239,239,239,0.8)' }}>{log.name}</div>
-                                            <div className="flex-1" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '11px', fontWeight: 400, color: 'rgba(239,239,239,0.6)' }}>
+                                            <div className="flex-1 font-mono text-xs font-semibold text-[#F8FAFC]">{logId}</div>
+                                            <div className="flex-1 truncate pr-4 text-xs text-[rgba(248,250,252,0.8)]">{log.name}</div>
+                                            <div className="flex-1 text-xs text-[rgba(248,250,252,0.55)]">
                                                 {log.date || (log.created_at ? new Date(log.created_at).toLocaleString() : '—')}
                                             </div>
-                                            <div className="w-24 text-right text-[#EFEFEF] group-hover:text-[#F5C400] transition-colors" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 700, fontSize: '16px', textTransform: 'uppercase' }}>
+                                            <div className="w-24 text-right text-[#F8FAFC]" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 700, fontSize: '18px' }}>
                                                 {log.entitiesDiscovered ?? log.entities_discovered ?? 0}
                                             </div>
                                             <div className="w-28 text-right flex justify-end">
-                                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '10px', fontWeight: 600, color: '#4ade80', letterSpacing: '0.14em', border: '1px solid rgba(74,222,128,0.3)', padding: '4px 12px', display: 'flex', alignItems: 'center', background: 'rgba(74,222,128,0.05)' }}>
-                                                    ✓ CLEAN
+                                                <div className="rounded-full text-[10px] font-semibold text-[#E2E8F0] border border-[rgba(248,250,252,0.2)] px-3 py-1 bg-[rgba(248,250,252,0.06)]">
+                                                    Clean
                                                 </div>
                                             </div>
                                         </div>
                                         {/* Expanded row — entity breakdown */}
                                         {isExpanded && rules.length > 0 && (
-                                            <div style={{ background: 'rgba(245,196,0,0.02)', borderBottom: '1px solid rgba(239,239,239,0.07)', padding: '12px 24px 16px 24px' }}>
-                                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(239,239,239,0.35)', marginBottom: '8px' }}>Rules applied in this session:</div>
+                                            <div className="bg-[rgba(248,250,252,0.02)] border-b border-[rgba(248,250,252,0.07)] px-6 py-3.5">
+                                                <div className="text-[11px] font-medium text-[rgba(248,250,252,0.45)] mb-2">Rules applied in this session:</div>
                                                 <div className="flex flex-wrap gap-2">
                                                     {rules.map((r: string) => (
-                                                        <span key={r} style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#F5C400', border: '1px solid rgba(245,196,0,0.25)', padding: '3px 10px', background: 'rgba(245,196,0,0.05)' }}>
+                                                        <span key={r} className="rounded-full text-[10px] font-medium text-[#F8FAFC] border border-[rgba(248,250,252,0.2)] px-3 py-0.5 bg-[rgba(248,250,252,0.05)]">
                                                             {ENTITY_LABELS[r] || r}
                                                         </span>
                                                     ))}
@@ -656,27 +605,30 @@ export default function DashboardPage() {
 
                         {/* Pagination */}
                         {totalLogPages > 1 && (
-                            <div className="border-t border-[rgba(239,239,239,0.07)] flex items-center justify-between bg-[#111113]" style={{ padding: '12px 24px' }}>
-                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', letterSpacing: '0.14em', color: 'rgba(239,239,239,0.4)', textTransform: 'uppercase' }}>
+                            <div className="border-t border-[rgba(248,250,252,0.08)] flex items-center justify-between bg-[#1E293D] px-6 py-3">
+                                <span className="text-xs text-[rgba(248,250,252,0.45)]">
                                     {filteredLogs.length} records · Page {logPage + 1} of {totalLogPages}
                                 </span>
                                 <div className="flex items-center gap-2">
                                     <button onClick={() => setLogPage(p => Math.max(0, p - 1))} disabled={logPage === 0}
-                                        style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 600, letterSpacing: '0.14em', padding: '6px 14px', border: '1px solid rgba(239,239,239,0.1)', background: 'transparent', color: logPage === 0 ? 'rgba(239,239,239,0.2)' : 'rgba(239,239,239,0.7)', cursor: logPage === 0 ? 'not-allowed' : 'pointer', textTransform: 'uppercase', transition: 'all 0.15s' }}>
-                                        ← PREV
+                                        className="rounded-full text-xs font-medium px-3.5 py-1.5 border border-[rgba(248,250,252,0.12)] bg-transparent transition-all"
+                                        style={{ color: logPage === 0 ? 'rgba(248,250,252,0.25)' : 'rgba(248,250,252,0.8)', cursor: logPage === 0 ? 'not-allowed' : 'pointer' }}>
+                                        ← Prev
                                     </button>
                                     {Array.from({ length: Math.min(totalLogPages, 5) }, (_, i) => {
                                         const page = Math.min(Math.max(logPage - 2, 0) + i, totalLogPages - 1);
                                         return (
                                             <button key={page} onClick={() => setLogPage(page)}
-                                                style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 700, width: '32px', height: '32px', border: `1px solid ${page === logPage ? '#F5C400' : 'rgba(239,239,239,0.1)'}`, background: page === logPage ? '#F5C400' : 'transparent', color: page === logPage ? '#080808' : 'rgba(239,239,239,0.5)', cursor: 'pointer', transition: 'all 0.15s' }}>
+                                                className="rounded-full text-xs font-semibold w-8 h-8 border transition-all cursor-pointer"
+                                                style={{ borderColor: page === logPage ? '#F8FAFC' : 'rgba(248,250,252,0.12)', background: page === logPage ? '#F8FAFC' : 'transparent', color: page === logPage ? '#131A26' : 'rgba(248,250,252,0.6)' }}>
                                                 {page + 1}
                                             </button>
                                         );
                                     })}
                                     <button onClick={() => setLogPage(p => Math.min(totalLogPages - 1, p + 1))} disabled={logPage === totalLogPages - 1}
-                                        style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', fontWeight: 600, letterSpacing: '0.14em', padding: '6px 14px', border: '1px solid rgba(239,239,239,0.1)', background: 'transparent', color: logPage === totalLogPages - 1 ? 'rgba(239,239,239,0.2)' : 'rgba(239,239,239,0.7)', cursor: logPage === totalLogPages - 1 ? 'not-allowed' : 'pointer', textTransform: 'uppercase', transition: 'all 0.15s' }}>
-                                        NEXT →
+                                        className="rounded-full text-xs font-medium px-3.5 py-1.5 border border-[rgba(248,250,252,0.12)] bg-transparent transition-all"
+                                        style={{ color: logPage === totalLogPages - 1 ? 'rgba(248,250,252,0.25)' : 'rgba(248,250,252,0.8)', cursor: logPage === totalLogPages - 1 ? 'not-allowed' : 'pointer' }}>
+                                        Next →
                                     </button>
                                 </div>
                             </div>
@@ -687,17 +639,11 @@ export default function DashboardPage() {
             </main>
 
             <style jsx global>{`
-                @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
-                @keyframes eyebrow-in { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0% 0 0)} }
                 @keyframes title-in { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
-                @keyframes scanline-horizontal { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
-                @keyframes scanline-vertical { 0%{top:0;opacity:0} 10%{opacity:0.4} 90%{opacity:0.4} 100%{top:100%;opacity:0} }
                 @keyframes spin { to{transform:rotate(360deg)} }
-                .animate-eyebrow-in { animation: eyebrow-in 0.3s ease-out forwards; }
                 .animate-title-in { animation: title-in 0.5s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 150ms; }
                 .animate-subline-in { animation: title-in 0.5s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 250ms; }
             `}</style>
         </div>
-        </PageLoader>
     );
 }

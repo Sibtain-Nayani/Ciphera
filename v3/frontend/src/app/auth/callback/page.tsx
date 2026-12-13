@@ -71,12 +71,12 @@ export default function AuthCallbackPage() {
 
     return (
         <div style={{
-            minHeight: "100vh", background: "#080808",
+            minHeight: "100vh", background: "#131A26",
             display: "flex", alignItems: "center", justifyContent: "center",
             flexDirection: "column", gap: "20px", cursor: "none",
         }}>
-            <div style={{ background: "#F5C400", padding: "10px", display: "flex" }}>
-                <Shield style={{ width: 20, height: 20, color: "#080808" }} />
+            <div style={{ background: "#F8FAFC", padding: "10px", display: "flex" }}>
+                <Shield style={{ width: 20, height: 20, color: "#131A26" }} />
             </div>
 
             {error ? (
@@ -86,14 +86,14 @@ export default function AuthCallbackPage() {
                         <span style={{ fontFamily: "Barlow, sans-serif", fontSize: "13px", color: "#fca5a5" }}>{error}</span>
                     </div>
                     <button onClick={() => router.replace("/login")}
-                        style={{ background: "#F5C400", color: "#080808", border: "none", padding: "10px 24px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer" }}>
+                        style={{ background: "#F8FAFC", color: "#131A26", border: "none", padding: "10px 24px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer" }}>
                         Back to Login →
                     </button>
                 </div>
             ) : (
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
-                    <Loader2 style={{ width: 20, height: 20, color: "#F5C400", animation: "spin 1s linear infinite" }} />
-                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(239,239,239,0.4)" }}>
+                    <Loader2 style={{ width: 20, height: 20, color: "#F8FAFC", animation: "spin 1s linear infinite" }} />
+                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(248,250,252,0.4)" }}>
                         Authenticating…
                     </span>
                 </div>

@@ -46,10 +46,10 @@ export function ConfirmModal({
                             className="bg-[#131315] border border-[#2A2A2A] rounded-2xl p-6 max-w-sm w-full shadow-2xl pointer-events-auto relative overflow-hidden"
                         >
                             {/* Subtle background glow */}
-                            <div className={`absolute -left-10 -top-10 w-32 h-32 blur-[40px] rounded-full opacity-20 pointer-events-none ${isDestructive ? 'bg-red-500' : 'bg-[#F5C400]'}`} />
+                            <div className={`absolute -left-10 -top-10 w-32 h-32 blur-[40px] rounded-full opacity-20 pointer-events-none ${isDestructive ? 'bg-red-500' : 'bg-[#F8FAFC]'}`} />
 
                             <div className="flex justify-between items-start mb-4 relative z-10">
-                                <div className={`p-2 rounded-xl ${isDestructive ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 'bg-[#F5C400]/10 text-[#F5C400] border border-[#F5C400]/20'}`}>
+                                <div className={`p-2 rounded-xl ${isDestructive ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 'bg-[#F8FAFC]/10 text-[#F8FAFC] border border-[#F8FAFC]/20'}`}>
                                     <AlertTriangle className="w-5 h-5" />
                                 </div>
                                 <button
@@ -84,7 +84,7 @@ export function ConfirmModal({
                                     className={`flex-1 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
                                         isDestructive 
                                             ? 'bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30' 
-                                            : 'bg-[#F5C400] hover:bg-[#d4a900] text-black border border-[#F5C400]'
+                                            : 'bg-[#F8FAFC] hover:bg-[#E2E8F0] text-black border border-[#F8FAFC]'
                                     }`}
                                     style={{ fontFamily: '"SF Pro Display", sans-serif' }}
                                 >

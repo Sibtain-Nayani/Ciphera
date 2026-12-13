@@ -29,7 +29,7 @@ export function ToggleSwitch({ id, checked, onChange, disabled }: ToggleSwitchPr
             className={`
                 relative w-12 h-6 rounded-full transition-colors duration-300 shrink-0
                 ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
-                ${checked ? 'bg-[#FFA500]' : 'bg-[#3B3B3B]'}
+                ${checked ? 'bg-[#F8FAFC]' : 'bg-[#3B3B3B]'}
             `}
         >
             <span

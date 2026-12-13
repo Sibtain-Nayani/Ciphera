@@ -28,32 +28,32 @@ interface Props {
 }
 
 const PRESETS = [
-    { label: 'High recall',  value: 0.30, desc: 'More detections, some false positives', color: '#F87171' },
-    { label: 'Balanced',     value: 0.50, desc: 'Recommended for most documents',        color: '#FFA500' },
-    { label: 'High precision', value: 0.75, desc: 'Fewer detections, very accurate',     color: '#34D399' },
+    { label: 'High recall',  value: 0.30, desc: 'More detections, some false positives', color: '#F8FAFC' },
+    { label: 'Balanced',     value: 0.50, desc: 'Recommended for most documents',        color: '#F8FAFC' },
+    { label: 'High precision', value: 0.75, desc: 'Fewer detections, very accurate',     color: '#F8FAFC' },
 ];
 
 export const ConfidenceSlider: React.FC<Props> = ({ value, onChange }) => {
     const pct = Math.round(value * 100);
 
-    const color = pct <= 40 ? '#F87171' : pct <= 65 ? '#FFA500' : '#34D399';
+    const color = '#F8FAFC';
     const label = pct <= 40 ? 'High recall' : pct <= 65 ? 'Balanced' : 'High precision';
 
     return (
-        <div className="rounded-xl border border-[#2A2A2A] bg-[#181818] px-3.5 py-3 space-y-3">
+        <div className="rounded-2xl border border-[rgba(248,250,252,0.1)] bg-[#1E293D] px-3.5 py-3 space-y-3">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <div className="p-1 rounded-md" style={{ backgroundColor: color + '20', color }}>
+                    <div className="p-1 rounded-md bg-[rgba(248,250,252,0.08)] text-[#F8FAFC]">
                         <Gauge className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-xs font-semibold text-white uppercase tracking-wide" style={{ letterSpacing: '0.06em' }}>
+                    <span className="text-xs font-semibold text-[#F8FAFC] uppercase tracking-wide" style={{ letterSpacing: '0.06em' }}>
                         Sensitivity
                     </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-mono font-bold" style={{ color }}>{pct}%</span>
-                    <span className="text-[9px] text-gray-600 font-medium">{label}</span>
+                    <span className="text-[10px] font-mono font-bold text-[#F8FAFC]">{pct}%</span>
+                    <span className="text-[10px] text-[rgba(248,250,252,0.5)] font-medium">{label}</span>
                 </div>
             </div>
 
@@ -66,9 +66,9 @@ export const ConfidenceSlider: React.FC<Props> = ({ value, onChange }) => {
                     step={0.05}
                     value={value}
                     onChange={e => onChange(parseFloat(e.target.value))}
-                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#F8FAFC]"
                     style={{
-                        background: `linear-gradient(to right, ${color} 0%, ${color} ${((value - 0.20) / 0.70) * 100}%, #2A2A2A ${((value - 0.20) / 0.70) * 100}%, #2A2A2A 100%)`,
+                        background: `linear-gradient(to right, ${color} 0%, ${color} ${((value - 0.20) / 0.70) * 100}%, rgba(248,250,252,0.14) ${((value - 0.20) / 0.70) * 100}%, rgba(248,250,252,0.14) 100%)`,
                     }}
                 />
             </div>
@@ -80,19 +80,18 @@ export const ConfidenceSlider: React.FC<Props> = ({ value, onChange }) => {
                         key={p.value}
                         onClick={() => onChange(p.value)}
                         title={p.desc}
-                        className={`flex-1 py-1 rounded-lg text-[9px] font-semibold transition-all cursor-pointer border ${
+                        className={`flex-1 py-1.5 rounded-full text-[10px] font-semibold transition-all cursor-pointer border ${
                             Math.abs(value - p.value) < 0.03
-                                ? 'text-black border-transparent'
-                                : 'text-gray-500 border-[#2A2A2A] hover:border-[#3A3A3A] hover:text-gray-300 bg-transparent'
+                                ? 'bg-[#F8FAFC] text-[#131A26] border-[#F8FAFC]'
+                                : 'text-[rgba(248,250,252,0.65)] border-[rgba(248,250,252,0.12)] hover:border-[rgba(248,250,252,0.35)] hover:text-[#F8FAFC] bg-[#192233]'
                         }`}
-                        style={Math.abs(value - p.value) < 0.03 ? { backgroundColor: p.color, borderColor: p.color } : {}}
                     >
                         {p.label}
                     </button>
                 ))}
             </div>
 
-            <p className="text-[9px] text-gray-600 font-mono leading-relaxed">
+            <p className="text-[9px] text-[rgba(248,250,252,0.55)] font-mono leading-relaxed">
                 {pct <= 40
                     ? 'Casting a wide net — expect more matches including edge cases.'
                     : pct <= 65

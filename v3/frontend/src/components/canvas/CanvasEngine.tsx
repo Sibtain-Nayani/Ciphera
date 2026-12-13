@@ -215,9 +215,9 @@ export const CanvasEngine: React.FC = () => {
             {!isLocked && <FloatingToolbar />}
 
             {isLocked && (
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFA500]/10 border border-[#FFA500]/30 backdrop-blur-sm pointer-events-none select-none">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#FFA500] animate-pulse" />
-                    <span className="text-[11px] font-mono text-[#FFA500] font-medium tracking-wide">
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8FAFC]/10 border border-[#F8FAFC]/30 backdrop-blur-sm pointer-events-none select-none">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#F8FAFC] animate-pulse" />
+                    <span className="text-[11px] font-mono text-[#F8FAFC] font-medium tracking-wide">
                         REDACTED PREVIEW — editing disabled
                     </span>
                 </div>

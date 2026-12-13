@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Shield, ChevronDown } from "lucide-react";
+import { Logo } from "@/components/layout/Logo";
 
 const sections = [
     {
@@ -169,20 +170,20 @@ function AccordionSection({ section, isOpen, onToggle }: {
     onToggle: () => void;
 }) {
     return (
-        <div style={{ borderBottom: "1px solid rgba(239,239,239,0.07)" }}>
+        <div style={{ borderBottom: "1px solid rgba(248,250,252,0.07)" }}>
             <button onClick={onToggle}
                 style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 24px", background: "transparent", border: "none", cursor: "pointer", textAlign: "left", transition: "background 0.15s" }}
-                onMouseEnter={e => e.currentTarget.style.background = "rgba(245,196,0,0.02)"}
+                onMouseEnter={e => e.currentTarget.style.background = "rgba(248,250,252,0.02)"}
                 onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 700, fontSize: "16px", textTransform: "uppercase", letterSpacing: "0.06em", color: isOpen ? "#F5C400" : "#EFEFEF", transition: "color 0.15s" }}>
+                <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 700, fontSize: "16px", textTransform: "uppercase", letterSpacing: "0.06em", color: isOpen ? "#F8FAFC" : "#F8FAFC", transition: "color 0.15s" }}>
                     {section.title}
                 </span>
-                <ChevronDown style={{ width: 16, height: 16, color: isOpen ? "#F5C400" : "rgba(239,239,239,0.3)", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "all 0.2s", flexShrink: 0 }} />
+                <ChevronDown style={{ width: 16, height: 16, color: isOpen ? "#F8FAFC" : "rgba(248,250,252,0.3)", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "all 0.2s", flexShrink: 0 }} />
             </button>
             {isOpen && (
                 <div style={{ padding: "0 24px 20px" }}>
                     {section.content.split("\n\n").map((para, i) => (
-                        <p key={i} style={{ fontFamily: '"Barlow", sans-serif', fontSize: "14px", fontWeight: 400, color: "rgba(239,239,239,0.65)", lineHeight: 1.8, margin: 0, marginBottom: i < section.content.split("\n\n").length - 1 ? "14px" : 0 }}>
+                        <p key={i} style={{ fontFamily: '"Barlow", sans-serif', fontSize: "14px", fontWeight: 400, color: "rgba(248,250,252,0.65)", lineHeight: 1.8, margin: 0, marginBottom: i < section.content.split("\n\n").length - 1 ? "14px" : 0 }}>
                             {para}
                         </p>
                     ))}
@@ -197,19 +198,17 @@ export default function TermsPage() {
     const toggle = (id: string) => setOpenSection(prev => prev === id ? null : id);
 
     return (
-        <div style={{ minHeight: "100vh", background: "#080808", color: "#EFEFEF", cursor: "none" }}>
+        <div style={{ minHeight: "100vh", background: "#131A26", color: "#F8FAFC", cursor: "none" }}>
 
             {/* Nav */}
-            <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "rgba(8,8,8,0.95)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(239,239,239,0.07)", padding: "14px clamp(36px,5vw,80px)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "rgba(19,26,38,0.95)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(248,250,252,0.07)", padding: "14px clamp(36px,5vw,80px)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
-                    <div style={{ background: "#F5C400", padding: "6px", display: "flex" }}>
-                        <Shield style={{ width: 14, height: 14, color: "#080808" }} />
-                    </div>
-                    <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#EFEFEF" }}>Ciphera</span>
+                    <Logo className="w-7 h-7" />
+                    <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#F8FAFC" }}>Ciphera</span>
                 </Link>
-                <Link href="/register" style={{ background: "#F5C400", color: "#080808", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, padding: "8px 18px", textDecoration: "none", transition: "all 0.15s" }}
-                    onMouseEnter={e => e.currentTarget.style.background = "#ffe166"}
-                    onMouseLeave={e => e.currentTarget.style.background = "#F5C400"}>
+                <Link href="/register" style={{ background: "#F8FAFC", color: "#131A26", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, padding: "8px 18px", textDecoration: "none", borderRadius: "9999px", transition: "all 0.15s" }}
+                    onMouseEnter={e => e.currentTarget.style.background = "#E2E8F0"}
+                    onMouseLeave={e => e.currentTarget.style.background = "#F8FAFC"}>
                     Get Started →
                 </Link>
             </nav>
@@ -222,17 +221,17 @@ export default function TermsPage() {
                         <div style={{ width: "18px", height: "2px", background: "rgba(185,28,28,0.8)" }} />
                         <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.26em", textTransform: "uppercase", color: "rgba(185,28,28,0.8)" }}>// Legal</span>
                     </div>
-                    <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(40px,6vw,72px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#EFEFEF", margin: 0, lineHeight: 0.9 }}>
+                    <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(40px,6vw,72px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#F8FAFC", margin: 0, lineHeight: 0.9 }}>
                         Terms of<br />Service
                     </h1>
                     <div style={{ marginTop: "20px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(239,239,239,0.35)" }}>Last updated: June 2026</span>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(239,239,239,0.35)" }}>Version: 1.0</span>
+                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)" }}>Last updated: June 2026</span>
+                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)" }}>Version: 1.0</span>
                     </div>
 
                     {/* Key points box */}
-                    <div style={{ marginTop: "28px", padding: "20px 24px", background: "rgba(239,239,239,0.02)", border: "1px solid rgba(239,239,239,0.08)" }}>
-                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(239,239,239,0.4)", marginBottom: "10px" }}>Key points</div>
+                    <div style={{ marginTop: "28px", padding: "20px 24px", background: "rgba(248,250,252,0.02)", border: "1px solid rgba(248,250,252,0.08)" }}>
+                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(248,250,252,0.4)", marginBottom: "10px" }}>Key points</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                             {[
                                 "You own your documents — we never claim rights to what you process.",
@@ -242,8 +241,8 @@ export default function TermsPage() {
                                 "You may delete your account and all data at any time.",
                             ].map((line, i) => (
                                 <div key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                                    <span style={{ color: "rgba(245,196,0,0.6)", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", flexShrink: 0, marginTop: "1px" }}>—</span>
-                                    <span style={{ fontFamily: '"Barlow", sans-serif', fontSize: "13px", color: "rgba(239,239,239,0.55)", lineHeight: 1.6 }}>{line}</span>
+                                    <span style={{ color: "rgba(248,250,252,0.6)", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", flexShrink: 0, marginTop: "1px" }}>—</span>
+                                    <span style={{ fontFamily: '"Barlow", sans-serif', fontSize: "13px", color: "rgba(248,250,252,0.55)", lineHeight: 1.6 }}>{line}</span>
                                 </div>
                             ))}
                         </div>
@@ -251,7 +250,7 @@ export default function TermsPage() {
                 </div>
 
                 {/* Accordion sections */}
-                <div style={{ border: "1px solid rgba(239,239,239,0.1)", background: "#111113" }}>
+                <div style={{ border: "1px solid rgba(248,250,252,0.1)", background: "#1E293D" }}>
                     {sections.map(section => (
                         <AccordionSection
                             key={section.id}
@@ -264,14 +263,14 @@ export default function TermsPage() {
 
                 {/* Links to other legal pages */}
                 <div style={{ marginTop: "32px", display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
-                    <Link href="/privacy" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(239,239,239,0.35)", textDecoration: "none", transition: "color 0.15s" }}
-                        onMouseEnter={e => e.currentTarget.style.color = "#F5C400"}
-                        onMouseLeave={e => e.currentTarget.style.color = "rgba(239,239,239,0.35)"}>
+                    <Link href="/privacy" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
+                        onMouseEnter={e => e.currentTarget.style.color = "#F8FAFC"}
+                        onMouseLeave={e => e.currentTarget.style.color = "rgba(248,250,252,0.35)"}>
                         Privacy Policy →
                     </Link>
-                    <Link href="/" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(239,239,239,0.35)", textDecoration: "none", transition: "color 0.15s" }}
-                        onMouseEnter={e => e.currentTarget.style.color = "#EFEFEF"}
-                        onMouseLeave={e => e.currentTarget.style.color = "rgba(239,239,239,0.35)"}>
+                    <Link href="/" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
+                        onMouseEnter={e => e.currentTarget.style.color = "#F8FAFC"}
+                        onMouseLeave={e => e.currentTarget.style.color = "rgba(248,250,252,0.35)"}>
                         ← Back to Ciphera
                     </Link>
                 </div>
