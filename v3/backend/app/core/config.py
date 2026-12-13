@@ -2,8 +2,9 @@ import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "Ciphera 2.0"
-    VERSION: str = "4.0.0-alpha"
+    PROJECT_NAME: str = "Ciphera"
+    VERSION: str = "1.0.0"
+    ENV: str = os.getenv("CIPHERA_ENV", "development")
     
     # Database
     DATABASE_URL: str = os.getenv(
@@ -31,5 +32,12 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         extra = "ignore"
+
+    def validate_production_secrets(self) -> None:
+        if self.ENV.lower() == "production":
+            if self.SECRET_KEY == "super-secret-key-change-me" or len(self.SECRET_KEY) < 32:
+                raise RuntimeError(
+                    "CIPHERA_JWT_SECRET must be set to a strong >=32-char secret in production."
+                )
 
 settings = Settings()

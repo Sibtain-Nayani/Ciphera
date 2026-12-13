@@ -61,7 +61,17 @@ async def upload_document(
             )
         chunks.append(chunk)
     file_bytes = b"".join(chunks)
-    
+
+    ext = (file.filename or "").rsplit(".", 1)[-1].lower() if "." in (file.filename or "") else ""
+    if ext == "pdf" and not file_bytes.lstrip().startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="Invalid PDF file signature")
+    if ext == "png" and not file_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise HTTPException(status_code=400, detail="Invalid PNG file signature")
+    if ext in ("jpg", "jpeg") and not file_bytes.startswith(b"\xff\xd8\xff"):
+        raise HTTPException(status_code=400, detail="Invalid JPEG file signature")
+    if ext == "docx" and not file_bytes.startswith(b"PK"):
+        raise HTTPException(status_code=400, detail="Invalid DOCX file signature")
+
     # Process through Phase 2 Canonical Engine (VALIDATE BEFORE PERSISTENCE)
     canonical_doc = DocumentParser.parse(file_bytes, file.filename)
     

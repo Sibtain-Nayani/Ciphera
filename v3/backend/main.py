@@ -19,6 +19,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         if request.url.path in ("/docs", "/docs/oauth2-redirect", "/redoc"):
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; "
@@ -43,7 +44,6 @@ from feature6_image_redaction   import router as image_router
 from feature7_ml_scoring        import router as scoring_router
 from feature8_api_keys          import api_router, public_router
 from feature9_synthetic         import router as synthetic_router
-from feature10_audit_db         import router as audit_router
 from feature11_doc_classifier   import router as classifier_router
 from feature12_hindi_support    import router as hindi_router
 from feature13_ocr_hindi        import router as ocr_hindi_router
@@ -51,6 +51,10 @@ from feature14_audit_report     import router as report_router
 from app.api.auth                 import router as auth_router
 from app.api.org                  import router as org_router
 from app.api.documents            import router as doc_router
+from app.api.audit                import router as audit_router
+from app.core.config              import settings
+from app.core.database            import engine
+from sqlalchemy                   import text
 from feature17_social_auth      import router as social_router     
 from feature18_webhooks         import router as webhook_router, fire_webhook
 
@@ -60,15 +64,19 @@ pipeline: Optional[DetectionPipeline] = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global pipeline
+    settings.validate_production_secrets()
     pipeline = DetectionPipeline(use_transformer=True)
     pdf_set_pipeline(pipeline)
     f1.pipeline = pipeline
     yield
 
 
+_is_prod = settings.ENV.lower() == "production"
 app = FastAPI(
-    title="Ciphera V3.4 — Intelligent PII Anonymization API",
-    version="3.4.0",
+    title="Ciphera API",
+    version="1.0.0",
+    docs_url=None if _is_prod else "/docs",
+    redoc_url=None if _is_prod else "/redoc",
     lifespan=lifespan,
 )
 
@@ -140,17 +148,30 @@ async def analyze(request: AnalyzeRequest):
 
 @app.get("/api/v3/health")
 async def health():
+    db_ok = False
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        db_ok = True
+    except Exception:
+        db_ok = False
+
+    status = "ok" if (pipeline and db_ok) else ("loading" if db_ok else "degraded")
     return {
-        "status":  "ok" if pipeline else "loading",
-        "version": "3.4.0",
+        "status": status,
+        "version": settings.VERSION,
+        "dependencies": {
+            "database": db_ok,
+            "pipeline": bool(pipeline),
+        },
         "features": {
-            "auth":               True,
-            "google_oauth":       True,
-            "organisations":      True,
-            "rbac":               True,
-            "english_pipeline":   bool(pipeline),
-            "signed_audit_report":True,
-            "api_key_auth":       True,
+            "auth": True,
+            "google_oauth": True,
+            "organisations": True,
+            "rbac": True,
+            "english_pipeline": bool(pipeline),
+            "signed_audit_report": True,
+            "api_key_auth": True,
         },
     }
 

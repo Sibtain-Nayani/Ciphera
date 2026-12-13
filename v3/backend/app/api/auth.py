@@ -178,6 +178,8 @@ def get_current_user(credentials: Optional[HTTPAuthorizationCredentials] = Depen
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
+    if not user.is_active:
+        raise HTTPException(status_code=401, detail="Account disabled")
     return user
 
 @router.get("/me", response_model=UserResponse)
