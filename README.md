@@ -9,13 +9,12 @@
  ╚═════╝╚═╝╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
 ```
 
-**Client-side PII redaction. Nothing leaves your machine.**
+**Local-first PII redaction. Nothing leaves your infrastructure.**
 
-[![Version](https://img.shields.io/badge/version-3.0.0-F5C400?style=flat-square)](https://github.com/Sibtain-Nayani/Ciphera)
 [![DPDP Act 2023](https://img.shields.io/badge/DPDP%20Act%202023-compliant-4ade80?style=flat-square)](#compliance)
 [![GDPR](https://img.shields.io/badge/GDPR%20Art.%2025-compliant-4ade80?style=flat-square)](#compliance)
 [![Local Inference](https://img.shields.io/badge/inference-local%20only-F5C400?style=flat-square)](#architecture)
-[![Next.js](https://img.shields.io/badge/Next.js-15-white?style=flat-square)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16-white?style=flat-square)](https://nextjs.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python-white?style=flat-square)](https://fastapi.tiangolo.com)
 
 ---
@@ -87,10 +86,10 @@ Ciphera solves all of this. It runs entirely in your environment. It understands
 - **Format-Aware Validation** — structural validation prevents false positives, not just pattern matching
 
 ### Redaction Modes
-- **Text Redaction** — replaces detected entities with typed placeholders `[AADHAAR_1]`
-- **Visual Canvas Redaction** — pixel-level black bar redaction for PDFs and images
-- **Synthetic Substitution** — replaces PII with realistic fake Indian data, preserving document readability
-- **Selective Redaction** — human-in-the-loop review before any entity is removed
+- **Replace** — replaces detected entities with typed placeholders such as `[AADHAAR_NUMBER]` or `[PAN_NUMBER]`
+- **Mask** — partially masks identifiers (for example `XXXX XXXX 9901`) while excising the underlying PDF text stream
+- **Blackout** — permanent solid-black stream excision and visual canvas redaction for PDFs and images
+- **Human-in-the-Loop & Fail-Closed Review** — interactive entity approval before export, with automatic `REVIEW_REQUIRED` gating for raster/scanned PDFs
 
 ### Processing
 - **Single Document** — redact any file in seconds
@@ -168,16 +167,16 @@ REDACTED OUTPUT  ·  AUDIT LOG  ·  CONFIDENCE REPORT
 │                        USER'S MACHINE                           │
 │                                                                 │
 │  ┌──────────────────────────┐    ┌──────────────────────────┐   │
-│  │   FRONTEND               │    │   BACKEND                │   │
-│  │   Next.js 15             │    │   FastAPI (Python)       │   │
-│  │   React 19               │◄──►|   Presidio NLP           │   │
-│  │   TypeScript             │    │   spaCy Transformer      │   │
-│  │   Tailwind CSS           │    │   Tesseract OCR          |   │
-│  │                          │    │   Custom Regex Engine    │   │
+│  │   FRONTEND               │    │   BACKEND & WORKER       │   │
+│  │   Next.js 16             │    │   FastAPI (Python 3.11)  │   │
+│  │   React 19               │◄──►│   Presidio NLP + spaCy   │   │
+│  │   TypeScript             │    │   PyMuPDF Stream Excision│   │
+│  │   Tailwind CSS           │    │   Tesseract OCR          │   │
+│  │                          │    │   4-Layer Verification   │   │
 │  │   · Dashboard            │    │                          │   │
-│  │   · Redact Page          │    │   PostgreSQL (SQLite)    │   │
-│  │   · Batch Processing     │    │   Audit Log Storage      │   │
-│  │   · Settings             │    │   Session Management     │   │ 
+│  │   · Workspace (Redact)   │    │   PostgreSQL 15          │   │
+│  │   · Batch Processing     │    │   Redis 7 + Celery       │   │
+│  │   · Settings & API Keys  │    │   Audit & Webhook Logs   │   │
 │  └──────────────────────────┘    └──────────────────────────┘   │
 │                                                                 │
 │                  ↕ 0 bytes leave this boundary                  │
@@ -204,7 +203,8 @@ Docker Compose   ≥ 2.0  (recommended)
 
 For running without Docker:
 ```
-PostgreSQL       ≥ 14  (or SQLite for local dev)
+PostgreSQL       ≥ 15
+Redis            ≥ 7
 Tesseract OCR    ≥ 5.0
 ```
 
@@ -279,13 +279,12 @@ API Docs: `http://localhost:8000/docs`
 
 ### Docker Deployment
 
-**Production (air-gapped):**
 ```bash
-# Build production images
-docker compose -f docker-compose.prod.yml build
+# Build all service images (postgres, redis, backend, celery_worker, frontend)
+docker compose build
 
-# Run in detached mode
-docker compose -f docker-compose.prod.yml up -d
+# Start in detached mode
+docker compose up -d
 
 # View logs
 docker compose logs -f
@@ -295,11 +294,11 @@ docker compose logs -f
 
 | Variable | Description | Default |
 |---|---|---|
-| `DATABASE_URL` | PostgreSQL connection string | `sqlite:///./ciphera.db` |
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://ciphera:ciphera_password@postgres:5432/ciphera_db` |
+| `CELERY_BROKER_URL` | Redis broker URL for async redaction jobs | `redis://redis:6379/0` |
 | `SECRET_KEY` | Session secret key | Generate with `openssl rand -hex 32` |
 | `CONFIDENCE_THRESHOLD` | Minimum confidence for auto-redaction | `0.80` |
 | `MAX_FILE_SIZE_MB` | Maximum upload file size | `50` |
-| `AUDIT_LOG_RETENTION_DAYS` | How long to keep session logs | `90` |
 
 ---
 
@@ -589,7 +588,7 @@ Every session generates an immutable audit record containing:
 }
 ```
 
-Audit logs are stored locally in SQLite and exportable as PDF or CSV per DPDP/GDPR audit requirements.
+Audit logs are stored in PostgreSQL and exportable as PDF or CSV per DPDP/GDPR audit requirements.
 
 ---
 
@@ -598,10 +597,10 @@ Audit logs are stored locally in SQLite and exportable as PDF or CSV per DPDP/GD
 ### Frontend
 | Technology | Version | Purpose |
 |---|---|---|
-| Next.js | 15 | React framework, App Router |
+| Next.js | 16 | React framework, App Router |
 | React | 19 | UI library |
 | TypeScript | 5 | Type safety |
-| Tailwind CSS | 3 | Styling |
+| Tailwind CSS | 4 | Styling |
 
 ### Backend
 | Technology | Version | Purpose |
@@ -621,9 +620,8 @@ Audit logs are stored locally in SQLite and exportable as PDF or CSV per DPDP/GD
 |---|---|
 | Docker | Containerisation |
 | Docker Compose | Multi-service orchestration |
-| PostgreSQL | Production database |
-| SQLite | Development / embedded database |
-| Nginx | Reverse proxy (production) |
+| PostgreSQL 15 | Primary database |
+| Redis 7 & Celery | Async redaction job queue |
 
 ---
 
@@ -659,27 +657,8 @@ cd frontend && npm run test
 
 ---
 
-## Roadmap
-
-- [x] **v3.1** — Hindi/Devanagari document support + bilingual pipeline + signed audit reports
-- [x] **v3.2** — JWT auth + Google OAuth + multi-tenant orgs + API keys v2
-- [ ] **v3.3** — Browser extension for inline redaction
-- [ ] **v3.4** — CLI tool for pipeline integration
-- [ ] **v3.5** — Webhook support for batch completion events
-- [ ] **v4.0** — On-device LLM for contextual PII detection
-
----
-
-
 <div align="center">
 
 *No data transmitted externally. Runs entirely on your infrastructure.*
-*Audit log closed. Zero bytes retained.*
-
----
-
-```
-> SESSION TERMINATED · 0 BYTES RETAINED · AUDIT LOG CLOSED
-```
 
 </div>
