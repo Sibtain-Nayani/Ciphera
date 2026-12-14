@@ -9,656 +9,301 @@
  ╚═════╝╚═╝╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
 ```
 
-**Local-first PII redaction. Nothing leaves your infrastructure.**
+**Irreversible document redaction. Built for teams that actually read their threat model.**
 
-[![DPDP Act 2023](https://img.shields.io/badge/DPDP%20Act%202023-compliant-4ade80?style=flat-square)](#compliance)
-[![GDPR](https://img.shields.io/badge/GDPR%20Art.%2025-compliant-4ade80?style=flat-square)](#compliance)
-[![Local Inference](https://img.shields.io/badge/inference-local%20only-F5C400?style=flat-square)](#architecture)
-[![Next.js](https://img.shields.io/badge/Next.js-16-white?style=flat-square)](https://nextjs.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Python-white?style=flat-square)](https://fastapi.tiangolo.com)
+[![DPDP Act 2023](https://img.shields.io/badge/DPDP%20Act%202023-Aligned-4ade80?style=flat-square)](#compliance-and-security-controls)
+[![GDPR Art. 25](https://img.shields.io/badge/GDPR%20Art.%2025-Aligned-4ade80?style=flat-square)](#compliance-and-security-controls)
+[![Inference](https://img.shields.io/badge/Inference-Local%20Only-f97316?style=flat-square)](#system-architecture)
+[![Next.js](https://img.shields.io/badge/Next.js-16-0f172a?style=flat-square)](https://nextjs.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.11-0f172a?style=flat-square)](https://fastapi.tiangolo.com)
 
----
+*Aadhaar, PAN, GSTIN, IFSC, financial identifiers, and clinical PII detected, excised at the PDF bytecode level, and verified before a single byte leaves your perimeter.*
 
-*Aadhaar. PAN. GSTIN. Biometrics. Found, flagged, and removed — before anything leaves your machine.*
-
-[**Live Demo**](#) · [**Documentation**](#documentation) · [**API Reference**](#api-reference) · [**Report a Bug**](#contributing)
+[Threat Model](#the-problem-with-black-boxes) | [Pipeline](#detection-and-verification-pipeline) | [Architecture](#system-architecture) | [Redaction Modes](#redaction-modes) | [Deployment](#deployment) | [REST API](#rest-api) | [Compliance](#compliance-and-security-controls)
 
 </div>
 
 ---
 
-## What is Ciphera?
+## The Problem With "Black Boxes"
 
-Ciphera is a **client-side document redaction engine** built for individuals, compliance teams, legal departments, and data engineers who need to share documents without exposing sensitive personal information.
+Most PDF redaction tools paint a `#000000` rectangle over sensitive text and call it security. Press `Ctrl+A`, `Ctrl+C`, and the "redacted" Aadhaar number pastes straight into Notepad because the underlying `Tj`/`TJ` text operators inside the PDF `/Contents` stream were never touched. The remaining tools solve this by uploading your confidential patient discharge summaries, KYC packets, and legal contracts to someone else's cloud API, trading one breach surface for another.
 
-It detects and removes **Personally Identifiable Information (PII)** — Aadhaar numbers, PAN cards, GSTIN codes, phone numbers, email addresses, biometric identifiers, bank account details, and more — using a four-stage ensemble detection pipeline. Everything runs locally. No data is ever transmitted to a server. No cloud processing. No retention.
+Ciphera refuses both compromises:
 
-**Zero bytes sent. Zero data stored.**
-
-Built specifically for Indian regulatory compliance (DPDP Act 2023) with full GDPR and ISO 27001 alignment.
-
----
-
-## Table of Contents
-
-- [Why Ciphera](#why-ciphera)
-- [Features](#features)
-- [Detection Pipeline](#detection-pipeline)
-- [Architecture](#architecture)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Docker Deployment](#docker-deployment)
-- [Usage](#usage)
-  - [Single Document Redaction](#single-document-redaction)
-  - [Batch Processing](#batch-processing)
-  - [Visual Canvas Redaction](#visual-canvas-redaction)
-  - [Synthetic Substitution](#synthetic-substitution)
-- [API Reference](#api-reference)
-- [Configuration](#configuration)
-- [Supported PII Types](#supported-pii-types)
-- [Compliance](#compliance)
-- [Tech Stack](#tech-stack)
-- [Contributing](#contributing)
+- **Zero external egress**: Every ML model, OCR engine, database, worker queue, and web workspace runs inside your own Docker boundary.
+- **Physical stream excision**: `PyMuPDF` (`fitz`) removes target text operators, glyph bounding regions, and residual metadata directly from the PDF content stream rather than painting over them.
+- **Fail-closed verification**: Every exported artifact passes a four-layer residual leak audit. If a degraded or rasterized scan cannot be certified clean, Ciphera quarantines the job as `REVIEW_REQUIRED` instead of shipping a silent leak.
 
 ---
 
-## Why Ciphera
+## Where Standalone Presidio and Pure NER Break
 
-Every day, sensitive documents are shared via email, WhatsApp, cloud storage, and government portals — with PII fully exposed. Aadhaar numbers in job applications. PAN cards in rental agreements. Bank details in invoices. Medical records in insurance claims.
+Running Microsoft Presidio or a generic spaCy model out of the box on Indian enterprise, clinical, and KYC documents fails in five predictable ways:
 
-Existing solutions either:
-- **Send your data to their cloud** — defeating the purpose of redaction
-- **Require enterprise contracts** — inaccessible to individuals and small teams
-- **Cover only Western PII formats** — missing Indian identifiers entirely
-- **Offer manual redaction only** — slow, error-prone, inconsistent
-
-Ciphera solves all of this. It runs entirely in your environment. It understands Indian document formats natively. It automates detection so nothing slips through. And it is free.
+1. **No structural checksum validation**: Standard regex/NLP recognizers match any 12-digit number as an Aadhaar candidate or miss valid ones with OCR noise. Ciphera enforces **Verhoeff-D5** checksums on Aadhaar and structural/check-digit rules on PAN, GSTIN, and IFSC.
+2. **Context reclassification**: Pure NER models routinely overwrite a valid 12-digit Aadhaar or 10-character PAN as a `DATE`, `CARDINAL`, or `QUANTITY` when surrounding prose is noisy. Ciphera applies **Type-Lock** (`>= 0.80` checksum-verified regex confidence) so downstream NER layers cannot downgrade or relabel locked identifiers.
+3. **Blindness to table columns**: Row-by-row text extraction loses header context in multi-column KYC and financial tables. `ColumnarInferenceEngine` propagates verified column headers down to unflagged cells in the same column.
+4. **OCR typo drop-off & Hindi scripts**: Real scanned documents turn `0` into `O`, `1` into `I`, and mix English headers with Devanagari values. `FuzzyOCRChecksumValidator` repairs single-character OCR corruptions on Aadhaar/PAN, while dedicated Devanagari and bilingual pipelines handle mixed-script inputs.
+5. **Detection without destruction**: Presidio returns character offsets (`start`, `end`); it does not excise PDF `/Contents` streams, scrub metadata, or verify that zero residual bytes survived. Ciphera pairs detection with `PyMuPDF` stream excision and a four-layer zero-trust audit.
 
 ---
 
-## Features
+## Detection and Verification Pipeline
 
-### Core Redaction
-- **Automated PII Detection** — four-stage ensemble pipeline with confidence scoring
-- **Indian PII Native Support** — Aadhaar (Verhoeff checksum), PAN, GSTIN, IFSC, Voter ID, Passport, Vehicle Registration
-- **Global PII Coverage** — email, phone, dates, names, addresses, SSN, credit cards, URLs, IP addresses
-- **Format-Aware Validation** — structural validation prevents false positives, not just pattern matching
+Every uploaded document moves through canonical parsing, a four-stage detection ensemble, contextual ML false-positive filtering, human-in-the-loop review, physical excision, and a fail-closed release gate.
 
-### Redaction Modes
-- **Replace** — replaces detected entities with typed placeholders such as `[AADHAAR_NUMBER]` or `[PAN_NUMBER]`
-- **Mask** — partially masks identifiers (for example `XXXX XXXX 9901`) while excising the underlying PDF text stream
-- **Blackout** — permanent solid-black stream excision and visual canvas redaction for PDFs and images
-- **Human-in-the-Loop & Fail-Closed Review** — interactive entity approval before export, with automatic `REVIEW_REQUIRED` gating for raster/scanned PDFs
+```mermaid
+flowchart TD
+    A["Input Document (PDF, DOCX, Image, TXT, CSV, MD)"] --> B["Canonical Parser & OCR (PyMuPDF + Tesseract Eng/Hin)"]
+    B --> C["Stage 1: Regex + Checksums (Verhoeff-D5, PAN, GSTIN, IFSC) + Fuzzy OCR"]
+    C --> D["Stage 2: Microsoft Presidio NLP Recognizers"]
+    D --> E["Stage 3: spaCy NER (en_core_web_lg + Devanagari)"]
+    E --> F["Stage 4: Weighted Consensus, Columnar Table Inference & Type-Lock"]
+    F --> G["Phase 5: Contextual ML Classifier (Filters Headers, Units, Totals)"]
+    G --> H["Human-in-the-Loop Review (Approve, Reject, Replace / Mask / Blackout)"]
+    H --> I["Physical Stream Excision (PyMuPDF Content Stream / OpenCV Raster)"]
+    I --> J{"4-Layer Residual Audit & Scan Gate"}
+    J -- "Clean Digital Artifact" --> K["Verified Release (Audit Record + Signed Webhook)"]
+    J -- "Raster / Uncertain" --> L["Quarantined: REVIEW_REQUIRED (Blocked From Download)"]
+```
 
-### Processing
-- **Single Document** — redact any file in seconds
-- **Batch Processing** — queue multiple documents, process with the same pipeline, export as ZIP
-- **Multi-format Support** — PDF, DOCX, TXT, CSV, JSON, MD, PNG, JPG, TIFF
+### Stage-by-Stage Breakdown
 
-### Developer Tools
-- **REST API** — authenticated endpoints for pipeline integration from any language
-- **Per-key Rate Limiting** — manage API access with granular controls
-- **Audit Logs** — full session history with entity counts, timestamps, confidence scores
-- **Docker Deployment** — fully air-gapped, on-premise via Docker Compose
+1. **Canonical Parsing & OCR (`DocumentParser`)**: Extracts text spans, layout coordinates (`BoundingBox`), and page-level metadata while flagging raster/scanned pages (`has_scanned_pages`) before any detection runs.
+2. **Stage 1: Regex, Checksums & Fuzzy OCR Recovery**: Matches structured Indian and global identifiers with deterministic validation (for example Verhoeff-D5 checksum on 12-digit Aadhaar numbers, state + PAN embed checks on GSTIN), plus `FuzzyOCRChecksumValidator` to recover OCR typos such as `O`/`0` or `I`/`1` on scanned documents.
+3. **Stage 2: Microsoft Presidio NLP**: Evaluates unstructured context using custom and built-in recognizers for names, phone numbers, emails, credit cards, SSN/TIN, and network identifiers.
+4. **Stage 3: spaCy NER & Bilingual Devanagari Support**: Runs `en_core_web_lg` alongside `xx_ent_wiki_sm` and Hindi/Devanagari recognizers for mixed-script documents.
+5. **Stage 4: Weighted Consensus, Columnar Inference & Type-Lock**:
+   - **Type-Lock (`>= 0.80`)**: Pure NER models frequently misclassify a 12-digit Aadhaar or 10-character PAN as a `DATE` or `QUANTITY` when surrounding prose is noisy. Once Stage 1 locks a checksum-validated identifier, downstream NER layers cannot reclassify it.
+   - **Columnar Table Inference (`ColumnarInferenceEngine`)**: Propagates column header context across table cells so unflagged values under columns like `Aadhaar` or `PAN` are recovered consistently.
+6. **Phase 5: Contextual ML Classifier (`ContextualMLClassifier`)**: Filters benign structural tokens (invoice totals, currency symbols, table headers, units) and routes detections into `accepted`, `pending` (human review), or `rejected` based on policy mode (`balanced`, `high_recall`, `high_precision`).
 
-### Compliance & Security
-- **Zero Data Retention** — nothing is stored after session ends
-- **Local Inference Only** — all ML models run on your machine
-- **DPDP Act 2023 Aligned** — built for Indian data protection law
-- **GDPR Article 25 Compliant** — privacy by design and default
-- **Full Audit Trail** — every redaction session logged with integrity verification
+### Four-Layer Zero-Trust Verification (`VerificationEngine`)
+
+Before any file is released for download:
+- **L1 Text Stream Sweep**: Re-parses the output PDF/text to verify zero accepted PII substrings survive in the extracted text stream.
+- **L2 Raw Byte / Object Sweep**: Scans underlying PDF objects and metadata for residual unexcised strings.
+- **L3 Visual / Raster Check**: Verifies pixel-level redaction integrity on image and rasterized regions.
+- **L4 Fail-Closed Scan Quarantine**: Digital-native PDFs clear to `VERIFIED` and `COMPLETED`; scanned/image-only PDFs where OCR uncertainty cannot mathematically guarantee zero residual PII are quarantined to `REVIEW_REQUIRED` (`HTTP 422` on download) until manually cleared.
 
 ---
 
-## Detection Pipeline
+## System Architecture
 
-Ciphera uses a **four-stage weighted voting ensemble**. Every entity must pass through all four stages. The final verdict is determined by weighted consensus — not a single model's output.
+```mermaid
+flowchart LR
+    subgraph Perimeter["Your Infrastructure (0 External Egress)"]
+        direction LR
+        UI["Web Workspace (Next.js 16, React 19, TypeScript, Tailwind CSS 4)"]
+        Mobile["Mobile / Android Client (Shared REST API)"]
+        API["Backend API (FastAPI, Python 3.11, SecurityHeadersMiddleware)"]
+        Worker["Async Worker (Celery + Redis 7)"]
+        Engine["Redaction & Verification (Presidio, spaCy, PyMuPDF, OpenCV, Tesseract)"]
+        DB[("PostgreSQL 15 (Users, Orgs, Documents, Jobs, Audit)")]
+        Store[("Local Volume / S3-Compatible Storage")]
 
-```
-INPUT DOCUMENT
-      │
-      ▼
-┌─────────────────────────────────────────────────────────┐
-│ STAGE 01 — Regex Engine                   Weight: 1.4×  │
-│ Format-aware pattern matching for structured Indian PII │
-│ Aadhaar: Verhoeff checksum · PAN: alphanumeric struct   │
-│ GSTIN: state code validation · IFSC: bank code verify   │
-└─────────────────────────────────────────────────────────┘
-      │
-      ▼
-┌─────────────────────────────────────────────────────────┐
-│  STAGE 02 — Presidio NLP                   Weight: 1.0× │
-│  Microsoft's PII detection with 28 custom recognisers   │
-│  Handles unstructured text · Global PII patterns        │
-│  Phone · Credit card · Email · SSN · Medical ID · URL   │
-└─────────────────────────────────────────────────────────┘
-      │
-      ▼
-┌─────────────────────────────────────────────────────────┐
-│  STAGE 03 — spaCy NER                      Weight: 0.9× │
-│  en_core_web_lg transformer — context-aware recognition │
-│  Persons · Organisations · Locations · Dates            │
-│  Understands surrounding text to prevent false positives│
-└─────────────────────────────────────────────────────────┘
-      │
-      ▼
-┌─────────────────────────────────────────────────────────┐
-│  STAGE 04 — Voting Ensemble                     VERDICT │
-│  Weighted score merge across all three engines          │
-│  Type-lock at ≥0.80 regex confidence                    │
-│  Prevents context reclassification of structured IDs    │
-└─────────────────────────────────────────────────────────┘
-      │
-      ▼
-REDACTED OUTPUT  ·  AUDIT LOG  ·  CONFIDENCE REPORT
+        UI <-- "HTTPS / JWT" --> API
+        Mobile <-- "HTTPS / JWT" --> API
+        API --> Engine
+        API --> DB
+        API --> Store
+        API -- "Enqueue" --> Worker
+        Worker --> Engine
+        Worker --> DB
+        Worker --> Store
+    end
 ```
 
-**Confidence threshold:** An entity is redacted only when the ensemble confidence score reaches **≥ 0.80**. Below that threshold, the entity is flagged for human review rather than automatically removed.
+### Repository Overview
 
-**Type-lock:** If Stage 01 identifies a token as `AADHAAR` with ≥ 0.80 confidence, Stage 04 locks that classification. Stage 03 cannot reclassify it as a `DATE` or `LOCATION` based on surrounding context alone. This prevents a known failure mode in pure NER-based systems.
+Ciphera spans a shared FastAPI redaction backend, a Next.js web workspace, mobile client support, and a reproducible evaluation suite:
 
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        USER'S MACHINE                           │
-│                                                                 │
-│  ┌──────────────────────────┐    ┌──────────────────────────┐   │
-│  │   FRONTEND               │    │   BACKEND & WORKER       │   │
-│  │   Next.js 16             │    │   FastAPI (Python 3.11)  │   │
-│  │   React 19               │◄──►│   Presidio NLP + spaCy   │   │
-│  │   TypeScript             │    │   PyMuPDF Stream Excision│   │
-│  │   Tailwind CSS           │    │   Tesseract OCR          │   │
-│  │                          │    │   4-Layer Verification   │   │
-│  │   · Dashboard            │    │                          │   │
-│  │   · Workspace (Redact)   │    │   PostgreSQL 15          │   │
-│  │   · Batch Processing     │    │   Redis 7 + Celery       │   │
-│  │   · Settings & API Keys  │    │   Audit & Webhook Logs   │   │
-│  └──────────────────────────┘    └──────────────────────────┘   │
-│                                                                 │
-│                  ↕ 0 bytes leave this boundary                  │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-
-NO EXTERNAL API CALLS · NO CLOUD STORAGE · NO TELEMETRY
-```
-
-Everything — the frontend, the detection models, the database, the file processing — runs within a single Docker Compose environment on your machine. The architecture is designed so that it is physically impossible for document content to leave your environment during normal operation.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-```
-Node.js          ≥ 18.0.0
-Python           ≥ 3.10
-Docker           ≥ 24.0 (recommended)
-Docker Compose   ≥ 2.0  (recommended)
-```
-
-For running without Docker:
-```
-PostgreSQL       ≥ 15
-Redis            ≥ 7
-Tesseract OCR    ≥ 5.0
+```text
+Ciphera/
+├── README.md
+└── v3/                             # Active platform stack (Web, API, Celery Worker, Research)
+    ├── docker-compose.yml          # 5-service orchestration (postgres, redis, backend, celery_worker, frontend)
+    ├── backend/
+    │   ├── main.py                 # FastAPI entrypoint, CORS (web + Android), CSP/HSTS headers
+    │   ├── Dockerfile              # Python 3.11 + Tesseract (eng/hin) + spaCy models + YuNet ONNX
+    │   ├── alembic/                # PostgreSQL schema migrations
+    │   ├── app/
+    │   │   ├── api/                # Auth, Org, Documents, Audit endpoints
+    │   │   ├── core/               # Config, SQLAlchemy DB, Celery app
+    │   │   ├── models/             # Identity & Document/Job ORM models
+    │   │   ├── schemas/            # Pydantic request/response & CanonicalDocument schemas
+    │   │   ├── services/           # Detection, Decision, Redaction, Verification, Storage engines
+    │   │   └── tasks/              # Celery async redaction worker tasks
+    │   └── feature*.py             # Bilingual Hindi, OCR, ML scoring, API keys, Webhooks, Synthetic, Audit PDF
+    ├── frontend/
+    │   ├── Dockerfile              # Multi-stage Next.js 16 standalone production build
+    │   └── src/                    # App Router pages, Interactive Tablet, Half-Moon Sidebar, Canvas & Review Modals
+    └── research/                   # Held-out benchmark, Presidio baseline comparison & CPU/GPU timing scripts
 ```
 
 ---
 
-### Installation
+## Redaction Modes
 
-**Option 1 — Docker Compose (Recommended)**
+Configure default actions per entity type in **Settings -> Detection -> Redaction Rules**, or override individual entities inside the **Human-in-the-Loop Review** screen before exporting:
 
-This is the fastest path to a fully working, air-gapped deployment.
+| Mode | PDF & Image Output | Text Output | Underlying PDF Stream |
+|---|---|---|---|
+| **Blackout** | Solid `#000000` rectangle | Solid block characters | Permanently excised |
+| **Mask** | Black rectangle displaying masked value preserving last 4 characters (e.g. `XXXX XXXX 9901`) | Masked string (`XXXX XXXX 9901`) | Permanently excised |
+| **Replace** | Black rectangle displaying typed placeholder (e.g. `[PAN_NUMBER]`) | Typed placeholder (`[PAN_NUMBER]`) | Permanently excised |
+
+---
+
+## Deployment
+
+### Option 1: Docker Compose (Recommended)
+
+All five services (`postgres`, `redis`, `backend`, `celery_worker`, `frontend`) are configured in `v3/docker-compose.yml`.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Sibtain-Nayani/Ciphera.git
 cd Ciphera/v3
 
-# Copy environment template
+# Copy and configure environment variables
 cp .env.example .env
 
-# Start all services
-docker compose up --build
+# Build all production images
+docker compose build
+
+# Start the stack in detached mode
+docker compose up -d
+
+# Inspect service health and logs
+docker compose ps
+docker compose logs -f backend celery_worker
 ```
 
-Ciphera will be available at `http://localhost:3000`
+- Web Workspace: `http://localhost:3000`
+- Backend API: `http://localhost:8000`
+- OpenAPI Docs (disabled automatically when `ENV=production`): `http://localhost:8000/docs`
 
-The first build downloads the spaCy language model (`en_core_web_lg`, ~560MB). Subsequent starts are fast.
+### Option 2: Manual Local Development
 
----
+**Prerequisites**: Python `3.11+`, Node.js `22+`, PostgreSQL `15+`, Redis `7+`, and Tesseract OCR (`eng` + `hin` language packs).
 
-**Option 2 — Manual Installation**
-
-**Backend:**
 ```bash
-cd backend
-
-# Create virtual environment
+# 1. Backend API
+cd v3/backend
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Download spaCy model
 python -m spacy download en_core_web_lg
-
-# Set up database
+python -m spacy download xx_ent_wiki_sm
 python -m alembic upgrade head
-
-# Start backend
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
 
-**Frontend:**
-```bash
-cd frontend
+# 2. Celery Worker (separate terminal)
+cd v3/backend
+celery -A app.core.celery_app.celery worker --loglevel=info
 
-# Install dependencies
-npm install
-
-# Copy environment file
-cp .env.local.example .env.local
-
-# Start development server
+# 3. Frontend (separate terminal)
+cd v3/frontend
+npm ci
 npm run dev
 ```
 
-Frontend: `http://localhost:3000`
-Backend API: `http://localhost:8000`
-API Docs: `http://localhost:8000/docs`
-
----
-
-### Docker Deployment
-
-```bash
-# Build all service images (postgres, redis, backend, celery_worker, frontend)
-docker compose build
-
-# Start in detached mode
-docker compose up -d
-
-# View logs
-docker compose logs -f
-```
-
-**Environment variables:**
+### Environment Variables
 
 | Variable | Description | Default |
 |---|---|---|
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://ciphera:ciphera_password@postgres:5432/ciphera_db` |
-| `CELERY_BROKER_URL` | Redis broker URL for async redaction jobs | `redis://redis:6379/0` |
-| `SECRET_KEY` | Session secret key | Generate with `openssl rand -hex 32` |
-| `CONFIDENCE_THRESHOLD` | Minimum confidence for auto-redaction | `0.80` |
-| `MAX_FILE_SIZE_MB` | Maximum upload file size | `50` |
+| `DATABASE_URL` | PostgreSQL 15 connection URI | `postgresql://ciphera:ciphera_password@postgres:5432/ciphera_db` |
+| `CELERY_BROKER_URL` | Redis 7 broker URI for async redaction jobs | `redis://redis:6379/0` |
+| `CELERY_RESULT_BACKEND` | Redis 7 result backend URI | `redis://redis:6379/0` |
+| `SECRET_KEY` | JWT signing secret (enforced in production) | Generate with `openssl rand -hex 32` |
+| `ENV` | Runtime environment (`development` or `production`) | `development` |
+| `MAX_UPLOAD_SIZE_BYTES` | Maximum upload file size in bytes | `26214400` (25 MB) |
+| `STORAGE_BACKEND` | Artifact storage driver (`local` or `s3`) | `local` |
+| `CORS_ORIGINS` | Comma-separated allowed frontend origins | `http://localhost:3000` |
+| `NEXT_PUBLIC_API_URL` | Backend base URL baked into frontend build | `http://localhost:8000` |
 
 ---
 
-## Usage
+## REST API
 
-### Single Document Redaction
+Workspace routes authenticate via Bearer JWT (`Authorization: Bearer <token>`). Programmatic integrations authenticate via `X-API-Key: ck_live_...` generated under **Settings -> API Keys**.
 
-1. Navigate to **Redact** in the sidebar
-2. Upload a document (PDF, DOCX, TXT, image)
-3. Ciphera scans the document through all four pipeline stages
-4. Detected entities are highlighted with their type and confidence score
-5. Review detections — approve, reject, or modify any entity
-6. Click **Redact** to apply
-7. Download the redacted document
+### Workspace Document Pipeline
 
-**Supported input formats:** PDF, DOCX, DOC, TXT, CSV, MD, PNG, JPG, JPEG, TIFF, BMP
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/v3/documents/upload` | Validate magic bytes, parse canonical blocks, detect & score entities (`org_id`, `mode`, `threshold`) |
+| `GET` | `/api/v3/documents/{id}/canonical` | Retrieve canonical blocks, layout bounding boxes, and page metadata |
+| `GET` | `/api/v3/documents/{id}/entities` | Retrieve detected entities, confidence scores, and review statuses |
+| `PUT` | `/api/v3/documents/{id}/entities` | Save human review approvals, rejections, and per-entity `action` (`replace` / `mask` / `blackout`) |
+| `POST` | `/api/v3/documents/{id}/redact` | Synchronously excise, run 4-layer verification, fire webhooks, and stream redacted artifact |
+| `POST` | `/api/v3/documents/{id}/redact/async` | Enqueue background redaction job onto Celery worker |
+| `GET` | `/api/v3/documents/redact/jobs/{job_id}` | Poll job state (`QUEUED`, `PROCESSING`, `COMPLETED`, `REVIEW_REQUIRED`, `FAILED`) |
+| `GET` | `/api/v3/documents/redact/jobs/{job_id}/download` | Stream verified artifact (blocks with `422` if `REVIEW_REQUIRED` or `403` if unverified) |
 
-**Output formats:** PDF (flattened), DOCX, TXT
+### Public API & Language Endpoints
 
----
-
-### Batch Processing
-
-1. Navigate to **Batch** in the sidebar
-2. Drop multiple files or click to select
-3. Choose export format (.TXT, .PDF, .DOCX, .CSV, .MD)
-4. Click **Start Batch**
-5. All files process through the same four-stage pipeline
-6. Download as ZIP when complete
-
-Batch processing applies your configured redaction rules automatically — no per-document review unless you enable human-in-the-loop mode in Settings.
-
----
-
-### Visual Canvas Redaction
-
-For PDFs and images where text extraction is unreliable (scanned documents, complex layouts):
-
-1. Open a document in the **Redact** page
-2. Switch to **Canvas Mode**
-3. Detected text regions are highlighted automatically
-4. Draw additional redaction boxes manually over any area
-5. Black bars are applied at the pixel level
-6. Export as a flattened PDF — the underlying text is permanently destroyed
-
-This mode uses Tesseract OCR for text detection before applying the pipeline.
-
----
-
-### Synthetic Substitution
-
-Instead of replacing PII with `[PLACEHOLDER]` tags, Ciphera can substitute realistic fake Indian data:
-
-- Aadhaar numbers → Structurally valid fake Aadhaar (passes Verhoeff checksum)
-- PAN → Valid format fake PAN
-- Names → Common Indian names from a local dataset
-- Phone numbers → Valid Indian mobile number patterns
-- Addresses → Synthetic Indian addresses
-
-Documents remain readable and structurally coherent — useful for creating test datasets or sharing document layouts without real personal data.
-
-Enable in **Settings → Detection → Redaction Rules → Mode → Substitute**.
-
----
-
-## API Reference
-
-All endpoints require an API key passed as a header: `X-API-Key: ck_live_...`
-
-Generate keys in **Settings → API Keys**.
-
----
-
-### `POST /api/v3/public/redact`
-
-Redact PII from text and return the sanitised output.
-
-**Request:**
 ```bash
+# Redact raw text using an API key
 curl -X POST http://localhost:8000/api/v3/public/redact \
   -H "X-API-Key: ck_live_..." \
   -H "Content-Type: application/json" \
   -d '{"text": "Aadhaar: 4532 8812 9901, PAN: ABCPD1234E"}'
 ```
 
-**Response:**
-```json
-{
-  "redacted_text": "Aadhaar: [AADHAAR_1], PAN: [PAN_1]",
-  "entities_found": 2,
-  "entities": [
-    {
-      "type": "AADHAAR",
-      "original": "4532 8812 9901",
-      "replacement": "[AADHAAR_1]",
-      "confidence": 0.99,
-      "start": 9,
-      "end": 23
-    },
-    {
-      "type": "PAN",
-      "original": "ABCPD1234E",
-      "replacement": "[PAN_1]",
-      "confidence": 0.97,
-      "start": 30,
-      "end": 40
-    }
-  ],
-  "processing_ms": 38,
-  "pipeline_version": "3.0.0"
-}
-```
+- `POST /api/v3/public/analyze`: Entity detection without modification.
+- `POST /api/v3/synthesize`: Replace PII with structurally valid synthetic Indian identifiers.
+- `POST /api/v3/classify`: Auto-detect document category and PII risk profile.
+- `POST /api/v3/analyze-hindi` & `POST /api/v3/analyze-mixed`: Dedicated Devanagari and bilingual Hindi+English detection pipelines.
+
+### Webhooks & Rate Limiting
+
+- Manage webhook endpoints in **Settings -> Webhooks** (`/api/v3/webhooks/register`, `/list`, `/{id}/test`, `/{id}/deliveries`).
+- Both `/api/v3/public/redact` and workspace document redactions emit `redaction.complete` events with entity counts and processing latency.
+- Public API responses include `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers (default `60` RPM per key, configurable at key creation).
 
 ---
 
-### `POST /api/v3/public/analyze`
-
-Detect entities without redacting. Returns detection report only.
-
-```bash
-curl -X POST http://localhost:8000/api/v3/public/analyze \
-  -H "X-API-Key: ck_live_..." \
-  -H "Content-Type: application/json" \
-  -d '{"text": "Call me at +91 98765 43210"}'
-```
-
----
-
-### `POST /api/v3/synthesize`
-
-Replace PII with synthetic Indian data instead of placeholders.
-
-```bash
-curl -X POST http://localhost:8000/api/v3/synthesize \
-  -H "X-API-Key: ck_live_..." \
-  -H "Content-Type: application/json" \
-  -d '{"text": "Name: Priya Sharma, Phone: +91 98765 43210"}'
-```
-
----
-
-### `POST /api/v3/classify`
-
-Auto-detect document type and return its PII risk profile.
-
-```bash
-curl -X POST http://localhost:8000/api/v3/classify \
-  -H "X-API-Key: ck_live_..." \
-  -F "file=@document.pdf"
-```
-
----
-
-### Rate Limiting
-
-| Plan | Requests/minute | Max file size |
-|---|---|---|
-| Default | 60 | 50MB |
-| Custom (self-hosted) | Configurable | Configurable |
-
-Rate limit headers are returned on every response:
-```
-X-RateLimit-Limit: 60
-X-RateLimit-Remaining: 58
-X-RateLimit-Reset: 1716800400
-```
-
----
-
-## Configuration
-
-### Detection Engine
-
-Configure per-entity redaction behaviour in **Settings → Detection → Redaction Rules**:
-
-| Entity Type | Available Actions |
-|---|---|
-| Names | Redact · Substitute · Ignore |
-| Aadhaar | Redact · Partial mask (last 4 visible) · Substitute |
-| PAN | Redact · Substitute · Ignore |
-| Phone | Redact · Partial mask · Substitute |
-| Email | Redact · Domain-only mask · Substitute |
-| Date of Birth | Redact · Year-only · Substitute |
-| Bank Account | Redact · Last 4 visible · Substitute |
-| GSTIN | Redact · Substitute · Ignore |
-| IFSC | Redact · Substitute · Ignore |
-| Voter ID | Redact · Substitute |
-| Passport | Redact · Substitute |
-| Address | Redact · Substitute · City-only |
-
-### Confidence Threshold
-
-Default: `0.80`
-
-Entities below this threshold are flagged for human review rather than automatically redacted. Lower this value to catch more potential PII (increases false positives). Raise it for higher precision (may miss ambiguous cases).
-
-Configure in `.env`:
-```
-CONFIDENCE_THRESHOLD=0.80
-```
-
-Or per-request via API:
-```json
-{
-  "text": "...",
-  "options": {
-    "confidence_threshold": 0.75
-  }
-}
-```
-
----
-
-## Supported PII Types
+## Supported Identifiers
 
 ### Indian PII
 
-| Type | Validation Method | Example |
+| Identifier | Validation Method | Example |
 |---|---|---|
-| Aadhaar | Verhoeff checksum + format | `4532 8812 9901` |
-| PAN | Alphanumeric structure + format | `ABCPD1234E` |
-| GSTIN | State code + PAN embed + checksum | `27AADCB2230M1ZP` |
-| IFSC | Bank code + branch regex | `SBIN0001234` |
-| Voter ID | State prefix + alphanumeric | `ABC1234567` |
-| Passport | Country format + checksum | `A1234567` |
-| Vehicle Reg | State code + district + serial | `MH12AB1234` |
-| Driving Licence | State + RTO + format | `MH0120110012345` |
+| **Aadhaar** | 12-digit format + Verhoeff-D5 checksum + fuzzy OCR recovery | `4532 8812 9901` |
+| **PAN** | 10-char `[A-Z]{5}[0-9]{4}[A-Z]` structure + fuzzy OCR recovery | `ABCPD1234E` |
+| **GSTIN** | 15-char state code + embedded PAN + check digit | `27AADCB2230M1ZP` |
+| **IFSC** | 4-char bank code + `0` + 6-char branch identifier | `SBIN0001234` |
+| **Voter ID (EPIC)** | State/constituency prefix + numeric serial | `ABC1234567` |
+| **Passport / Driving Licence / Vehicle Reg** | Structural regex + contextual gating | `MH12AB1234` |
+| **UPI ID / Bank Account / PIN Code** | Pattern + surrounding context verification | `user@upi` |
 
 ### Global PII
 
-| Category | Types Covered |
-|---|---|
-| Contact | Phone (Indian + international), Email, URL |
-| Identity | Names (person, organisation), SSN/TIN |
-| Financial | Credit/debit card, Bank account, SWIFT/BIC |
-| Medical | Medical licence, NPI, Health ID |
-| Digital | IP address, MAC address, Device ID |
-| Temporal | Date of birth, Age, Dates in context |
-| Location | Address, Coordinates, Postcode |
-
-**Total recognisers active: 28**
+Person names (English and Hindi Devanagari), international and Indian phone numbers, email addresses, dates of birth, general dates, credit/debit cards, SSN/TIN, URLs, and IPv4/IPv6 addresses.
 
 ---
 
-## Compliance
+## Compliance and Security Controls
 
-### DPDP Act 2023 (Digital Personal Data Protection Act)
+### Regulatory Alignment
 
-Ciphera is built specifically for compliance with India's DPDP Act 2023:
+- **DPDP Act 2023**: Purpose-limited local processing (Section 4), explicit user-initiated redaction (Section 6), and on-premise data residency (Section 17).
+- **GDPR Article 25 & 32**: Privacy by design and default with zero third-party cloud transmission risk.
+- **Audit Trail (`/api/v3/audit/*`)**: Every redaction run logs document hashes, entity counts, confidence thresholds, and verification outcomes in PostgreSQL, exportable as PDF or CSV.
 
-- **Section 4** — Processing of personal data only for lawful purposes. Ciphera processes data only for the explicit purpose of redaction, with no secondary use.
-- **Section 6** — Consent-based processing. All redaction is initiated by the data principal (the user).
-- **Section 8** — Accuracy and storage limitation. No data is stored after session completion.
-- **Section 17** — Data localisation. All processing happens on the user's infrastructure.
+### Hardening Built Into the Stack
 
-### GDPR (General Data Protection Regulation)
-
-- **Article 25** — Privacy by design and default. Ciphera's architecture makes data exposure the exception, not the norm.
-- **Article 17** — Right to erasure. Session data is destroyed on session end. No recovery path exists.
-- **Article 32** — Security of processing. Local inference eliminates transmission-layer risk.
-
-### ISO 27001
-
-Ciphera's architecture supports ISO 27001 compliance programmes:
-
-- Access control via API key management
-- Audit trail for all processing sessions
-- Data minimisation by design
-- Incident logging via session history
-
-### Audit Logs
-
-Every session generates an immutable audit record containing:
-
-```json
-{
-  "session_id": "RUN-5130",
-  "timestamp": "2026-05-25T18:59:05Z",
-  "document_hash": "sha256:a3f9...",
-  "entities_detected": 25,
-  "entities_redacted": 25,
-  "pipeline_version": "3.0.0",
-  "confidence_threshold": 0.80,
-  "processing_ms": 1243,
-  "data_transmitted": 0,
-  "integrity_hash": "sha256:9d2c..."
-}
-```
-
-Audit logs are stored in PostgreSQL and exportable as PDF or CSV per DPDP/GDPR audit requirements.
-
----
-
-## Tech Stack
-
-### Frontend
-| Technology | Version | Purpose |
-|---|---|---|
-| Next.js | 16 | React framework, App Router |
-| React | 19 | UI library |
-| TypeScript | 5 | Type safety |
-| Tailwind CSS | 4 | Styling |
-
-### Backend
-| Technology | Version | Purpose |
-|---|---|---|
-| FastAPI | 0.110+ | REST API framework |
-| Python | 3.10+ | Runtime |
-| Presidio Analyzer | 2.2+ | NLP-based PII detection |
-| spaCy | 3.7+ | Named entity recognition |
-| en_core_web_lg | 3.7+ | Transformer language model |
-| Tesseract OCR | 5.0+ | Image/PDF text extraction |
-| PyMuPDF (fitz) | 1.23+ | PDF processing |
-| SQLAlchemy | 2.0+ | ORM |
-| Alembic | 1.13+ | Database migrations |
-
-### Infrastructure
-| Technology | Purpose |
-|---|---|
-| Docker | Containerisation |
-| Docker Compose | Multi-service orchestration |
-| PostgreSQL 15 | Primary database |
-| Redis 7 & Celery | Async redaction job queue |
-
----
-
-
-## Contributing
-
-Ciphera is open source. Contributions are welcome — especially for:
-
-- **New Indian PII recognisers** — Driving licence formats, ration card, etc.
-- **Language support** — Hindi, Tamil, Telugu, Bengali document support
-- **Performance improvements** — Pipeline latency reduction
-- **Bug reports** — Open an issue with steps to reproduce
-
-**Before contributing:**
-
-```bash
-# Fork the repository
-# Create a feature branch
-git checkout -b feat/your-feature-name
-
-# Make your changes
-# Run tests
-cd backend && pytest
-cd frontend && npm run test
-
-# Submit a pull request
-```
-
-**Coding standards:**
-- Backend: Black formatter, type hints required on all functions
-- Frontend: ESLint + Prettier, TypeScript strict mode
-- All new PII recognisers must include test cases with real format examples
+- **Magic-Byte File Signature Checks**: Upload endpoints verify PDF (`%PDF-`), PNG, JPEG, and DOCX (`PK`) file headers before parsing.
+- **Path-Traversal & Symlink Containment**: Local artifact downloads resolve canonical paths via `os.path.realpath` and `O_NOFOLLOW` / reparse-point checks to keep reads strictly inside the `redacted/` directory.
+- **IDOR Enforcement**: Every document, entity, and job route enforces organization membership or owner matching before returning metadata or artifacts.
+- **Security Headers Middleware**: Enforces `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Content-Security-Policy` on every API response.
 
 ---
 
 <div align="center">
 
-*No data transmitted externally. Runs entirely on your infrastructure.*
+*Zero external data egress. Built to survive `Ctrl+A`, `Ctrl+C`.*
 
 </div>
