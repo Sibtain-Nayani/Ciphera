@@ -4,7 +4,8 @@ import hashlib
 import secrets
 from typing import Optional
 from datetime import datetime, timezone, timedelta
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from app.core.rate_limit import enforce_rate_limit
 from sqlalchemy.orm import Session as DBSession
 
 from app.core.config import settings
@@ -84,7 +85,8 @@ def _ensure_user_default_org(user: User, db: DBSession) -> str:
     return personal_org.id
 
 @router.post("/register", response_model=TokenResponse)
-def register(user_in: UserCreate, db: DBSession = Depends(get_db)):
+def register(request: Request, user_in: UserCreate, db: DBSession = Depends(get_db)):
+    enforce_rate_limit(request, scope="auth_register", limit=10, window_seconds=60)
     # Check if user exists
     existing = db.query(User).filter(User.email == user_in.email).first()
     if existing:
@@ -127,7 +129,8 @@ def register(user_in: UserCreate, db: DBSession = Depends(get_db)):
     )
 
 @router.post("/login", response_model=TokenResponse)
-def login(login_req: LoginRequest, db: DBSession = Depends(get_db)):
+def login(request: Request, login_req: LoginRequest, db: DBSession = Depends(get_db)):
+    enforce_rate_limit(request, scope="auth_login", limit=20, window_seconds=60)
     user = db.query(User).filter(User.email == login_req.email).first()
     if not user or not verify_password(login_req.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Invalid email or password")

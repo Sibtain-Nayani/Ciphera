@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, BackgroundTasks
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File, BackgroundTasks
+from app.core.rate_limit import enforce_rate_limit
 from sqlalchemy.orm import Session as DBSession
 import uuid
 
@@ -27,6 +28,7 @@ def _get_doc_for_user(db: DBSession, document_id: str, current_user: User) -> Do
 
 @router.post("/upload")
 async def upload_document(
+    request: Request,
     org_id: str,
     mode: str = "balanced",
     threshold: float = 0.5,
@@ -34,6 +36,7 @@ async def upload_document(
     db: DBSession = Depends(get_db), 
     current_user: User = Depends(get_current_user)
 ):
+    enforce_rate_limit(request, scope="documents_upload", limit=30, window_seconds=60)
     if current_user.global_role != "super_admin":
         user_org_ids = [m.org_id for m in current_user.org_memberships]
         if not user_org_ids:

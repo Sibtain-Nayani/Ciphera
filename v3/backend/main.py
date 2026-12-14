@@ -148,6 +148,7 @@ async def analyze(request: AnalyzeRequest):
 
 @app.get("/api/v3/health")
 async def health():
+    from app.core.rate_limit import check_redis_health
     db_ok = False
     try:
         with engine.connect() as conn:
@@ -155,6 +156,7 @@ async def health():
         db_ok = True
     except Exception:
         db_ok = False
+    redis_ok = check_redis_health()
 
     status = "ok" if (pipeline and db_ok) else ("loading" if db_ok else "degraded")
     return {
@@ -162,6 +164,7 @@ async def health():
         "version": settings.VERSION,
         "dependencies": {
             "database": db_ok,
+            "redis": redis_ok,
             "pipeline": bool(pipeline),
         },
         "features": {
