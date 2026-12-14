@@ -28,6 +28,8 @@ def _get_doc_for_user(db: DBSession, document_id: str, current_user: User) -> Do
 @router.post("/upload")
 async def upload_document(
     org_id: str,
+    mode: str = "balanced",
+    threshold: float = 0.5,
     file: UploadFile = File(...), 
     db: DBSession = Depends(get_db), 
     current_user: User = Depends(get_current_user)
@@ -75,14 +77,16 @@ async def upload_document(
     # Process through Phase 2 Canonical Engine (VALIDATE BEFORE PERSISTENCE)
     canonical_doc = DocumentParser.parse(file_bytes, file.filename)
     
+    safe_threshold = max(0.0, min(1.0, float(threshold)))
+    safe_mode = mode if mode in ("balanced", "high_recall", "high_precision") else "balanced"
+
     # Process through Phase 4 Detection Engine
     from app.services.detection_engine import DetectionEngine
-    raw_entities = DetectionEngine.run_detection(canonical_doc)
+    raw_entities = DetectionEngine.run_detection(canonical_doc, threshold=safe_threshold)
     
     # Process through Phase 5 Decision Engine
     from app.services.decision_engine import DecisionEngine
-    # In a real app we fetch org.policy_config. Using default standard policy.
-    entities = DecisionEngine.apply_policies(raw_entities, policy_config={"mode": "balanced"})
+    entities = DecisionEngine.apply_policies(raw_entities, policy_config={"mode": safe_mode})
     
     # Save file using Phase 9 Cloud Storage Abstraction (only after successful validation)
     storage_key = StorageService.save_document(file_bytes, file.filename, directory="uploads")
@@ -139,11 +143,13 @@ from app.schemas.document import RedactionEntity
 import io
 
 @router.post("/{document_id}/redact")
-def redact_document(
+async def redact_document(
     document_id: str,
     db: DBSession = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    import time
+    t0 = time.monotonic()
     doc = _get_doc_for_user(db, document_id, current_user)
         
     if not doc.storage_key:
@@ -169,6 +175,25 @@ def redact_document(
     # Phase 7: Verification Engine (Zero-Trust)
     # Ensure no sensitive data leaked into the redacted bytes
     VerificationEngine.verify_redacted_file(redacted_bytes, f"redacted_{doc.filename}", entities)
+
+    try:
+        from feature18_webhooks import fire_webhook
+        accepted = [e for e in entities if e.status == "accepted"]
+        by_type = {}
+        for e in accepted:
+            by_type[e.entity_type] = by_type.get(e.entity_type, 0) + 1
+        await fire_webhook(
+            api_key_id=None,
+            user_id=str(current_user.id),
+            job_id=str(doc.id),
+            entity_count=len(accepted),
+            processing_ms=int((time.monotonic() - t0) * 1000),
+            entities_by_type=by_type,
+            document_type=doc.file_type or "unknown",
+            event="redaction.complete",
+        )
+    except Exception:
+        pass
     
     # Return as downloadable file
     return StreamingResponse(

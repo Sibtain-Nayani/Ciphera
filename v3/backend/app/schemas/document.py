@@ -31,3 +31,5 @@ class RedactionEntity(BaseModel):
     start_index: Optional[int] = None
     end_index: Optional[int] = None
     status: str = "pending" # pending, accepted, rejected, modified
+    action: Optional[str] = "blackout" # blackout, replace, mask
+    replacement_text: Optional[str] = None

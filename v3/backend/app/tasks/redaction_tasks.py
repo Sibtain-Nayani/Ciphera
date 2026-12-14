@@ -98,6 +98,27 @@ def process_redaction(self, job_id: str):
         if doc:
             doc.safety_status = SafetyStatus.VERIFIED
         db.commit()
+
+        if doc and doc.uploaded_by:
+            try:
+                import asyncio
+                from feature18_webhooks import fire_webhook
+                accepted = [e for e in entities if e.status == "accepted"]
+                by_type = {}
+                for e in accepted:
+                    by_type[e.entity_type] = by_type.get(e.entity_type, 0) + 1
+                asyncio.run(fire_webhook(
+                    api_key_id=None,
+                    user_id=str(doc.uploaded_by),
+                    job_id=str(job.id),
+                    entity_count=len(accepted),
+                    processing_ms=0,
+                    entities_by_type=by_type,
+                    document_type=doc.file_type or "unknown",
+                    event="redaction.complete",
+                ))
+            except Exception:
+                pass
         
         return {"status": "success", "result_path": redacted_storage_key}
         
