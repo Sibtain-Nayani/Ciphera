@@ -108,9 +108,11 @@ function ClientLayoutInner({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isLanding = pathname === "/";
     const isAuth    = pathname === "/login" || pathname === "/register";
+    const isLegal   = pathname === "/privacy" || pathname === "/terms";
     const mainRef   = useRef<HTMLDivElement>(null);
     const [scrollPercent, setScrollPercent] = useState(0);
-    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+    const [sidebarHovered, setSidebarHovered] = useState(false);
+    const isSidebarCollapsed = !sidebarHovered;
     const { user, loading, isGuest } = useAuth();
 
     // ── Client-side protection ────────────────────────────────────────────────
@@ -151,8 +153,13 @@ function ClientLayoutInner({ children }: { children: React.ReactNode }) {
             <GlobalCursor />
 
             <div className="flex h-screen overflow-hidden bg-[#192233]">
-                {!isLanding && !isAuth && <AppSidebar collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(c => !c)} />}
-                <main ref={mainRef} className={`flex-1 overflow-y-auto overflow-x-hidden min-w-0 transition-all duration-200 ${!isLanding && !isAuth ? (sidebarCollapsed ? 'md:pl-[100px]' : 'md:pl-[264px]') : ''}`}>
+                {!isLanding && !isAuth && !isLegal && (
+                    <AppSidebar
+                        collapsed={isSidebarCollapsed}
+                        onHoverChange={setSidebarHovered}
+                    />
+                )}
+                <main ref={mainRef} className={`flex-1 overflow-y-auto overflow-x-hidden min-w-0 transition-all duration-200 ${!isLanding && !isAuth && !isLegal ? (sidebarHovered ? 'md:pl-[264px]' : 'md:pl-[108px]') : ''}`}>
                     {children}
                 </main>
             </div>

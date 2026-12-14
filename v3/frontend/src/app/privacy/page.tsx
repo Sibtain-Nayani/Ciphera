@@ -164,7 +164,7 @@ export default function PrivacyPolicyPage() {
         <div style={{ minHeight: "100vh", background: "#131A26", color: "#F8FAFC", cursor: "none" }}>
 
             {/* Nav */}
-            <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "rgba(19,26,38,0.95)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(248,250,252,0.07)", padding: "14px clamp(36px,5vw,80px)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "#131A26", borderBottom: "1px solid rgba(248,250,252,0.07)", padding: "14px clamp(36px,5vw,80px)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
                     <Logo className="w-7 h-7" />
                     <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#F8FAFC" }}>Ciphera</span>
@@ -180,24 +180,18 @@ export default function PrivacyPolicyPage() {
 
                 {/* Header */}
                 <div style={{ marginBottom: "48px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
-                        <div style={{ width: "18px", height: "2px", background: "rgba(185,28,28,0.8)" }} />
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.26em", textTransform: "uppercase", color: "rgba(185,28,28,0.8)" }}>// Legal</span>
-                    </div>
                     <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(40px,6vw,72px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#F8FAFC", margin: 0, lineHeight: 0.9 }}>
                         Privacy<br />Policy
                     </h1>
                     <div style={{ marginTop: "20px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)" }}>Last updated: June 2026</span>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)" }}>Version: 1.0</span>
-                        <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "#4ade80" }}>✓ DPDP Act 2023 Compliant</span>
+                        <span style={{ fontSize: "12px", color: "rgba(248,250,252,0.5)" }}>Last updated: June 2026</span>
+                        <span style={{ fontSize: "12px", color: "#F8FAFC", fontWeight: 500 }}>DPDP Act 2023 Compliant</span>
                     </div>
 
-                    {/* Summary box */}
-                    <div style={{ marginTop: "28px", padding: "20px 24px", background: "rgba(248,250,252,0.04)", border: "1px solid rgba(248,250,252,0.2)", position: "relative", overflow: "hidden" }}>
-                        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #F8FAFC, transparent)", opacity: 0.5 }} />
-                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#F8FAFC", marginBottom: "10px" }}>TL;DR — The short version</div>
-                        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                    {/* Summary */}
+                    <div style={{ marginTop: "28px", padding: "20px 24px", borderRadius: "14px", background: "#1E293D", border: "1px solid rgba(248,250,252,0.1)" }}>
+                        <div style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#F8FAFC", marginBottom: "12px" }}>Summary</div>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                             {[
                                 "Your documents never leave your machine.",
                                 "We collect only your name and email to create an account.",
@@ -206,8 +200,8 @@ export default function PrivacyPolicyPage() {
                                 "Google sign-in only requests your name and email.",
                             ].map((line, i) => (
                                 <div key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                                    <span style={{ color: "#4ade80", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", flexShrink: 0, marginTop: "1px" }}>✓</span>
-                                    <span style={{ fontFamily: '"Barlow", sans-serif', fontSize: "13px", color: "rgba(248,250,252,0.7)", lineHeight: 1.6 }}>{line}</span>
+                                    <span style={{ color: "#F8FAFC", fontSize: "12px", flexShrink: 0, marginTop: "1px" }}>✓</span>
+                                    <span style={{ fontFamily: '"Barlow", sans-serif', fontSize: "14px", color: "rgba(248,250,252,0.78)", lineHeight: 1.6 }}>{line}</span>
                                 </div>
                             ))}
                         </div>
@@ -215,7 +209,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 {/* Accordion sections */}
-                <div style={{ border: "1px solid rgba(248,250,252,0.1)", background: "#1E293D" }}>
+                <div style={{ borderRadius: "14px", overflow: "hidden", border: "1px solid rgba(248,250,252,0.1)", background: "#1E293D" }}>
                     {sections.map(section => (
                         <AccordionSection
                             key={section.id}
@@ -227,7 +221,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 {/* Footer note */}
-                <div style={{ marginTop: "40px", padding: "20px 24px", border: "1px solid rgba(248,250,252,0.07)", background: "#1E293D" }}>
+                <div style={{ marginTop: "32px", padding: "20px 24px", borderRadius: "14px", border: "1px solid rgba(248,250,252,0.08)", background: "#1E293D" }}>
                     <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.3)", marginBottom: "8px" }}>Governing Law</div>
                     <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: "13px", color: "rgba(248,250,252,0.45)", lineHeight: 1.7, margin: 0 }}>
                         This Privacy Policy is governed by the laws of India, including the Digital Personal Data Protection Act 2023 and the Information Technology Act 2000. Any disputes arising from this policy shall be subject to the exclusive jurisdiction of the courts of Mumbai, Maharashtra.

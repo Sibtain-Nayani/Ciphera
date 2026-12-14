@@ -95,7 +95,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity" onClick={onCancel} />
+            <div className="absolute inset-0 bg-black/75 transition-opacity" onClick={onCancel} />
 
             {/* Modal */}
             <div className="relative z-10 w-full max-w-[420px] bg-[#0d0d0d] border border-[#222] rounded-2xl shadow-2xl overflow-hidden ring-1 ring-white/5 flex flex-col">

@@ -1232,14 +1232,14 @@ function HeroSectionRebuild({ active }: { active: boolean }) {
                     </div>
                 </div>
 
-                {/* Right column: 3D document centered both axes (wheel inside tablet advances demo) */}
+                {/* Right column: 3D document aligned to right grid */}
                 <div ref={tabletRef} style={{
                   position: 'relative',
                   height: '100vh',
                   width: '100%',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  justifyContent: 'flex-end',
                   overflow: 'visible'
                 }}>
                   <HeroDocument scrollProgress={scrollProgress} />
@@ -1383,64 +1383,34 @@ export default function LandingPage() {
                         <rect width="100%" height="100%" filter="url(#noiseFilter)" />
                     </svg>
                 </div>
-                {/* ── Floating Pill Nav with White Scroll-Progress Border ── */}
+                {/* ── Full-Width Top Nav with White Scroll-Progress Line ── */}
                 <nav style={{
-                    position:'fixed', top: '16px', left: '50%', transform: 'translateX(-50%)', zIndex:100,
-                    width: 'min(920px, calc(100% - 32px))',
-                    background: 'rgba(19, 26, 38, 0.92)',
-                    backdropFilter: 'blur(12px)',
-                    borderRadius: '9999px',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
-                    overflow: 'hidden',
+                    position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+                    background: '#131A26',
+                    borderBottom: '1px solid rgba(248, 250, 252, 0.08)',
                 }}>
-                    <svg
-                        aria-hidden="true"
-                        style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:2 }}
-                    >
-                        <rect
-                            x="1" y="1" rx="26" ry="26"
-                            style={{
-                                width: 'calc(100% - 2px)',
-                                height: 'calc(100% - 2px)',
-                                fill: 'none',
-                                stroke: 'rgba(248,250,252,0.14)',
-                                strokeWidth: 1.5,
-                            }}
-                        />
-                        <rect
-                            x="1" y="1" rx="26" ry="26"
-                            pathLength={100}
-                            style={{
-                                width: 'calc(100% - 2px)',
-                                height: 'calc(100% - 2px)',
-                                fill: 'none',
-                                stroke: '#F8FAFC',
-                                strokeWidth: 2,
-                                strokeDasharray: 100,
-                                strokeDashoffset: 100 - scrollPercent,
-                                transition: 'stroke-dashoffset 0.08s linear',
-                            }}
-                        />
-                    </svg>
-                    <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 10px 8px 20px', gap:'16px', position:'relative', zIndex:3 }}>
-                        <Link href="/" style={{ textDecoration:'none', display:'flex', alignItems:'center', gap:'10px', flexShrink: 0 }}>
+                    <div style={{ width: '100%', display: 'flex', alignItems: 'center', padding: '12px clamp(24px, 4vw, 48px)', gap: '36px', boxSizing: 'border-box' }}>
+                        <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
                             <Logo className="w-6 h-6" />
-                            <span style={{ fontFamily:'Barlow Condensed, sans-serif', fontWeight:900, fontSize:'16px', letterSpacing:'0.12em', textTransform:'uppercase', color:'#F8FAFC' }}>Ciphera</span>
+                            <span style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 900, fontSize: '18px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#F8FAFC' }}>Ciphera</span>
                         </Link>
-                        <div style={{ display:'flex', alignItems:'center', gap:'24px' }}>
-                            {['Features','Pipeline','API','Compliance'].map(l=>(
+                        <div className="hidden md:flex" style={{ alignItems: 'center', gap: '24px' }}>
+                            {['Features', 'Pipeline', 'API', 'Compliance'].map(l => (
                                 <a key={l} href={`#${l.toLowerCase()}`}
-                                    style={{ fontFamily:'"SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize:'12px', letterSpacing:'0.02em', textTransform:'none', color:'rgba(248,250,252,0.78)', textDecoration:'none', cursor:'pointer', position: 'relative', fontWeight: 500 }}
-                                    onMouseEnter={e=>{e.currentTarget.style.color='#F8FAFC'; const underline = e.currentTarget.querySelector('.nav-underline') as HTMLElement; if (underline) underline.style.width='100%';}}
-                                    onMouseLeave={e=>{e.currentTarget.style.color='rgba(248,250,252,0.78)'; const underline = e.currentTarget.querySelector('.nav-underline') as HTMLElement; if (underline) underline.style.width='0%';}}
+                                    style={{ fontFamily: '"SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '12px', letterSpacing: '0.02em', color: 'rgba(248,250,252,0.75)', textDecoration: 'none', cursor: 'pointer', position: 'relative', fontWeight: 500 }}
+                                    onMouseEnter={e => { e.currentTarget.style.color = '#F8FAFC'; const underline = e.currentTarget.querySelector('.nav-underline') as HTMLElement; if (underline) underline.style.width = '100%'; }}
+                                    onMouseLeave={e => { e.currentTarget.style.color = 'rgba(248,250,252,0.75)'; const underline = e.currentTarget.querySelector('.nav-underline') as HTMLElement; if (underline) underline.style.width = '0%'; }}
                                 >
                                     {l}
-                                    <span className="nav-underline" style={{ position:'absolute', bottom:'-4px', left:0, width:'0%', height:'1px', background:'#F8FAFC', transition:'width 0.2s ease-out' }} />
+                                    <span className="nav-underline" style={{ position: 'absolute', bottom: '-4px', left: 0, width: '0%', height: '1px', background: '#F8FAFC', transition: 'width 0.2s ease-out' }} />
                                 </a>
                             ))}
                         </div>
-                        <NavAuthButtons />
+                        <div style={{ marginLeft: 'auto' }}>
+                            <NavAuthButtons />
+                        </div>
                     </div>
+                    <div style={{ position: 'absolute', left: 0, bottom: 0, height: '2px', width: `${scrollPercent}%`, background: '#F8FAFC', transition: 'width 0.08s linear' }} />
                 </nav>
 
                 {/* ── 3D Sticky Hero Section Rebuild ────────────────────────── */}
@@ -1667,7 +1637,7 @@ export default function LandingPage() {
                     {/* Giant "0" Watermark - Effect 12 */}
                     <ZeroEasterEgg />
 
-                    <div className="content-wrap" style={{ position:'relative', zIndex:1, width:'100%' }}>
+                    <div className="content-wrap" style={{ position:'relative', zIndex:1, width:'100%', margin:'0 auto' }}>
                         {/* Headline Block */}
                         <div style={{marginBottom:'32px'}}>
                           <div style={{fontFamily:'Barlow Condensed',fontWeight:900,fontSize:'clamp(56px,7vw,96px)',lineHeight:0.88,textTransform:'uppercase'}}>
@@ -1685,7 +1655,7 @@ export default function LandingPage() {
 
                 {/* ── Footer (Task 8: terminal cursor) ────────────────────── */}
                 <footer style={{ borderTop: '1px solid rgba(248,250,252,0.07)' }}>
-                  <div className="content-wrap" style={{ padding: '40px clamp(36px,5vw,80px) 20px' }}>
+                  <div className="content-wrap" style={{ padding: '40px clamp(36px,5vw,80px) 20px', margin: '0 auto' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(248,250,252,0.07)', paddingBottom: '40px', marginBottom: '20px', flexWrap: 'wrap', gap: '40px' }}>
                       
                       {/* Col 1 */}

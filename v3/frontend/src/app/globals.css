@@ -182,10 +182,10 @@
 
 /* ── Global layout container ─────────────────────────────────────── */
 .content-wrap {
-  max-width: 1280px;
+  max-width: 1440px;
   width: 100%;
-  margin: 0 auto;
-  padding: 0 clamp(36px, 5vw, 80px);
+  margin: 0;
+  padding: 0 clamp(32px, 5vw, 72px);
   box-sizing: border-box;
 }
 

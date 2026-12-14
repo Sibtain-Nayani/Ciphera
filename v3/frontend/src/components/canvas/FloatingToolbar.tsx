@@ -13,7 +13,7 @@ export const FloatingToolbar: React.FC = () => {
     ] as const;
 
     return (
-        <div className="absolute left-6 top-6 z-50 flex flex-col gap-2 p-2 bg-[#1E1E1E]/90 backdrop-blur-md border border-[#3B3B3B] rounded-xl shadow-2xl">
+        <div className="absolute left-6 top-6 z-50 flex flex-col gap-2 p-2 bg-[#131A26] border border-[rgba(248,250,252,0.14)] rounded-xl shadow-lg">
             {tools.map((tool) => {
                 const Icon = tool.icon;
                 const isActive = activeTool === tool.id;

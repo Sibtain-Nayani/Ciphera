@@ -86,7 +86,7 @@ const EntityRow: React.FC<{
             <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="shrink-0">
                     {isApproved
-                        ? <CheckSquare className="w-4 h-4 text-[#F97316]" />
+                        ? <CheckSquare className="w-4 h-4 text-[#F8FAFC]" />
                         : <Square className="w-4 h-4 text-[rgba(248,250,252,0.45)]" />
                     }
                 </div>
@@ -207,7 +207,7 @@ export const EntityReviewModal: React.FC<EntityReviewModalProps> = ({
                             Cancel
                         </button>
                         <button onClick={() => onConfirm(approved, actionOverrides)}
-                            className="rounded-full flex items-center gap-2 px-6 py-2 bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold transition-all cursor-pointer border-none">
+                            className="rounded-lg flex items-center gap-2 px-6 py-2 bg-[#F8FAFC] hover:bg-white/90 text-[#131A26] text-xs font-semibold transition-all cursor-pointer border-none">
                             <CheckCircle2 className="w-4 h-4" />
                             Export {approvedCount} Redacted
                         </button>

@@ -605,21 +605,34 @@ export default function WorkspacePage() {
                 
                 // Map current page shapes to backend format
                 const scale = fileType === 'pdf' ? 3.0 : 1.0;
-                const currentPageEntities = shapes.map(s => ({
-                    id: s.id,
-                    entity_type: s.ruleType ? s.ruleType.toUpperCase() : 'CUSTOM',
-                    text: "",
-                    score: 1.0,
-                    page_num: currentPage,
-                    bbox: { x0: s.x / scale, y0: s.y / scale, x1: (s.x + s.width) / scale, y1: (s.y + s.height) / scale },
-                    status: "accepted"
-                }));
+                const currentPageEntities = shapes.map(s => {
+                    const ruleKey = s.ruleType as RuleType | undefined;
+                    const configuredAction = (ruleKey && rules[ruleKey]?.action) || 'blackout';
+                    return {
+                        id: s.id,
+                        entity_type: s.ruleType ? s.ruleType.toUpperCase() : 'CUSTOM',
+                        text: "",
+                        score: 1.0,
+                        page_num: currentPage,
+                        bbox: { x0: s.x / scale, y0: s.y / scale, x1: (s.x + s.width) / scale, y1: (s.y + s.height) / scale },
+                        status: "accepted",
+                        action: configuredAction,
+                    };
+                });
 
                 // Retain active entities from other pages
                 const otherPagesEntities = backendEntities.filter(e => {
                     if (e.page_num === currentPage || e.score < threshold) return false;
                     const mappedRule = mapBackendEntityToRuleType(e.entity_type) as RuleType;
                     return rules[mappedRule] ? rules[mappedRule].isActive : true;
+                }).map(e => {
+                    const mappedRule = mapBackendEntityToRuleType(e.entity_type) as RuleType;
+                    const configuredAction = rules[mappedRule]?.action || 'blackout';
+                    return {
+                        ...e,
+                        action: configuredAction,
+                        replacement_text: redactionEngine.getRedactionReplacement(mappedRule, e.text || '', configuredAction, customRules),
+                    };
                 });
                 const finalEntities = [...otherPagesEntities, ...currentPageEntities];
 
@@ -891,17 +904,17 @@ export default function WorkspacePage() {
                         </button>
                         <div className="w-px h-5 bg-[rgba(248,250,252,0.1)] mx-1 hidden md:block" />
                         <button onClick={() => setHasReviewed(!hasReviewed)}
-                            className={`hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${hasReviewed ? 'text-[#F8FAFC] bg-[#F97316]/20 border-[#F97316]/50' : 'text-[rgba(248,250,252,0.75)] bg-[#192233] border-[rgba(248,250,252,0.16)] hover:text-[#F8FAFC] hover:bg-[#26344E]'}`}>
+                            className={`hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${hasReviewed ? 'text-[#131A26] bg-[#F8FAFC] border-[#F8FAFC]' : 'text-[rgba(248,250,252,0.75)] bg-[#131A26] border-[rgba(248,250,252,0.16)] hover:text-[#F8FAFC] hover:bg-[#1E293D]'}`}>
                             <CheckCircle2 className="w-3.5 h-3.5" /> Reviewed
                         </button>
                         <div className="relative group">
                             <button onClick={handleExportClick} disabled={redactionFailed || (!hasReviewed && !isGuest)}
-                                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                     isGuest
-                                        ? 'bg-[#F97316] hover:bg-[#EA580C] text-white cursor-pointer border border-[#F97316]'
+                                        ? 'bg-[#F8FAFC] hover:bg-white/90 text-[#131A26] cursor-pointer border border-[#F8FAFC]'
                                         : redactionFailed || !hasReviewed
-                                            ? 'bg-[#192233] text-[rgba(248,250,252,0.35)] cursor-not-allowed border border-[rgba(248,250,252,0.08)]'
-                                            : 'bg-[#F97316] hover:bg-[#EA580C] text-white cursor-pointer'
+                                            ? 'bg-[#131A26] text-[rgba(248,250,252,0.35)] cursor-not-allowed border border-[rgba(248,250,252,0.08)]'
+                                            : 'bg-[#F8FAFC] hover:bg-white/90 text-[#131A26] cursor-pointer'
                                 }`}>
                                 <Download className="w-3.5 h-3.5" /><span className="hidden sm:inline">Export</span>
                                 {pdfPages.length > 1 && <Layers className="w-3 h-3 opacity-70" />}
@@ -1258,7 +1271,7 @@ For queries: vikram.singh@company.in | +91 8800991234`,
                 )}
             </section>
 
-            <aside className="hidden md:flex md:w-[38%] lg:w-[32%] flex-col h-full bg-[#172030] border-l border-[rgba(248,250,252,0.08)]">{configPanelContent}</aside>
+            <aside className="hidden md:flex md:w-[38%] lg:w-[32%] flex-col h-full bg-[#131A26] border-l border-[rgba(248,250,252,0.08)]">{configPanelContent}</aside>
 
             <button onClick={() => setIsDrawerOpen(true)} className="md:hidden fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center gap-2 py-3 bg-[#161F30]/95 backdrop-blur-md border-t border-[rgba(248,250,252,0.1)] cursor-pointer" style={{ display: isDrawerOpen ? 'none' : undefined }}>
                 <ChevronUp className="w-4 h-4 text-[#F8FAFC] animate-bounce" /><span className="text-xs font-medium text-[#F8FAFC]">Rules</span>

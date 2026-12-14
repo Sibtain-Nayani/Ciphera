@@ -8,8 +8,6 @@ import {
     ShieldCheck,
     Settings,
     Layers,
-    ChevronLeft,
-    ChevronRight,
     LogOut,
     UserPlus,
     Lock,
@@ -24,7 +22,13 @@ const NAV = [
     { href: "/settings", icon: Settings, label: "Settings" },
 ];
 
-export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?: boolean; onToggleCollapse?: () => void }) {
+export function AppSidebar({
+    collapsed = true,
+    onHoverChange,
+}: {
+    collapsed?: boolean;
+    onHoverChange?: (hovered: boolean) => void;
+}) {
     const pathname = usePathname();
     const router = useRouter();
     const { user, logout, isGuest } = useAuth();
@@ -38,15 +42,24 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
 
     return (
         <aside
-            className="hidden md:flex flex-col fixed left-4 top-1/2 -translate-y-1/2 z-40"
+            onMouseEnter={() => onHoverChange?.(true)}
+            onMouseLeave={() => onHoverChange?.(false)}
+            className="hidden md:flex flex-col justify-between fixed left-0 top-0 bottom-0 z-40"
             style={{
-                width: collapsed ? "72px" : "236px",
-                height: "fit-content",
-                maxHeight: "calc(100vh - 32px)",
-                background: "#192233",
-                border: "1px solid rgba(248, 250, 252, 0.14)",
-                borderRadius: "24px",
-                transition: "width 0.25s ease",
+                width: collapsed ? "96px" : "252px",
+                height: "100vh",
+                paddingTop: "40px",
+                paddingBottom: "52px",
+                paddingLeft: collapsed ? "8px" : "16px",
+                paddingRight: collapsed ? "22px" : "42px",
+                background: "#131A26",
+                borderTop: "none",
+                borderRight: "1px solid rgba(248, 250, 252, 0.16)",
+                borderBottom: "none",
+                borderLeft: "none",
+                borderTopRightRadius: collapsed ? "48px 50vh" : "84px 50vh",
+                borderBottomRightRadius: collapsed ? "48px 50vh" : "84px 50vh",
+                transition: "width 0.25s ease, border-radius 0.25s ease, padding 0.25s ease",
                 overflow: "hidden",
             }}
         >
@@ -54,7 +67,7 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
             <Link
                 href="/"
                 style={{
-                    height: "64px",
+                    height: collapsed ? "44px" : "56px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: collapsed ? "center" : "flex-start",
@@ -87,10 +100,11 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
             <nav
                 style={{
                     flex: 1,
-                    padding: "16px 12px",
+                    padding: collapsed ? "16px 4px" : "16px 8px",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "6px",
+                    justifyContent: "center",
+                    gap: "10px",
                     overflowY: "auto",
                 }}
             >
@@ -107,10 +121,10 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
                                 alignItems: "center",
                                 justifyContent: collapsed ? "center" : "flex-start",
                                 gap: "12px",
-                                padding: collapsed ? "11px" : "10px 16px",
+                                padding: collapsed ? "6px" : "6px 10px",
                                 borderRadius: "9999px",
-                                background: active ? "#F8FAFC" : "transparent",
-                                color: active ? "#131A26" : "rgba(248,250,252,0.75)",
+                                background: "transparent",
+                                color: active ? "#F8FAFC" : "rgba(248,250,252,0.62)",
                                 opacity: isLocked ? 0.6 : 1,
                                 textDecoration: "none",
                                 transition: "all 0.15s ease",
@@ -120,18 +134,29 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
                             }}
                             onMouseEnter={(e) => {
                                 if (!active) {
-                                    e.currentTarget.style.background = "rgba(248,250,252,0.07)";
                                     e.currentTarget.style.color = "#F8FAFC";
                                 }
                             }}
                             onMouseLeave={(e) => {
                                 if (!active) {
-                                    e.currentTarget.style.background = "transparent";
-                                    e.currentTarget.style.color = "rgba(248,250,252,0.75)";
+                                    e.currentTarget.style.color = "rgba(248,250,252,0.62)";
                                 }
                             }}
                         >
-                            <Icon style={{ width: "17px", height: "17px", flexShrink: 0 }} />
+                            <div style={{
+                                width: "36px",
+                                height: "36px",
+                                borderRadius: "50%",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                flexShrink: 0,
+                                background: active ? "#F8FAFC" : "#1E293D",
+                                color: active ? "#131A26" : "rgba(248,250,252,0.75)",
+                                transition: "all 0.15s ease",
+                            }}>
+                                <Icon style={{ width: "16px", height: "16px" }} />
+                            </div>
                             {!collapsed && (
                                 <span style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                                     {label}
@@ -144,7 +169,7 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
             </nav>
 
             {/* Footer User & Collapse */}
-            <div style={{ borderTop: "1px solid rgba(248,250,252,0.08)", padding: "12px", flexShrink: 0 }}>
+            <div style={{ borderTop: "1px solid rgba(248,250,252,0.08)", padding: collapsed ? "12px 4px 0" : "12px 8px 0", flexShrink: 0 }}>
                 {user && !isGuest && (
                     <Link
                         href="/account"
@@ -216,54 +241,31 @@ export function AppSidebar({ collapsed = false, onToggleCollapse }: { collapsed?
                     </Link>
                 )}
 
-                <div style={{ display: "flex", flexDirection: collapsed ? "column" : "row", alignItems: "center", gap: "6px" }}>
-                    <button
-                        type="button"
-                        onClick={onToggleCollapse}
-                        style={{
-                            width: collapsed ? "100%" : undefined,
-                            flex: collapsed ? undefined : 1,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: collapsed ? "center" : "flex-start",
-                            gap: "6px",
-                            padding: "8px 10px",
-                            borderRadius: "9999px",
-                            background: "rgba(248,250,252,0.06)",
-                            border: "none",
-                            cursor: "pointer",
-                            color: "rgba(248,250,252,0.75)",
-                            fontSize: "11px",
-                            fontWeight: 500,
-                        }}
-                    >
-                        {collapsed ? (
-                            <ChevronRight style={{ width: 14, height: 14 }} />
-                        ) : (
-                            <>
-                                <ChevronLeft style={{ width: 14, height: 14 }} />
-                                <span>Collapse</span>
-                            </>
-                        )}
-                    </button>
+                <div style={{ display: "flex", flexDirection: collapsed ? "column" : "row", alignItems: "center", justifyContent: collapsed ? "center" : "flex-end", gap: "8px" }}>
                     {user && (
                         <button
                             type="button"
                             onClick={handleLogout}
                             title={isGuest ? "Exit guest session" : "Sign out"}
                             style={{
+                                width: collapsed ? "34px" : "100%",
+                                height: collapsed ? "34px" : undefined,
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                padding: "8px 10px",
+                                gap: "8px",
+                                padding: collapsed ? "0" : "8px 12px",
                                 borderRadius: "9999px",
-                                background: "rgba(248,250,252,0.05)",
+                                background: "rgba(248,250,252,0.06)",
                                 border: "none",
                                 cursor: "pointer",
-                                color: "rgba(248,250,252,0.7)",
+                                color: "rgba(248,250,252,0.75)",
+                                fontSize: "12px",
+                                fontWeight: 600,
                             }}
                         >
                             <LogOut style={{ width: 14, height: 14 }} />
+                            {!collapsed && <span>{isGuest ? "Exit Guest" : "Sign out"}</span>}
                         </button>
                     )}
                 </div>

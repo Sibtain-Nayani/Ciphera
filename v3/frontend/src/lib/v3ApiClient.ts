@@ -68,7 +68,11 @@ export class V3ApiClient {
     /**
      * Upload a document for backend canonicalization and ml detection.
      */
-    static async uploadDocument(file: File, orgId: string = "default-org"): Promise<UploadResponse> {
+    static async uploadDocument(
+        file: File,
+        orgId: string = "default-org",
+        options?: { mode?: string; threshold?: number }
+    ): Promise<UploadResponse> {
         const formData = new FormData();
         formData.append('file', file);
         
@@ -78,7 +82,19 @@ export class V3ApiClient {
         let token = getAccessToken();
         let headers: Record<string, string> = { ...(token ? { Authorization: `Bearer ${token}` } : {}) };
 
-        const url = api(`/api/v3/documents/upload?org_id=${orgId}`);
+        let threshold = options?.threshold;
+        if (threshold === undefined && typeof window !== 'undefined') {
+            const saved = localStorage.getItem('ciphera_conf_threshold');
+            if (saved) {
+                const parsed = parseFloat(saved);
+                if (!Number.isNaN(parsed)) threshold = parsed;
+            }
+        }
+        const params = new URLSearchParams({ org_id: orgId });
+        if (options?.mode) params.set('mode', options.mode);
+        if (threshold !== undefined) params.set('threshold', String(threshold));
+
+        const url = api(`/api/v3/documents/upload?${params.toString()}`);
         let res = await fetch(url, { method: 'POST', body: formData, headers });
         
         if (res.status === 401) {
