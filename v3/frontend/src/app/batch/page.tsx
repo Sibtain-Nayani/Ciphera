@@ -9,11 +9,12 @@ import { useSessionStore } from '@/store/sessionStore';
 import { useUiStore } from '@/store/uiStore';
 import { redactionEngine } from '@/lib/redactionEngine';
 import { extractTextFromFile } from '@/lib/fileFormat';
+import { V3ApiClient, RedactionEntity } from '@/lib/v3ApiClient';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import jsPDF from 'jspdf';
 import JSZip from 'jszip';
 
-type JobStatus   = 'queued' | 'processing' | 'done' | 'error';
+type JobStatus   = 'queued' | 'processing' | 'done' | 'review_required' | 'error';
 type ExportFormat = 'txt' | 'pdf' | 'docx' | 'md' | 'csv';
 
 interface BatchJob {
@@ -22,10 +23,35 @@ interface BatchJob {
     status:   JobStatus;
     progress: number;      // 0–100
     result?:  string;
+    resultBlob?: Blob;
+    documentId?: string;
     error?:   string;
     entities: number;
     elapsedMs?: number;
 }
+
+const ENTITY_RULE_MAP: Record<string, RuleType> = {
+    PERSON: 'names',
+    EMAIL_ADDRESS: 'email',
+    PHONE_NUMBER: 'phone',
+    DATE_OF_BIRTH: 'dob',
+    DATE_TIME: 'date',
+    CREDIT_CARD: 'creditCard',
+    US_SSN: 'ssn',
+    AADHAAR_NUMBER: 'aadhaar',
+    PAN_NUMBER: 'pan',
+    GST_NUMBER: 'gst',
+    IFSC_CODE: 'ifsc',
+    VOTER_ID: 'voterId',
+    IN_PASSPORT: 'passport',
+    IN_VEHICLE_REG: 'vehicleReg',
+    UPI_ID: 'upi' as RuleType,
+    BANK_ACCOUNT: 'bankAccount' as RuleType,
+    DRIVING_LICENCE: 'drivingLicence' as RuleType,
+    PIN_CODE: 'pinCode' as RuleType,
+    URL: 'url',
+    IP_ADDRESS: 'ip',
+};
 
 // ── Preview modal ─────────────────────────────────────────────────────────────
 const PreviewModal: React.FC<{ job: BatchJob; onClose: () => void }> = ({ job, onClose }) => (
@@ -82,7 +108,7 @@ const FORMAT_OPTS: { value: ExportFormat; label: string }[] = [
 
 // ── Per-file progress bar ─────────────────────────────────────────────────────
 function ProgressBar({ progress, status }: { progress: number; status: JobStatus }) {
-    const color  = status === 'error' ? '#ef4444' : status === 'done' ? '#4ade80' : '#F8FAFC';
+    const color  = status === 'error' ? '#ef4444' : status === 'review_required' ? '#f59e0b' : status === 'done' ? '#4ade80' : '#F8FAFC';
     const filled = Math.max(0, Math.min(100, progress));
     return (
         <div className="flex items-center gap-3">
@@ -115,13 +141,13 @@ export default function BatchPage() {
     // ── Add files ─────────────────────────────────────────────────────────────
     const addFiles = (files: FileList | File[]) => {
         const arr       = Array.from(files);
-        const supported = arr.filter(f => ['txt','csv','json','md','docx'].includes(
+        const supported = arr.filter(f => ['pdf','png','jpg','jpeg','txt','csv','json','md','docx'].includes(
             f.name.split('.').pop()?.toLowerCase() || ''
         ));
         const skipped = arr.length - supported.length;
         if (skipped > 0)
             useUiStore.getState().addToast(
-                `${skipped} file(s) skipped — PDF & images require the Redact page`, 'warning'
+                `${skipped} unsupported file(s) skipped`, 'warning'
             );
         setJobs(prev => [
             ...prev,
@@ -151,6 +177,80 @@ export default function BatchPage() {
         ));
 
         try {
+            const ext = job.file.name.split('.').pop()?.toLowerCase() || '';
+            const isBinaryDoc = ['pdf', 'png', 'jpg', 'jpeg'].includes(ext);
+
+            if (isBinaryDoc) {
+                const up = await V3ApiClient.uploadDocument(job.file);
+                setProgress(25);
+
+                const rawEnts = await V3ApiClient.getEntities(up.document_id);
+                setProgress(45);
+
+                const mappedEnts: RedactionEntity[] = rawEnts.map(ent => {
+                    const ruleKey = ENTITY_RULE_MAP[ent.entity_type];
+                    const ruleCfg = ruleKey ? rules[ruleKey] : undefined;
+                    const action = ruleCfg?.action || 'blackout';
+                    const isActive = ruleCfg ? ruleCfg.isActive : true;
+                    return {
+                        ...ent,
+                        status: isActive ? ent.status : 'rejected',
+                        action,
+                        replacement_text: redactionEngine.getRedactionReplacement(
+                            ent.entity_type,
+                            ent.text,
+                            action,
+                            customRules
+                        ),
+                    };
+                });
+
+                await V3ApiClient.updateEntities(up.document_id, mappedEnts);
+                setProgress(60);
+
+                const jobRes = await V3ApiClient.redactAsync(up.document_id);
+                let finalBlob: Blob | null = null;
+                let reviewReason: string | null = null;
+
+                for (let poll = 0; poll < 60; poll++) {
+                    await new Promise(r => setTimeout(r, 1000));
+                    const st = await V3ApiClient.getJobStatus(jobRes.job_id);
+                    setProgress(Math.min(92, 62 + poll * 2));
+                    if (st.status === 'COMPLETED') {
+                        finalBlob = await V3ApiClient.downloadJobResult(jobRes.job_id);
+                        break;
+                    }
+                    if (st.status === 'REVIEW_REQUIRED') {
+                        reviewReason = st.error_message || 'Scanned/raster document requires manual review in Workspace';
+                        break;
+                    }
+                    if (st.status === 'FAILED') {
+                        throw new Error(st.error_message || 'Redaction failed');
+                    }
+                }
+
+                const acceptedCount = mappedEnts.filter(e => e.status === 'accepted').length;
+                const elapsedMs = Date.now() - t0;
+
+                if (reviewReason) {
+                    setJobs(prev => prev.map(j =>
+                        j.id === job.id
+                            ? { ...j, status: 'review_required', progress: 100, documentId: up.document_id, entities: acceptedCount, error: reviewReason!, elapsedMs }
+                            : j
+                    ));
+                    return;
+                }
+                if (!finalBlob) throw new Error('Redaction job timed out');
+
+                incrementMetrics(1, acceptedCount);
+                setJobs(prev => prev.map(j =>
+                    j.id === job.id
+                        ? { ...j, status: 'done', progress: 100, resultBlob: finalBlob!, documentId: up.document_id, entities: acceptedCount, elapsedMs }
+                        : j
+                ));
+                return;
+            }
+
             const { text } = await extractTextFromFile(job.file);
             setProgress(35);
 
@@ -221,6 +321,10 @@ export default function BatchPage() {
 
     // ── Download one ──────────────────────────────────────────────────────────
     const downloadOne = async (job: BatchJob) => {
+        if (job.resultBlob) {
+            triggerDownload(job.resultBlob, `redacted_${job.file.name}`);
+            return;
+        }
         if (!job.result) return;
         const base        = job.file.name.replace(/\.[^.]+$/, '');
         const { blob, ext } = await buildBlob(job.result, globalFormat);
@@ -229,13 +333,18 @@ export default function BatchPage() {
 
     // ── Download all as ZIP ───────────────────────────────────────────────────
     const downloadAllZip = async () => {
-        const completed = jobs.filter(j => j.status === 'done' && j.result);
+        const completed = jobs.filter(j => j.status === 'done' && (j.result || j.resultBlob));
         if (!completed.length) return;
 
         useUiStore.getState().addToast('Building ZIP…', 'info');
         const zip = new JSZip();
 
         await Promise.all(completed.map(async job => {
+            if (job.resultBlob) {
+                const arrayBuf = await job.resultBlob.arrayBuffer();
+                zip.file(`redacted_${job.file.name}`, arrayBuf);
+                return;
+            }
             const base        = job.file.name.replace(/\.[^.]+$/, '');
             const { blob, ext } = await buildBlob(job.result!, globalFormat);
             const arrayBuf    = await blob.arrayBuffer();
@@ -270,10 +379,10 @@ export default function BatchPage() {
                         </h1>
                         <div className="animate-subline-in opacity-0 mt-3">
                             <p className="text-sm font-medium text-[rgba(248,250,252,0.85)]">
-                                Process multiple text and document files simultaneously
+                                Process multiple PDFs, images, and text documents simultaneously
                             </p>
                             <p className="text-xs text-[rgba(248,250,252,0.5)] mt-1">
-                                PDF &amp; image redaction is available in the Redact workspace
+                                Applies your configured redaction rules and four-layer verification per file
                             </p>
                         </div>
                     </div>
@@ -355,7 +464,7 @@ export default function BatchPage() {
                     className={`group rounded-2xl relative flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 overflow-hidden border border-dashed p-10 gap-4 min-h-[210px] ${isDragging
                         ? 'border-[#F8FAFC] bg-[rgba(248,250,252,0.04)]'
                         : 'border-[rgba(248,250,252,0.18)] bg-transparent hover:border-[rgba(248,250,252,0.4)]'}`}>
-                    <input ref={fileInputRef} type="file" multiple className="hidden" accept=".txt,.csv,.json,.md,.docx"
+                    <input ref={fileInputRef} type="file" multiple className="hidden" accept=".pdf,.png,.jpg,.jpeg,.txt,.csv,.json,.md,.docx"
                         onChange={e => { if (e.target.files?.length) addFiles(e.target.files); }} />
                     <div className="relative">
                         <UploadCloud className="w-10 h-10 transition-transform duration-300 group-hover:-translate-y-1 text-[rgba(248,250,252,0.45)] group-hover:text-[#F8FAFC]" />
@@ -368,7 +477,7 @@ export default function BatchPage() {
                         Drop files here or click to select
                     </p>
                     <div className="flex gap-2 justify-center flex-wrap mt-1">
-                        {['.TXT','.CSV','.JSON','.MD','.DOCX'].map(ext => (
+                        {['.PDF','.PNG','.JPG','.TXT','.CSV','.JSON','.MD','.DOCX'].map(ext => (
                             <span key={ext}
                                 className="rounded-full text-[11px] font-medium text-[rgba(248,250,252,0.65)] border border-[rgba(248,250,252,0.18)] bg-[rgba(19,26,38,0.45)] px-3 py-0.5 group-hover:border-[rgba(248,250,252,0.4)] group-hover:text-[#F8FAFC] transition-colors">
                                 {ext}
@@ -398,7 +507,7 @@ export default function BatchPage() {
                                     className="hover:bg-[rgba(248,250,252,0.03)] transition-colors border-b border-[rgba(248,250,252,0.07)] last:border-b-0 animate-row-in group relative px-2 py-4">
 
                                     {/* Top row: filename + size + status + actions */}
-                                    <div className="grid items-center" style={{ gridTemplateColumns: '1fr auto auto', gap: '16px', marginBottom: job.status === 'processing' || job.status === 'done' || job.status === 'error' ? '8px' : '0' }}>
+                                    <div className="grid items-center" style={{ gridTemplateColumns: '1fr auto auto', gap: '16px', marginBottom: job.status === 'processing' || job.status === 'done' || job.status === 'review_required' || job.status === 'error' ? '8px' : '0' }}>
                                         <div className="flex items-center gap-3 pr-4 min-w-0">
                                             <span className="text-xs font-semibold text-[#F8FAFC] truncate">
                                                 {job.file.name}
@@ -406,6 +515,11 @@ export default function BatchPage() {
                                             {job.status === 'done' && (
                                                 <span className="rounded-full text-[10px] font-medium text-[#E2E8F0] border border-[rgba(248,250,252,0.22)] px-2.5 py-0.5 bg-[rgba(248,250,252,0.06)] shrink-0 whitespace-nowrap">
                                                     {job.entities} entities{job.elapsedMs ? ` · ${(job.elapsedMs / 1000).toFixed(1)}s` : ''}
+                                                </span>
+                                            )}
+                                            {job.status === 'review_required' && (
+                                                <span className="rounded-full text-[10px] font-medium text-[#fbbf24] border border-[rgba(245,158,11,0.35)] px-2.5 py-0.5 bg-[rgba(245,158,11,0.1)] shrink-0 whitespace-nowrap" title={job.error}>
+                                                    Review Required
                                                 </span>
                                             )}
                                             {job.status === 'error' && (
@@ -430,12 +544,20 @@ export default function BatchPage() {
                                             )}
                                             {/* Done actions */}
                                             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                {job.status === 'done' && job.result && (
+                                                {job.status === 'review_required' && (
+                                                    <Link href="/redact"
+                                                        className="rounded-full px-3.5 py-1 text-xs font-semibold bg-[#f59e0b] text-[#131A26] no-underline hover:opacity-90 transition-all">
+                                                        Review in Workspace →
+                                                    </Link>
+                                                )}
+                                                {job.status === 'done' && (job.result || job.resultBlob) && (
                                                     <>
-                                                        <button onClick={() => setPreviewJob(job)}
-                                                            className="rounded-full px-3.5 py-1 text-xs font-medium bg-transparent text-[rgba(248,250,252,0.8)] border border-[rgba(248,250,252,0.2)] hover:border-[#F8FAFC] hover:text-[#F8FAFC] transition-colors cursor-pointer">
-                                                            Preview
-                                                        </button>
+                                                        {job.result && (
+                                                            <button onClick={() => setPreviewJob(job)}
+                                                                className="rounded-full px-3.5 py-1 text-xs font-medium bg-transparent text-[rgba(248,250,252,0.8)] border border-[rgba(248,250,252,0.2)] hover:border-[#F8FAFC] hover:text-[#F8FAFC] transition-colors cursor-pointer">
+                                                                Preview
+                                                            </button>
+                                                        )}
                                                         <button onClick={() => downloadOne(job)}
                                                             className="rounded-full px-3.5 py-1 text-xs font-semibold bg-[#F8FAFC] text-[#131A26] border-none hover:bg-white/90 transition-all cursor-pointer flex items-center gap-1">
                                                             <Download className="w-3.5 h-3.5" />Download
@@ -453,7 +575,7 @@ export default function BatchPage() {
                                     </div>
 
                                     {/* Per-file progress bar */}
-                                    {(job.status === 'processing' || job.status === 'done' || job.status === 'error') && (
+                                    {(job.status === 'processing' || job.status === 'done' || job.status === 'review_required' || job.status === 'error') && (
                                         <ProgressBar progress={job.progress} status={job.status} />
                                     )}
 
