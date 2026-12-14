@@ -1,0 +1,2700 @@
+{
+  "generated_at_utc": "2026-12-12T05:23:24Z",
+  "corpus_manifest": "research/held_out_benchmark/corpus/CORPUS_MANIFEST.json",
+  "environment": {
+    "cpu_count": 12,
+    "pymupdf": "unknown",
+    "tesseract": "5.5.0",
+    "spacy": "3.7.4",
+    "torch": "2.15.0+cu132",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda_version": "13.2",
+    "transformers": "5.27.1"
+  },
+  "benchmarks": {
+    "ciphera_cpu": {
+      "pipeline": "Ciphera v3 (CPU)",
+      "device": "cpu",
+      "cold_start_ms": 2869.29,
+      "summary": {
+        "overall": {
+          "doc_count": 50,
+          "total_pages": 51,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 1.81,
+              "p25": 1.65,
+              "p75": 2.44,
+              "p95": 695.03,
+              "mean": 105.29
+            },
+            "ner_ms": {
+              "median": 21.46,
+              "p25": 18.91,
+              "p75": 24.32,
+              "p95": 28.72,
+              "mean": 21.87
+            },
+            "redaction_ms": {
+              "median": 4.17,
+              "p25": 3.41,
+              "p75": 5.29,
+              "p95": 43.3,
+              "mean": 9.88
+            },
+            "verification_ms": {
+              "median": 516.03,
+              "p25": 443.61,
+              "p75": 648.38,
+              "p95": 2545.2,
+              "mean": 792.9
+            },
+            "total_ms": {
+              "median": 543.33,
+              "p25": 469.15,
+              "p75": 681.71,
+              "p95": 3282.05,
+              "mean": 929.94
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 1.79,
+              "p25": 1.64,
+              "p75": 2.3,
+              "p95": 695.03,
+              "mean": 105.26
+            },
+            "ner_ms": {
+              "median": 21.06,
+              "p25": 18.69,
+              "p75": 24.19,
+              "p95": 28.72,
+              "mean": 21.61
+            },
+            "redaction_ms": {
+              "median": 4.15,
+              "p25": 3.38,
+              "p75": 5.29,
+              "p95": 43.3,
+              "mean": 9.84
+            },
+            "verification_ms": {
+              "median": 516.03,
+              "p25": 443.61,
+              "p75": 629.67,
+              "p95": 2545.2,
+              "mean": 781.77
+            },
+            "total_ms": {
+              "median": 543.33,
+              "p25": 469.15,
+              "p75": 657.88,
+              "p95": 3282.05,
+              "mean": 918.48
+            }
+          }
+        },
+        "digital": {
+          "doc_count": 42,
+          "total_pages": 43,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 1.75,
+              "p25": 1.62,
+              "p75": 1.9,
+              "p95": 3.09,
+              "mean": 1.93
+            },
+            "ner_ms": {
+              "median": 23.32,
+              "p25": 20.03,
+              "p75": 24.98,
+              "p95": 29.58,
+              "mean": 22.92
+            },
+            "redaction_ms": {
+              "median": 4.1,
+              "p25": 3.38,
+              "p75": 4.42,
+              "p95": 5.83,
+              "mean": 4.16
+            },
+            "verification_ms": {
+              "median": 499.26,
+              "p25": 427.63,
+              "p75": 546.05,
+              "p95": 696.72,
+              "mean": 507.38
+            },
+            "total_ms": {
+              "median": 529.3,
+              "p25": 455.15,
+              "p75": 571.66,
+              "p95": 727.72,
+              "mean": 536.39
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 1.73,
+              "p25": 1.62,
+              "p75": 1.9,
+              "p95": 2.68,
+              "mean": 1.89
+            },
+            "ner_ms": {
+              "median": 22.99,
+              "p25": 19.46,
+              "p75": 24.71,
+              "p95": 29.58,
+              "mean": 22.61
+            },
+            "redaction_ms": {
+              "median": 4.06,
+              "p25": 3.36,
+              "p75": 4.42,
+              "p95": 5.83,
+              "mean": 4.11
+            },
+            "verification_ms": {
+              "median": 499.26,
+              "p25": 427.63,
+              "p75": 546.05,
+              "p95": 686.95,
+              "mean": 494.14
+            },
+            "total_ms": {
+              "median": 529.3,
+              "p25": 455.15,
+              "p75": 571.66,
+              "p95": 724.74,
+              "mean": 522.75
+            }
+          }
+        },
+        "scanned": {
+          "doc_count": 8,
+          "total_pages": 8,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 672.92,
+              "p25": 569.6,
+              "p75": 708.22,
+              "p95": 720.1,
+              "mean": 647.92
+            },
+            "ner_ms": {
+              "median": 15.75,
+              "p25": 14.85,
+              "p75": 18.36,
+              "p95": 20.81,
+              "mean": 16.37
+            },
+            "redaction_ms": {
+              "median": 39.22,
+              "p25": 38.35,
+              "p75": 48.66,
+              "p95": 59.29,
+              "mean": 39.93
+            },
+            "verification_ms": {
+              "median": 2245.73,
+              "p25": 1935.55,
+              "p75": 2628.25,
+              "p95": 2862.32,
+              "mean": 2291.85
+            },
+            "total_ms": {
+              "median": 2930.62,
+              "p25": 2606.3,
+              "p75": 3402.97,
+              "p95": 3647.46,
+              "mean": 2996.07
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 672.92,
+              "p25": 569.6,
+              "p75": 708.22,
+              "p95": 720.1,
+              "mean": 647.92
+            },
+            "ner_ms": {
+              "median": 15.75,
+              "p25": 14.85,
+              "p75": 18.36,
+              "p95": 20.81,
+              "mean": 16.37
+            },
+            "redaction_ms": {
+              "median": 39.22,
+              "p25": 38.35,
+              "p75": 48.66,
+              "p95": 59.29,
+              "mean": 39.93
+            },
+            "verification_ms": {
+              "median": 2245.73,
+              "p25": 1935.55,
+              "p75": 2628.25,
+              "p95": 2862.32,
+              "mean": 2291.85
+            },
+            "total_ms": {
+              "median": 2930.62,
+              "p25": 2606.3,
+              "p75": 3402.97,
+              "p95": 3647.46,
+              "mean": 2996.07
+            }
+          }
+        }
+      },
+      "documents": [
+        {
+          "id": "tier_a_digital_01",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 2.21,
+          "ner_ms": 27.54,
+          "redaction_ms": 5.35,
+          "verification_ms": 711.81,
+          "total_ms": 746.91
+        },
+        {
+          "id": "tier_a_digital_02",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 5,
+          "outcome": "verification_failure",
+          "extraction_ms": 2.33,
+          "ner_ms": 31.68,
+          "redaction_ms": 4.89,
+          "verification_ms": 688.87,
+          "total_ms": 727.77
+        },
+        {
+          "id": "tier_a_digital_03",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.71,
+          "ner_ms": 25.13,
+          "redaction_ms": 7.82,
+          "verification_ms": 650.39,
+          "total_ms": 685.05
+        },
+        {
+          "id": "tier_a_digital_04",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 6,
+          "outcome": "verified",
+          "extraction_ms": 3.11,
+          "ner_ms": 24.83,
+          "redaction_ms": 3.5,
+          "verification_ms": 584.99,
+          "total_ms": 616.43
+        },
+        {
+          "id": "tier_a_digital_05",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 7,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.9,
+          "ner_ms": 22.68,
+          "redaction_ms": 5.12,
+          "verification_ms": 697.13,
+          "total_ms": 726.83
+        },
+        {
+          "id": "tier_a_digital_06",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 7,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.62,
+          "ner_ms": 18.63,
+          "redaction_ms": 9.09,
+          "verification_ms": 642.35,
+          "total_ms": 671.69
+        },
+        {
+          "id": "tier_a_digital_07",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 6,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.8,
+          "ner_ms": 17.46,
+          "redaction_ms": 4.7,
+          "verification_ms": 591.63,
+          "total_ms": 615.59
+        },
+        {
+          "id": "tier_a_digital_08",
+          "category": "native_digital_pdf",
+          "pages": 2,
+          "is_scanned": false,
+          "entity_count": 9,
+          "outcome": "verification_failure",
+          "extraction_ms": 3.25,
+          "ner_ms": 25.66,
+          "redaction_ms": 4.24,
+          "verification_ms": 1112.75,
+          "total_ms": 1145.9
+        },
+        {
+          "id": "tier_a_scanned_01",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 7,
+          "outcome": "verified",
+          "extraction_ms": 712.77,
+          "ner_ms": 20.93,
+          "redaction_ms": 46.54,
+          "verification_ms": 2607.24,
+          "total_ms": 3387.47
+        },
+        {
+          "id": "tier_a_scanned_02",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 1,
+          "outcome": "verified",
+          "extraction_ms": 680.77,
+          "ner_ms": 15.82,
+          "redaction_ms": 61.59,
+          "verification_ms": 2691.28,
+          "total_ms": 3449.46
+        },
+        {
+          "id": "tier_a_scanned_03",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 4,
+          "outcome": "verified",
+          "extraction_ms": 724.04,
+          "ner_ms": 20.58,
+          "redaction_ms": 55.03,
+          "verification_ms": 2954.42,
+          "total_ms": 3754.08
+        },
+        {
+          "id": "tier_a_scanned_04",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 0,
+          "outcome": "verified",
+          "extraction_ms": 665.07,
+          "ner_ms": 17.62,
+          "redaction_ms": 1.15,
+          "verification_ms": 2469.37,
+          "total_ms": 3153.2
+        },
+        {
+          "id": "tier_a_scanned_05",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 6,
+          "outcome": "verified",
+          "extraction_ms": 706.7,
+          "ner_ms": 12.41,
+          "redaction_ms": 39.09,
+          "verification_ms": 1949.84,
+          "total_ms": 2708.05
+        },
+        {
+          "id": "tier_a_scanned_06",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 3,
+          "outcome": "verified",
+          "extraction_ms": 563.07,
+          "ner_ms": 12.28,
+          "redaction_ms": 38.36,
+          "verification_ms": 1747.88,
+          "total_ms": 2361.59
+        },
+        {
+          "id": "tier_a_scanned_07",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 4,
+          "outcome": "verified",
+          "extraction_ms": 571.78,
+          "ner_ms": 15.68,
+          "redaction_ms": 39.34,
+          "verification_ms": 1892.67,
+          "total_ms": 2519.46
+        },
+        {
+          "id": "tier_a_scanned_08",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "is_scanned": true,
+          "entity_count": 4,
+          "outcome": "verified",
+          "extraction_ms": 559.18,
+          "ner_ms": 15.66,
+          "redaction_ms": 38.32,
+          "verification_ms": 2022.09,
+          "total_ms": 2635.25
+        },
+        {
+          "id": "tier_a_bilingual_01",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.88,
+          "ner_ms": 27.15,
+          "redaction_ms": 4.18,
+          "verification_ms": 489.29,
+          "total_ms": 522.49
+        },
+        {
+          "id": "tier_a_bilingual_02",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.89,
+          "ner_ms": 26.61,
+          "redaction_ms": 4.25,
+          "verification_ms": 362.0,
+          "total_ms": 394.75
+        },
+        {
+          "id": "tier_a_bilingual_03",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 5,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.61,
+          "ner_ms": 20.76,
+          "redaction_ms": 3.36,
+          "verification_ms": 277.94,
+          "total_ms": 303.66
+        },
+        {
+          "id": "tier_a_bilingual_04",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.57,
+          "ner_ms": 24.19,
+          "redaction_ms": 3.82,
+          "verification_ms": 382.69,
+          "total_ms": 412.26
+        },
+        {
+          "id": "tier_a_bilingual_05",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 6,
+          "outcome": "verified",
+          "extraction_ms": 1.53,
+          "ner_ms": 18.88,
+          "redaction_ms": 3.37,
+          "verification_ms": 451.3,
+          "total_ms": 475.08
+        },
+        {
+          "id": "tier_a_bilingual_06",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 6,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.67,
+          "ner_ms": 18.51,
+          "redaction_ms": 3.19,
+          "verification_ms": 374.55,
+          "total_ms": 397.92
+        },
+        {
+          "id": "tier_a_bilingual_07",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 5,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.51,
+          "ner_ms": 19.08,
+          "redaction_ms": 3.26,
+          "verification_ms": 388.96,
+          "total_ms": 412.8
+        },
+        {
+          "id": "tier_a_bilingual_08",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 5,
+          "outcome": "verified",
+          "extraction_ms": 1.51,
+          "ner_ms": 19.3,
+          "redaction_ms": 3.09,
+          "verification_ms": 327.62,
+          "total_ms": 351.52
+        },
+        {
+          "id": "tier_a_table_01",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 17,
+          "outcome": "verification_failure",
+          "extraction_ms": 4.84,
+          "ner_ms": 25.03,
+          "redaction_ms": 5.37,
+          "verification_ms": 518.89,
+          "total_ms": 554.13
+        },
+        {
+          "id": "tier_a_table_02",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verified",
+          "extraction_ms": 1.85,
+          "ner_ms": 23.33,
+          "redaction_ms": 4.04,
+          "verification_ms": 484.16,
+          "total_ms": 513.38
+        },
+        {
+          "id": "tier_a_table_03",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 12,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.9,
+          "ner_ms": 23.65,
+          "redaction_ms": 4.44,
+          "verification_ms": 498.39,
+          "total_ms": 528.38
+        },
+        {
+          "id": "tier_a_table_04",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 15,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.75,
+          "ner_ms": 21.73,
+          "redaction_ms": 4.86,
+          "verification_ms": 400.08,
+          "total_ms": 428.42
+        },
+        {
+          "id": "tier_a_table_05",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 10,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.75,
+          "ner_ms": 23.37,
+          "redaction_ms": 4.31,
+          "verification_ms": 425.65,
+          "total_ms": 455.08
+        },
+        {
+          "id": "tier_a_table_06",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 15,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.79,
+          "ner_ms": 24.19,
+          "redaction_ms": 5.5,
+          "verification_ms": 386.09,
+          "total_ms": 417.57
+        },
+        {
+          "id": "tier_a_table_07",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.67,
+          "ner_ms": 23.41,
+          "redaction_ms": 3.85,
+          "verification_ms": 374.48,
+          "total_ms": 403.39
+        },
+        {
+          "id": "tier_a_table_08",
+          "category": "dense_table",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 10,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.67,
+          "ner_ms": 19.95,
+          "redaction_ms": 4.17,
+          "verification_ms": 386.1,
+          "total_ms": 411.88
+        },
+        {
+          "id": "tier_b_public_01",
+          "category": "public_template",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 6,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.9,
+          "ner_ms": 20.68,
+          "redaction_ms": 4.09,
+          "verification_ms": 507.14,
+          "total_ms": 533.8
+        },
+        {
+          "id": "tier_b_public_02",
+          "category": "public_template",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 9,
+          "outcome": "verification_failure",
+          "extraction_ms": 2.47,
+          "ner_ms": 33.7,
+          "redaction_ms": 5.85,
+          "verification_ms": 529.79,
+          "total_ms": 571.81
+        },
+        {
+          "id": "tier_b_public_03",
+          "category": "public_template",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 7,
+          "outcome": "verified",
+          "extraction_ms": 1.72,
+          "ner_ms": 20.33,
+          "redaction_ms": 4.35,
+          "verification_ms": 544.81,
+          "total_ms": 571.22
+        },
+        {
+          "id": "tier_b_public_04",
+          "category": "public_template",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 5,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.64,
+          "ner_ms": 16.51,
+          "redaction_ms": 3.62,
+          "verification_ms": 433.59,
+          "total_ms": 455.36
+        },
+        {
+          "id": "tier_b_public_05",
+          "category": "public_template",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.54,
+          "ner_ms": 18.99,
+          "redaction_ms": 4.19,
+          "verification_ms": 546.46,
+          "total_ms": 571.19
+        },
+        {
+          "id": "tier_b_mock_kyc_01",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 10,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.93,
+          "ner_ms": 20.29,
+          "redaction_ms": 4.13,
+          "verification_ms": 516.46,
+          "total_ms": 542.81
+        },
+        {
+          "id": "tier_b_mock_kyc_02",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.62,
+          "ner_ms": 21.2,
+          "redaction_ms": 4.2,
+          "verification_ms": 514.89,
+          "total_ms": 541.9
+        },
+        {
+          "id": "tier_b_mock_kyc_03",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 6,
+          "outcome": "verification_failure",
+          "extraction_ms": 2.09,
+          "ner_ms": 20.57,
+          "redaction_ms": 3.47,
+          "verification_ms": 441.04,
+          "total_ms": 467.17
+        },
+        {
+          "id": "tier_b_mock_kyc_04",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 7,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.75,
+          "ner_ms": 18.63,
+          "redaction_ms": 3.74,
+          "verification_ms": 473.89,
+          "total_ms": 498.01
+        },
+        {
+          "id": "tier_b_mock_kyc_05",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 8,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.56,
+          "ner_ms": 18.26,
+          "redaction_ms": 3.77,
+          "verification_ms": 474.8,
+          "total_ms": 498.39
+        },
+        {
+          "id": "tier_b_hard_neg_01",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 3,
+          "outcome": "verified",
+          "extraction_ms": 1.56,
+          "ner_ms": 23.31,
+          "redaction_ms": 3.39,
+          "verification_ms": 515.6,
+          "total_ms": 543.85
+        },
+        {
+          "id": "tier_b_hard_neg_02",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 2,
+          "outcome": "verified",
+          "extraction_ms": 1.6,
+          "ner_ms": 21.82,
+          "redaction_ms": 3.12,
+          "verification_ms": 569.29,
+          "total_ms": 595.82
+        },
+        {
+          "id": "tier_b_hard_neg_03",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 1,
+          "outcome": "verified",
+          "extraction_ms": 2.69,
+          "ner_ms": 29.69,
+          "redaction_ms": 4.11,
+          "verification_ms": 470.02,
+          "total_ms": 506.51
+        },
+        {
+          "id": "tier_b_hard_neg_04",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 1,
+          "outcome": "verified",
+          "extraction_ms": 1.83,
+          "ner_ms": 24.1,
+          "redaction_ms": 2.59,
+          "verification_ms": 520.25,
+          "total_ms": 548.77
+        },
+        {
+          "id": "tier_b_hard_neg_05",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 3,
+          "outcome": "verification_failure",
+          "extraction_ms": 1.86,
+          "ner_ms": 24.36,
+          "redaction_ms": 2.93,
+          "verification_ms": 524.58,
+          "total_ms": 553.73
+        },
+        {
+          "id": "tier_b_hard_neg_06",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 0,
+          "outcome": "verified",
+          "extraction_ms": 1.71,
+          "ner_ms": 26.59,
+          "redaction_ms": 1.78,
+          "verification_ms": 500.14,
+          "total_ms": 530.22
+        },
+        {
+          "id": "tier_b_hard_neg_07",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 1,
+          "outcome": "verified",
+          "extraction_ms": 1.71,
+          "ner_ms": 26.81,
+          "redaction_ms": 2.47,
+          "verification_ms": 466.53,
+          "total_ms": 497.52
+        },
+        {
+          "id": "tier_b_hard_neg_08",
+          "category": "hard_negative",
+          "pages": 1,
+          "is_scanned": false,
+          "entity_count": 4,
+          "outcome": "verified",
+          "extraction_ms": 1.64,
+          "ner_ms": 23.91,
+          "redaction_ms": 3.12,
+          "verification_ms": 552.72,
+          "total_ms": 581.39
+        }
+      ]
+    },
+    "layoutlmv3_cpu": {
+      "pipeline": "LayoutLMv3-Base (CPU)",
+      "model_id": "microsoft/layoutlmv3-base",
+      "device": "cpu",
+      "gpu_name": null,
+      "cold_start_ms": 287.35,
+      "summary": {
+        "overall": {
+          "doc_count": 50,
+          "total_pages": 51,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 22.53,
+              "p25": 20.31,
+              "p75": 24.35,
+              "p95": 616.01,
+              "mean": 115.12
+            },
+            "ner_ms": {
+              "median": 579.56,
+              "p25": 557.41,
+              "p75": 602.02,
+              "p95": 645.82,
+              "mean": 593.37
+            },
+            "redaction_ms": {
+              "median": 4.6,
+              "p25": 3.8,
+              "p75": 5.6,
+              "p95": 41.81,
+              "mean": 9.59
+            },
+            "verification_ms": {
+              "median": 465.72,
+              "p25": 419.12,
+              "p75": 523.01,
+              "p95": 1948.27,
+              "mean": 689.9
+            },
+            "total_ms": {
+              "median": 1081.85,
+              "p25": 1028.72,
+              "p75": 1139.97,
+              "p95": 3185.15,
+              "mean": 1407.98
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 22.48,
+              "p25": 19.92,
+              "p75": 24.09,
+              "p95": 616.01,
+              "mean": 114.78
+            },
+            "ner_ms": {
+              "median": 579.56,
+              "p25": 557.41,
+              "p75": 602.02,
+              "p95": 639.59,
+              "mean": 581.21
+            },
+            "redaction_ms": {
+              "median": 4.56,
+              "p25": 3.71,
+              "p75": 5.54,
+              "p95": 41.81,
+              "mean": 9.52
+            },
+            "verification_ms": {
+              "median": 465.29,
+              "p25": 418.0,
+              "p75": 518.83,
+              "p95": 1948.27,
+              "mean": 682.3
+            },
+            "total_ms": {
+              "median": 1080.41,
+              "p25": 1026.87,
+              "p75": 1132.72,
+              "p95": 3185.15,
+              "mean": 1387.81
+            }
+          }
+        },
+        "digital": {
+          "doc_count": 42,
+          "total_pages": 43,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 22.23,
+              "p25": 19.74,
+              "p75": 22.97,
+              "p95": 27.82,
+              "mean": 21.85
+            },
+            "ner_ms": {
+              "median": 568.68,
+              "p25": 556.81,
+              "p75": 602.02,
+              "p95": 649.79,
+              "mean": 593.17
+            },
+            "redaction_ms": {
+              "median": 4.43,
+              "p25": 3.71,
+              "p75": 5.14,
+              "p95": 6.52,
+              "mean": 4.51
+            },
+            "verification_ms": {
+              "median": 462.17,
+              "p25": 417.44,
+              "p75": 500.35,
+              "p95": 555.44,
+              "mean": 459.11
+            },
+            "total_ms": {
+              "median": 1073.97,
+              "p25": 1007.13,
+              "p75": 1100.4,
+              "p95": 1150.91,
+              "mean": 1078.63
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 22.05,
+              "p25": 19.62,
+              "p75": 22.81,
+              "p95": 24.48,
+              "mean": 21.44
+            },
+            "ner_ms": {
+              "median": 568.68,
+              "p25": 556.81,
+              "p75": 602.02,
+              "p95": 638.43,
+              "mean": 578.69
+            },
+            "redaction_ms": {
+              "median": 4.35,
+              "p25": 3.65,
+              "p75": 5.0,
+              "p95": 6.16,
+              "mean": 4.43
+            },
+            "verification_ms": {
+              "median": 460.44,
+              "p25": 416.83,
+              "p75": 494.59,
+              "p95": 551.69,
+              "mean": 450.07
+            },
+            "total_ms": {
+              "median": 1071.72,
+              "p25": 1002.64,
+              "p75": 1092.58,
+              "p95": 1147.07,
+              "mean": 1054.62
+            }
+          }
+        },
+        "scanned": {
+          "doc_count": 8,
+          "total_pages": 8,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 606.7,
+              "p25": 588.49,
+              "p75": 621.27,
+              "p95": 645.93,
+              "mean": 604.81
+            },
+            "ner_ms": {
+              "median": 584.35,
+              "p25": 582.85,
+              "p75": 598.01,
+              "p95": 630.16,
+              "mean": 594.44
+            },
+            "redaction_ms": {
+              "median": 41.0,
+              "p25": 40.19,
+              "p75": 42.09,
+              "p95": 42.75,
+              "mean": 36.27
+            },
+            "verification_ms": {
+              "median": 1908.41,
+              "p25": 1795.7,
+              "p75": 1964.21,
+              "p95": 2075.51,
+              "mean": 1901.51
+            },
+            "total_ms": {
+              "median": 3135.9,
+              "p25": 3044.32,
+              "p75": 3214.84,
+              "p95": 3284.77,
+              "mean": 3137.03
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 606.7,
+              "p25": 588.49,
+              "p75": 621.27,
+              "p95": 645.93,
+              "mean": 604.81
+            },
+            "ner_ms": {
+              "median": 584.35,
+              "p25": 582.85,
+              "p75": 598.01,
+              "p95": 630.16,
+              "mean": 594.44
+            },
+            "redaction_ms": {
+              "median": 41.0,
+              "p25": 40.19,
+              "p75": 42.09,
+              "p95": 42.75,
+              "mean": 36.27
+            },
+            "verification_ms": {
+              "median": 1908.41,
+              "p25": 1795.7,
+              "p75": 1964.21,
+              "p95": 2075.51,
+              "mean": 1901.51
+            },
+            "total_ms": {
+              "median": 3135.9,
+              "p25": 3044.32,
+              "p75": 3214.84,
+              "p95": 3284.77,
+              "mean": 3137.03
+            }
+          }
+        }
+      },
+      "documents": [
+        {
+          "id": "tier_a_digital_01",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 14.14,
+          "ner_ms": 567.32,
+          "redaction_ms": 4.95,
+          "verification_ms": 555.56,
+          "total_ms": 1141.96
+        },
+        {
+          "id": "tier_a_digital_02",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 15.92,
+          "ner_ms": 568.93,
+          "redaction_ms": 3.51,
+          "verification_ms": 480.26,
+          "total_ms": 1068.61
+        },
+        {
+          "id": "tier_a_digital_03",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.47,
+          "ner_ms": 546.08,
+          "redaction_ms": 5.38,
+          "verification_ms": 459.58,
+          "total_ms": 1033.51
+        },
+        {
+          "id": "tier_a_digital_04",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 19.6,
+          "ner_ms": 525.27,
+          "redaction_ms": 4.0,
+          "verification_ms": 427.97,
+          "total_ms": 976.83
+        },
+        {
+          "id": "tier_a_digital_05",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 14.66,
+          "ner_ms": 582.71,
+          "redaction_ms": 4.55,
+          "verification_ms": 486.34,
+          "total_ms": 1088.26
+        },
+        {
+          "id": "tier_a_digital_06",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.28,
+          "ner_ms": 585.89,
+          "redaction_ms": 4.27,
+          "verification_ms": 520.12,
+          "total_ms": 1128.56
+        },
+        {
+          "id": "tier_a_digital_07",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.07,
+          "ner_ms": 609.06,
+          "redaction_ms": 6.16,
+          "verification_ms": 448.44,
+          "total_ms": 1081.73
+        },
+        {
+          "id": "tier_a_digital_08",
+          "category": "native_digital_pdf",
+          "pages": 2,
+          "chunks": 2,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 34.57,
+          "ner_ms": 1216.32,
+          "redaction_ms": 6.54,
+          "verification_ms": 759.34,
+          "total_ms": 2016.77
+        },
+        {
+          "id": "tier_a_scanned_01",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 600.33,
+          "ner_ms": 583.3,
+          "redaction_ms": 42.01,
+          "verification_ms": 1937.57,
+          "total_ms": 3163.21
+        },
+        {
+          "id": "tier_a_scanned_02",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 613.07,
+          "ner_ms": 611.41,
+          "redaction_ms": 39.75,
+          "verification_ms": 1985.78,
+          "total_ms": 3250.01
+        },
+        {
+          "id": "tier_a_scanned_03",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 555.25,
+          "ner_ms": 583.99,
+          "redaction_ms": 40.43,
+          "verification_ms": 2123.82,
+          "total_ms": 3303.49
+        },
+        {
+          "id": "tier_a_scanned_04",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 654.6,
+          "ner_ms": 576.82,
+          "redaction_ms": 0.74,
+          "verification_ms": 1792.68,
+          "total_ms": 3024.83
+        },
+        {
+          "id": "tier_a_scanned_05",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 618.42,
+          "ner_ms": 584.7,
+          "redaction_ms": 42.98,
+          "verification_ms": 1957.02,
+          "total_ms": 3203.11
+        },
+        {
+          "id": "tier_a_scanned_06",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 629.83,
+          "ner_ms": 581.51,
+          "redaction_ms": 41.57,
+          "verification_ms": 1739.23,
+          "total_ms": 2992.14
+        },
+        {
+          "id": "tier_a_scanned_07",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 573.52,
+          "ner_ms": 640.25,
+          "redaction_ms": 40.34,
+          "verification_ms": 1796.71,
+          "total_ms": 3050.82
+        },
+        {
+          "id": "tier_a_scanned_08",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 593.48,
+          "ner_ms": 593.54,
+          "redaction_ms": 42.31,
+          "verification_ms": 1879.26,
+          "total_ms": 3108.59
+        },
+        {
+          "id": "tier_a_bilingual_01",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.58,
+          "ner_ms": 631.59,
+          "redaction_ms": 4.47,
+          "verification_ms": 413.63,
+          "total_ms": 1072.27
+        },
+        {
+          "id": "tier_a_bilingual_02",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.06,
+          "ner_ms": 604.38,
+          "redaction_ms": 4.61,
+          "verification_ms": 348.35,
+          "total_ms": 977.4
+        },
+        {
+          "id": "tier_a_bilingual_03",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.66,
+          "ner_ms": 572.63,
+          "redaction_ms": 3.63,
+          "verification_ms": 281.82,
+          "total_ms": 879.73
+        },
+        {
+          "id": "tier_a_bilingual_04",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.41,
+          "ner_ms": 557.43,
+          "redaction_ms": 4.67,
+          "verification_ms": 378.02,
+          "total_ms": 961.53
+        },
+        {
+          "id": "tier_a_bilingual_05",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 21.96,
+          "ner_ms": 593.03,
+          "redaction_ms": 3.95,
+          "verification_ms": 463.03,
+          "total_ms": 1081.97
+        },
+        {
+          "id": "tier_a_bilingual_06",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.57,
+          "ner_ms": 638.78,
+          "redaction_ms": 4.31,
+          "verification_ms": 417.36,
+          "total_ms": 1083.02
+        },
+        {
+          "id": "tier_a_bilingual_07",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.69,
+          "ner_ms": 650.37,
+          "redaction_ms": 4.99,
+          "verification_ms": 391.67,
+          "total_ms": 1069.72
+        },
+        {
+          "id": "tier_a_bilingual_08",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 23.7,
+          "ner_ms": 557.1,
+          "redaction_ms": 3.69,
+          "verification_ms": 336.86,
+          "total_ms": 921.36
+        },
+        {
+          "id": "tier_a_table_01",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.49,
+          "ner_ms": 558.27,
+          "redaction_ms": 6.8,
+          "verification_ms": 514.97,
+          "total_ms": 1102.53
+        },
+        {
+          "id": "tier_a_table_02",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 24.39,
+          "ner_ms": 562.52,
+          "redaction_ms": 4.39,
+          "verification_ms": 474.61,
+          "total_ms": 1065.91
+        },
+        {
+          "id": "tier_a_table_03",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.85,
+          "ner_ms": 531.13,
+          "redaction_ms": 5.62,
+          "verification_ms": 523.97,
+          "total_ms": 1083.58
+        },
+        {
+          "id": "tier_a_table_04",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 24.22,
+          "ner_ms": 555.8,
+          "redaction_ms": 6.1,
+          "verification_ms": 385.39,
+          "total_ms": 971.52
+        },
+        {
+          "id": "tier_a_table_05",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 23.71,
+          "ner_ms": 552.13,
+          "redaction_ms": 5.22,
+          "verification_ms": 419.65,
+          "total_ms": 1000.72
+        },
+        {
+          "id": "tier_a_table_06",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 23.24,
+          "ner_ms": 631.72,
+          "redaction_ms": 6.79,
+          "verification_ms": 465.52,
+          "total_ms": 1127.27
+        },
+        {
+          "id": "tier_a_table_07",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 30.73,
+          "ner_ms": 652.77,
+          "redaction_ms": 5.46,
+          "verification_ms": 439.85,
+          "total_ms": 1128.81
+        },
+        {
+          "id": "tier_a_table_08",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.39,
+          "ner_ms": 568.43,
+          "redaction_ms": 4.73,
+          "verification_ms": 365.13,
+          "total_ms": 960.69
+        },
+        {
+          "id": "tier_b_public_01",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 28.0,
+          "ner_ms": 577.61,
+          "redaction_ms": 4.26,
+          "verification_ms": 461.31,
+          "total_ms": 1071.18
+        },
+        {
+          "id": "tier_b_public_02",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.17,
+          "ner_ms": 554.34,
+          "redaction_ms": 5.18,
+          "verification_ms": 447.69,
+          "total_ms": 1028.38
+        },
+        {
+          "id": "tier_b_public_03",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 22.31,
+          "ner_ms": 565.07,
+          "redaction_ms": 3.78,
+          "verification_ms": 438.6,
+          "total_ms": 1029.75
+        },
+        {
+          "id": "tier_b_public_04",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.72,
+          "ner_ms": 586.57,
+          "redaction_ms": 3.39,
+          "verification_ms": 417.69,
+          "total_ms": 1026.37
+        },
+        {
+          "id": "tier_b_public_05",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 23.12,
+          "ner_ms": 605.5,
+          "redaction_ms": 4.06,
+          "verification_ms": 501.35,
+          "total_ms": 1134.02
+        },
+        {
+          "id": "tier_b_mock_kyc_01",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.07,
+          "ner_ms": 562.51,
+          "redaction_ms": 5.01,
+          "verification_ms": 505.42,
+          "total_ms": 1094.02
+        },
+        {
+          "id": "tier_b_mock_kyc_02",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.63,
+          "ner_ms": 555.47,
+          "redaction_ms": 4.64,
+          "verification_ms": 464.07,
+          "total_ms": 1042.82
+        },
+        {
+          "id": "tier_b_mock_kyc_03",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.36,
+          "ner_ms": 522.36,
+          "redaction_ms": 4.13,
+          "verification_ms": 416.65,
+          "total_ms": 964.51
+        },
+        {
+          "id": "tier_b_mock_kyc_04",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.99,
+          "ner_ms": 594.95,
+          "redaction_ms": 3.55,
+          "verification_ms": 469.02,
+          "total_ms": 1086.51
+        },
+        {
+          "id": "tier_b_mock_kyc_05",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 19.87,
+          "ner_ms": 559.75,
+          "redaction_ms": 4.58,
+          "verification_ms": 414.15,
+          "total_ms": 998.35
+        },
+        {
+          "id": "tier_b_hard_neg_01",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 23.01,
+          "ner_ms": 556.71,
+          "redaction_ms": 3.88,
+          "verification_ms": 563.75,
+          "total_ms": 1147.34
+        },
+        {
+          "id": "tier_b_hard_neg_02",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 24.48,
+          "ner_ms": 610.89,
+          "redaction_ms": 3.56,
+          "verification_ms": 512.18,
+          "total_ms": 1151.1
+        },
+        {
+          "id": "tier_b_hard_neg_03",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 19.69,
+          "ner_ms": 557.4,
+          "redaction_ms": 3.08,
+          "verification_ms": 418.95,
+          "total_ms": 999.12
+        },
+        {
+          "id": "tier_b_hard_neg_04",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 22.15,
+          "ner_ms": 585.43,
+          "redaction_ms": 3.03,
+          "verification_ms": 465.07,
+          "total_ms": 1075.68
+        },
+        {
+          "id": "tier_b_hard_neg_05",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.69,
+          "ner_ms": 554.55,
+          "redaction_ms": 3.59,
+          "verification_ms": 497.34,
+          "total_ms": 1078.17
+        },
+        {
+          "id": "tier_b_hard_neg_06",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 22.63,
+          "ner_ms": 541.66,
+          "redaction_ms": 1.84,
+          "verification_ms": 512.97,
+          "total_ms": 1079.1
+        },
+        {
+          "id": "tier_b_hard_neg_07",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 19.41,
+          "ner_ms": 614.4,
+          "redaction_ms": 3.41,
+          "verification_ms": 465.92,
+          "total_ms": 1103.15
+        },
+        {
+          "id": "tier_b_hard_neg_08",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 21.92,
+          "ner_ms": 588.14,
+          "redaction_ms": 5.56,
+          "verification_ms": 553.15,
+          "total_ms": 1168.77
+        }
+      ]
+    },
+    "layoutlmv3_gpu": {
+      "pipeline": "LayoutLMv3-Base (CUDA)",
+      "model_id": "microsoft/layoutlmv3-base",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "cold_start_ms": 1438.97,
+      "summary": {
+        "overall": {
+          "doc_count": 50,
+          "total_pages": 51,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 19.96,
+              "p25": 18.53,
+              "p75": 22.32,
+              "p95": 580.61,
+              "mean": 110.56
+            },
+            "ner_ms": {
+              "median": 83.28,
+              "p25": 44.58,
+              "p75": 173.51,
+              "p95": 270.14,
+              "mean": 110.58
+            },
+            "redaction_ms": {
+              "median": 4.21,
+              "p25": 3.69,
+              "p75": 5.19,
+              "p95": 38.76,
+              "mean": 8.96
+            },
+            "verification_ms": {
+              "median": 525.89,
+              "p25": 452.53,
+              "p75": 628.88,
+              "p95": 1755.66,
+              "mean": 701.34
+            },
+            "total_ms": {
+              "median": 635.27,
+              "p25": 550.53,
+              "p75": 756.78,
+              "p95": 2555.59,
+              "mean": 931.44
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 19.95,
+              "p25": 18.53,
+              "p75": 22.12,
+              "p95": 580.61,
+              "mean": 110.18
+            },
+            "ner_ms": {
+              "median": 83.28,
+              "p25": 44.58,
+              "p75": 168.32,
+              "p95": 270.14,
+              "mean": 108.89
+            },
+            "redaction_ms": {
+              "median": 4.15,
+              "p25": 3.67,
+              "p75": 5.16,
+              "p95": 38.76,
+              "mean": 8.91
+            },
+            "verification_ms": {
+              "median": 524.04,
+              "p25": 448.2,
+              "p75": 615.7,
+              "p95": 1755.66,
+              "mean": 692.77
+            },
+            "total_ms": {
+              "median": 633.04,
+              "p25": 544.07,
+              "p75": 746.93,
+              "p95": 2555.59,
+              "mean": 920.75
+            }
+          }
+        },
+        "digital": {
+          "doc_count": 42,
+          "total_pages": 43,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 19.71,
+              "p25": 18.42,
+              "p75": 20.85,
+              "p95": 31.48,
+              "mean": 21.83
+            },
+            "ner_ms": {
+              "median": 77.52,
+              "p25": 43.52,
+              "p75": 101.85,
+              "p95": 194.02,
+              "mean": 88.69
+            },
+            "redaction_ms": {
+              "median": 4.04,
+              "p25": 3.67,
+              "p75": 4.59,
+              "p95": 5.68,
+              "mean": 4.18
+            },
+            "verification_ms": {
+              "median": 506.7,
+              "p25": 440.99,
+              "p75": 573.12,
+              "p95": 638.08,
+              "mean": 506.72
+            },
+            "total_ms": {
+              "median": 610.54,
+              "p25": 541.0,
+              "p75": 699.92,
+              "p95": 771.21,
+              "mean": 621.41
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 19.41,
+              "p25": 18.42,
+              "p75": 20.73,
+              "p95": 22.46,
+              "mean": 21.37
+            },
+            "ner_ms": {
+              "median": 77.52,
+              "p25": 43.52,
+              "p75": 97.71,
+              "p95": 194.02,
+              "mean": 86.67
+            },
+            "redaction_ms": {
+              "median": 4.0,
+              "p25": 3.67,
+              "p75": 4.56,
+              "p95": 5.68,
+              "mean": 4.12
+            },
+            "verification_ms": {
+              "median": 494.37,
+              "p25": 430.94,
+              "p75": 563.51,
+              "p95": 637.46,
+              "mean": 496.52
+            },
+            "total_ms": {
+              "median": 607.19,
+              "p25": 537.11,
+              "p75": 695.48,
+              "p95": 760.61,
+              "mean": 608.68
+            }
+          }
+        },
+        "scanned": {
+          "doc_count": 8,
+          "total_pages": 8,
+          "per_doc_ms": {
+            "extraction_ms": {
+              "median": 572.96,
+              "p25": 539.71,
+              "p75": 588.79,
+              "p95": 668.43,
+              "mean": 576.4
+            },
+            "ner_ms": {
+              "median": 236.12,
+              "p25": 203.19,
+              "p75": 291.21,
+              "p95": 305.69,
+              "mean": 225.54
+            },
+            "redaction_ms": {
+              "median": 37.66,
+              "p25": 36.66,
+              "p75": 39.55,
+              "p95": 42.14,
+              "mean": 34.06
+            },
+            "verification_ms": {
+              "median": 1695.79,
+              "p25": 1661.48,
+              "p75": 1793.78,
+              "p95": 1831.36,
+              "mean": 1723.07
+            },
+            "total_ms": {
+              "median": 2522.1,
+              "p25": 2478.47,
+              "p75": 2601.68,
+              "p95": 2737.48,
+              "mean": 2559.07
+            }
+          },
+          "per_page_ms": {
+            "extraction_ms": {
+              "median": 572.96,
+              "p25": 539.71,
+              "p75": 588.79,
+              "p95": 668.43,
+              "mean": 576.4
+            },
+            "ner_ms": {
+              "median": 236.12,
+              "p25": 203.19,
+              "p75": 291.21,
+              "p95": 305.69,
+              "mean": 225.54
+            },
+            "redaction_ms": {
+              "median": 37.66,
+              "p25": 36.66,
+              "p75": 39.55,
+              "p95": 42.14,
+              "mean": 34.06
+            },
+            "verification_ms": {
+              "median": 1695.79,
+              "p25": 1661.48,
+              "p75": 1793.78,
+              "p95": 1831.36,
+              "mean": 1723.07
+            },
+            "total_ms": {
+              "median": 2522.1,
+              "p25": 2478.47,
+              "p75": 2601.68,
+              "p95": 2737.48,
+              "mean": 2559.07
+            }
+          }
+        }
+      },
+      "documents": [
+        {
+          "id": "tier_a_digital_01",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 93.79,
+          "ner_ms": 35.21,
+          "redaction_ms": 5.08,
+          "verification_ms": 637.69,
+          "total_ms": 771.77
+        },
+        {
+          "id": "tier_a_digital_02",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.19,
+          "ner_ms": 47.3,
+          "redaction_ms": 3.68,
+          "verification_ms": 616.06,
+          "total_ms": 689.23
+        },
+        {
+          "id": "tier_a_digital_03",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.89,
+          "ner_ms": 42.74,
+          "redaction_ms": 3.98,
+          "verification_ms": 585.02,
+          "total_ms": 650.63
+        },
+        {
+          "id": "tier_a_digital_04",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 18.71,
+          "ner_ms": 83.66,
+          "redaction_ms": 4.36,
+          "verification_ms": 524.45,
+          "total_ms": 631.18
+        },
+        {
+          "id": "tier_a_digital_05",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 17.07,
+          "ner_ms": 99.59,
+          "redaction_ms": 3.81,
+          "verification_ms": 582.08,
+          "total_ms": 702.54
+        },
+        {
+          "id": "tier_a_digital_06",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.5,
+          "ner_ms": 88.89,
+          "redaction_ms": 3.88,
+          "verification_ms": 523.63,
+          "total_ms": 634.9
+        },
+        {
+          "id": "tier_a_digital_07",
+          "category": "native_digital_pdf",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.17,
+          "ner_ms": 85.85,
+          "redaction_ms": 4.3,
+          "verification_ms": 465.61,
+          "total_ms": 573.93
+        },
+        {
+          "id": "tier_a_digital_08",
+          "category": "native_digital_pdf",
+          "pages": 2,
+          "chunks": 2,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 37.9,
+          "ner_ms": 169.42,
+          "redaction_ms": 5.4,
+          "verification_ms": 856.5,
+          "total_ms": 1069.22
+        },
+        {
+          "id": "tier_a_scanned_01",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 700.97,
+          "ner_ms": 40.21,
+          "redaction_ms": 40.32,
+          "verification_ms": 1784.73,
+          "total_ms": 2566.24
+        },
+        {
+          "id": "tier_a_scanned_02",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 578.44,
+          "ner_ms": 310.83,
+          "redaction_ms": 43.12,
+          "verification_ms": 1820.94,
+          "total_ms": 2753.34
+        },
+        {
+          "id": "tier_a_scanned_03",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 508.24,
+          "ner_ms": 246.4,
+          "redaction_ms": 36.99,
+          "verification_ms": 1671.43,
+          "total_ms": 2463.06
+        },
+        {
+          "id": "tier_a_scanned_04",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 582.39,
+          "ner_ms": 289.56,
+          "redaction_ms": 1.79,
+          "verification_ms": 1627.89,
+          "total_ms": 2501.62
+        },
+        {
+          "id": "tier_a_scanned_05",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 567.48,
+          "ner_ms": 186.61,
+          "redaction_ms": 39.3,
+          "verification_ms": 1660.74,
+          "total_ms": 2454.13
+        },
+        {
+          "id": "tier_a_scanned_06",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 546.58,
+          "ner_ms": 296.14,
+          "redaction_ms": 38.11,
+          "verification_ms": 1661.73,
+          "total_ms": 2542.57
+        },
+        {
+          "id": "tier_a_scanned_07",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 519.08,
+          "ner_ms": 208.71,
+          "redaction_ms": 35.68,
+          "verification_ms": 1720.14,
+          "total_ms": 2483.61
+        },
+        {
+          "id": "tier_a_scanned_08",
+          "category": "scanned_degraded",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": true,
+          "outcome": "verified",
+          "extraction_ms": 608.0,
+          "ner_ms": 225.84,
+          "redaction_ms": 37.21,
+          "verification_ms": 1836.97,
+          "total_ms": 2708.02
+        },
+        {
+          "id": "tier_a_bilingual_01",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.9,
+          "ner_ms": 215.34,
+          "redaction_ms": 3.73,
+          "verification_ms": 457.59,
+          "total_ms": 697.56
+        },
+        {
+          "id": "tier_a_bilingual_02",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 17.41,
+          "ner_ms": 177.68,
+          "redaction_ms": 5.19,
+          "verification_ms": 365.92,
+          "total_ms": 566.19
+        },
+        {
+          "id": "tier_a_bilingual_03",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.92,
+          "ner_ms": 42.54,
+          "redaction_ms": 3.75,
+          "verification_ms": 302.44,
+          "total_ms": 370.64
+        },
+        {
+          "id": "tier_a_bilingual_04",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 19.65,
+          "ner_ms": 38.5,
+          "redaction_ms": 4.24,
+          "verification_ms": 388.24,
+          "total_ms": 450.63
+        },
+        {
+          "id": "tier_a_bilingual_05",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 19.94,
+          "ner_ms": 38.87,
+          "redaction_ms": 4.01,
+          "verification_ms": 446.96,
+          "total_ms": 509.79
+        },
+        {
+          "id": "tier_a_bilingual_06",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.57,
+          "ner_ms": 43.67,
+          "redaction_ms": 3.43,
+          "verification_ms": 393.63,
+          "total_ms": 462.3
+        },
+        {
+          "id": "tier_a_bilingual_07",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 15.16,
+          "ner_ms": 68.97,
+          "redaction_ms": 4.53,
+          "verification_ms": 451.94,
+          "total_ms": 540.6
+        },
+        {
+          "id": "tier_a_bilingual_08",
+          "category": "bilingual_indic",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 18.59,
+          "ner_ms": 174.88,
+          "redaction_ms": 3.11,
+          "verification_ms": 339.36,
+          "total_ms": 535.94
+        },
+        {
+          "id": "tier_a_table_01",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.62,
+          "ner_ms": 62.25,
+          "redaction_ms": 6.05,
+          "verification_ms": 520.55,
+          "total_ms": 609.48
+        },
+        {
+          "id": "tier_a_table_02",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 17.62,
+          "ner_ms": 62.59,
+          "redaction_ms": 4.06,
+          "verification_ms": 527.34,
+          "total_ms": 611.6
+        },
+        {
+          "id": "tier_a_table_03",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.51,
+          "ner_ms": 67.01,
+          "redaction_ms": 4.89,
+          "verification_ms": 559.76,
+          "total_ms": 650.17
+        },
+        {
+          "id": "tier_a_table_04",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.96,
+          "ner_ms": 86.0,
+          "redaction_ms": 5.69,
+          "verification_ms": 439.0,
+          "total_ms": 549.66
+        },
+        {
+          "id": "tier_a_table_05",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 19.97,
+          "ner_ms": 104.6,
+          "redaction_ms": 4.09,
+          "verification_ms": 403.02,
+          "total_ms": 531.68
+        },
+        {
+          "id": "tier_a_table_06",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 19.16,
+          "ner_ms": 183.87,
+          "redaction_ms": 8.51,
+          "verification_ms": 401.31,
+          "total_ms": 612.85
+        },
+        {
+          "id": "tier_a_table_07",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.28,
+          "ner_ms": 39.76,
+          "redaction_ms": 3.89,
+          "verification_ms": 390.98,
+          "total_ms": 454.92
+        },
+        {
+          "id": "tier_a_table_08",
+          "category": "dense_table",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 19.96,
+          "ner_ms": 42.21,
+          "redaction_ms": 4.57,
+          "verification_ms": 383.73,
+          "total_ms": 450.47
+        },
+        {
+          "id": "tier_b_public_01",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 22.47,
+          "ner_ms": 43.47,
+          "redaction_ms": 5.19,
+          "verification_ms": 517.48,
+          "total_ms": 588.61
+        },
+        {
+          "id": "tier_b_public_02",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 31.95,
+          "ner_ms": 75.83,
+          "redaction_ms": 4.44,
+          "verification_ms": 472.15,
+          "total_ms": 584.36
+        },
+        {
+          "id": "tier_b_public_03",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 17.74,
+          "ner_ms": 82.39,
+          "redaction_ms": 3.67,
+          "verification_ms": 531.85,
+          "total_ms": 635.65
+        },
+        {
+          "id": "tier_b_public_04",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 19.77,
+          "ner_ms": 102.6,
+          "redaction_ms": 4.21,
+          "verification_ms": 633.16,
+          "total_ms": 759.74
+        },
+        {
+          "id": "tier_b_public_05",
+          "category": "public_template",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.88,
+          "ner_ms": 122.02,
+          "redaction_ms": 5.43,
+          "verification_ms": 575.9,
+          "total_ms": 724.22
+        },
+        {
+          "id": "tier_b_mock_kyc_01",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 17.18,
+          "ner_ms": 194.55,
+          "redaction_ms": 4.6,
+          "verification_ms": 527.75,
+          "total_ms": 744.07
+        },
+        {
+          "id": "tier_b_mock_kyc_02",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.44,
+          "ner_ms": 39.2,
+          "redaction_ms": 4.22,
+          "verification_ms": 489.28,
+          "total_ms": 553.14
+        },
+        {
+          "id": "tier_b_mock_kyc_03",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 21.48,
+          "ner_ms": 39.16,
+          "redaction_ms": 3.59,
+          "verification_ms": 454.31,
+          "total_ms": 518.53
+        },
+        {
+          "id": "tier_b_mock_kyc_04",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 18.92,
+          "ner_ms": 41.53,
+          "redaction_ms": 3.67,
+          "verification_ms": 478.09,
+          "total_ms": 542.2
+        },
+        {
+          "id": "tier_b_mock_kyc_05",
+          "category": "independent_mock_kyc",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 15.4,
+          "ner_ms": 69.41,
+          "redaction_ms": 3.72,
+          "verification_ms": 422.79,
+          "total_ms": 511.32
+        },
+        {
+          "id": "tier_b_hard_neg_01",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 20.25,
+          "ner_ms": 79.2,
+          "redaction_ms": 3.21,
+          "verification_ms": 492.82,
+          "total_ms": 595.47
+        },
+        {
+          "id": "tier_b_hard_neg_02",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 19.89,
+          "ner_ms": 92.08,
+          "redaction_ms": 2.71,
+          "verification_ms": 564.76,
+          "total_ms": 679.43
+        },
+        {
+          "id": "tier_b_hard_neg_03",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 22.37,
+          "ner_ms": 84.03,
+          "redaction_ms": 2.58,
+          "verification_ms": 495.92,
+          "total_ms": 604.9
+        },
+        {
+          "id": "tier_b_hard_neg_04",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 18.86,
+          "ner_ms": 82.89,
+          "redaction_ms": 3.12,
+          "verification_ms": 638.1,
+          "total_ms": 742.98
+        },
+        {
+          "id": "tier_b_hard_neg_05",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verification_failure",
+          "extraction_ms": 20.77,
+          "ner_ms": 195.55,
+          "redaction_ms": 3.95,
+          "verification_ms": 557.33,
+          "total_ms": 777.61
+        },
+        {
+          "id": "tier_b_hard_neg_06",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 17.38,
+          "ner_ms": 148.63,
+          "redaction_ms": 1.75,
+          "verification_ms": 580.12,
+          "total_ms": 747.88
+        },
+        {
+          "id": "tier_b_hard_neg_07",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 18.39,
+          "ner_ms": 64.88,
+          "redaction_ms": 2.8,
+          "verification_ms": 614.64,
+          "total_ms": 700.7
+        },
+        {
+          "id": "tier_b_hard_neg_08",
+          "category": "hard_negative",
+          "pages": 1,
+          "chunks": 1,
+          "is_scanned": false,
+          "outcome": "verified",
+          "extraction_ms": 17.09,
+          "ner_ms": 65.99,
+          "redaction_ms": 4.6,
+          "verification_ms": 672.98,
+          "total_ms": 760.66
+        }
+      ]
+    }
+  }
+}
