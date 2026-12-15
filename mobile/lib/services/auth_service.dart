@@ -28,6 +28,36 @@ class AuthService {
     return CipheraUser.fromJson(data);
   }
 
+  static Future<List<AuthSessionInfo>> fetchSessions() async {
+    final data = await ApiClient.get('/api/v3/auth/sessions', auth: true);
+    final raw = data['sessions'] as List<dynamic>? ?? const [];
+    return raw.whereType<Map<String, dynamic>>().map(AuthSessionInfo.fromJson).toList();
+  }
+
+  static Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await ApiClient.post(
+      '/api/v3/auth/change-password',
+      {
+        'current_password': currentPassword,
+        'new_password': newPassword,
+      },
+      auth: true,
+    );
+  }
+
+  static Future<OrganisationInfo?> fetchMyOrganisation() async {
+    try {
+      final data = await ApiClient.get('/api/v3/orgs/me', auth: true);
+      return OrganisationInfo.fromJson(data);
+    } on ApiException catch (e) {
+      if (e.statusCode == 404) return null;
+      rethrow;
+    }
+  }
+
   // Guest mode mirrors the web app: no backend account, purely local state.
   static Future<CipheraUser> continueAsGuest() async {
     await TokenStorage.setGuest(true);
@@ -35,6 +65,24 @@ class AuthService {
   }
 
   static Future<void> logout() async {
-    await TokenStorage.clearAll();
+    try {
+      final refreshToken = await TokenStorage.getRefreshToken();
+      final accessToken = await TokenStorage.getAccessToken();
+      if (refreshToken != null && accessToken != null) {
+        await ApiClient.post('/api/v3/auth/logout', {'refresh_token': refreshToken}, auth: true);
+      }
+    } catch (_) {
+      // Always clear local credentials even if server session already expired or offline.
+    } finally {
+      await TokenStorage.clearAll();
+    }
+  }
+
+  static Future<void> logoutAll() async {
+    try {
+      await ApiClient.post('/api/v3/auth/logout-all', {}, auth: true);
+    } finally {
+      await TokenStorage.clearAll();
+    }
   }
 }

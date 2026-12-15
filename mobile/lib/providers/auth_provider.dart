@@ -78,4 +78,24 @@ class AuthProvider extends ChangeNotifier {
     _user = null;
     notifyListeners();
   }
+
+  Future<void> logoutAll() async {
+    await AuthService.logoutAll();
+    _user = null;
+    notifyListeners();
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await AuthService.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+    // Backend invalidates all active sessions on password change.
+    await TokenStorage.clearAll();
+    _user = null;
+    notifyListeners();
+  }
 }
