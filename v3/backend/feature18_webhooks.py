@@ -202,7 +202,7 @@ async def _deliver(
         "X-Ciphera-Signature":  sig,
         "X-Ciphera-Event":      json.loads(payload_json).get("event", ""),
         "X-Ciphera-Delivery":   delivery_id,
-        "User-Agent":           "Ciphera-Webhook/3.5",
+        "User-Agent":           "Ciphera-Webhook/1.0",
     }
 
     start_ms = _now_ms()
@@ -563,7 +563,7 @@ async def test_webhook(
                     "X-Ciphera-Signature": sig,
                     "X-Ciphera-Event":     "webhook.test",
                     "X-Ciphera-Delivery":  delivery_id,
-                    "User-Agent":          "Ciphera-Webhook/3.5",
+                    "User-Agent":          "Ciphera-Webhook/1.0",
                 },
             )
         elapsed = _now_ms() - start_ms

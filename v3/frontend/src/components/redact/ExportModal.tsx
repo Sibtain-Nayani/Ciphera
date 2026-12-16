@@ -284,6 +284,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 </div>
 
                 {/* Footer */}
+                <div className="px-6 py-2.5 bg-[#0b0d12] border-t border-[#1e222b] flex items-center justify-center gap-2 text-[11px] text-gray-400">
+                    <img src="/ciphera-logo.png" alt="Ciphera" className="w-3.5 h-3.5 object-contain" />
+                    <span>Verified by <strong className="text-gray-200 font-semibold">Ciphera</strong> — choose folder &amp; filename on save</span>
+                </div>
                 <div className="flex items-center gap-3 px-6 py-4 bg-[#111]/50 border-t border-[#222]">
                     <button onClick={onCancel} className="flex-1 py-2.5 bg-transparent hover:bg-white/5 border border-transparent hover:border-white/10 text-gray-400 hover:text-gray-200 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer">
                         Cancel

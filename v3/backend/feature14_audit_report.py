@@ -102,7 +102,7 @@ def _build_pdf(
         from reportlab.lib import colors
         from reportlab.platypus import (
             SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-            HRFlowable, KeepTogether,
+            HRFlowable, KeepTogether, Image as RLImage,
         )
         from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_RIGHT
     except ImportError:
@@ -117,23 +117,23 @@ def _build_pdf(
         rightMargin=20*mm, leftMargin=20*mm,
         topMargin=18*mm,   bottomMargin=18*mm,
         title=title,
-        author="Ciphera V3 — Automated Redaction Engine",
+        author="Ciphera - Automated Redaction Engine",
         subject="PII Redaction Audit Report",
         keywords="DPDP, GDPR, PII, redaction, compliance, audit",
     )
 
     W = A4[0] - 40*mm  # usable width
 
-    # ── Colour palette ────────────────────────────────────────────────────────
-    BLACK      = colors.HexColor("#0A0A0A")
-    WHITE      = colors.HexColor("#FFFFFF")
-    ACCENT     = colors.HexColor("#F5C400")
-    MUTED      = colors.HexColor("#6B7280")
-    BORDER     = colors.HexColor("#E5E7EB")
+    # ── Colour palette (matches Ciphera web palette) ──────────────────────────
+    BLACK      = colors.HexColor("#0F172A")
+    WHITE      = colors.HexColor("#F8FAFC")
+    ACCENT     = colors.HexColor("#F97316")
+    MUTED      = colors.HexColor("#475569")
+    BORDER     = colors.HexColor("#E2E8F0")
     DANGER     = colors.HexColor("#B91C1C")
     SUCCESS    = colors.HexColor("#15803D")
-    LIGHT_BG   = colors.HexColor("#F9FAFB")
-    HEADER_BG  = colors.HexColor("#111827")
+    LIGHT_BG   = colors.HexColor("#F8FAFC")
+    HEADER_BG  = colors.HexColor("#131A26")
 
     # ── Styles ────────────────────────────────────────────────────────────────
     base = getSampleStyleSheet()
@@ -153,22 +153,44 @@ def _build_pdf(
         "danger":  style("dan", fontSize=8,  textColor=DANGER,  fontName="Helvetica-Bold"),
         "success": style("suc", fontSize=8,  textColor=SUCCESS, fontName="Helvetica-Bold"),
         "right":   style("rt",  fontSize=8,  textColor=MUTED,   fontName="Courier",        alignment=TA_RIGHT),
-        "center":  style("ctr", fontSize=9,  textColor=WHITE,   fontName="Helvetica",      alignment=TA_CENTER),
+        "center":  style("ctr", fontSize=8.5, textColor=WHITE,   fontName="Helvetica-Bold", alignment=TA_CENTER, leading=14, letterSpacing=0.6),
+        "brand":   style("brd", fontSize=9,   textColor=ACCENT,  fontName="Helvetica-Bold", spaceAfter=2, leading=12, letterSpacing=1.2),
     }
 
     story = []
 
     # ── PAGE 1: Cover block ───────────────────────────────────────────────────
-    # Dark header bar
-    cover_data = [[Paragraph(title, S["h1"])]]
-    cover_table = Table(cover_data, colWidths=[W])
-    cover_table.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,-1), HEADER_BG),
-        ("LEFTPADDING",  (0,0), (-1,-1), 14),
-        ("RIGHTPADDING", (0,0), (-1,-1), 14),
-        ("TOPPADDING",   (0,0), (-1,-1), 16),
-        ("BOTTOMPADDING",(0,0), (-1,-1), 16),
-    ]))
+    import os
+    logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "ciphera-logo.png")
+    title_block = [
+        Paragraph("CIPHERA  |  COMPLIANCE AUDIT REPORT", S["brand"]),
+        Paragraph(title, S["h1"]),
+    ]
+    if os.path.exists(logo_path):
+        logo_img = RLImage(logo_path, width=12*mm, height=12*mm)
+        cover_data = [[logo_img, title_block]]
+        cover_table = Table(cover_data, colWidths=[16*mm, W - 16*mm])
+        cover_table.setStyle(TableStyle([
+            ("BACKGROUND",   (0,0), (-1,-1), HEADER_BG),
+            ("VALIGN",       (0,0), (-1,-1), "MIDDLE"),
+            ("LEFTPADDING",  (0,0), (0,0), 12),
+            ("LEFTPADDING",  (1,0), (1,0), 6),
+            ("RIGHTPADDING", (0,0), (-1,-1), 14),
+            ("TOPPADDING",   (0,0), (-1,-1), 14),
+            ("BOTTOMPADDING",(0,0), (-1,-1), 14),
+            ("LINEBELOW",    (0,0), (-1,-1), 2, ACCENT),
+        ]))
+    else:
+        cover_data = [[title_block]]
+        cover_table = Table(cover_data, colWidths=[W])
+        cover_table.setStyle(TableStyle([
+            ("BACKGROUND",   (0,0), (-1,-1), HEADER_BG),
+            ("LEFTPADDING",  (0,0), (-1,-1), 14),
+            ("RIGHTPADDING", (0,0), (-1,-1), 14),
+            ("TOPPADDING",   (0,0), (-1,-1), 16),
+            ("BOTTOMPADDING",(0,0), (-1,-1), 16),
+            ("LINEBELOW",    (0,0), (-1,-1), 2, ACCENT),
+        ]))
     story.append(cover_table)
     story.append(Spacer(1, 6*mm))
 
@@ -352,7 +374,7 @@ def _build_pdf(
 
     # ── Footer watermark ──────────────────────────────────────────────────────
     footer_data = [[
-        Paragraph("CIPHERA V3 · AUTOMATED PII REDACTION ENGINE · CONFIDENTIAL", S["center"]),
+        Paragraph("CIPHERA  |  CONTEXT-AWARE PII REDACTION  |  CONFIDENTIAL", S["center"]),
     ]]
     ft = Table(footer_data, colWidths=[W])
     ft.setStyle(TableStyle([

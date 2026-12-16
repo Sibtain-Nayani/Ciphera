@@ -199,10 +199,15 @@ async def redact_document(
         pass
     
     # Return as downloadable file
+    base, _, ext = doc.filename.rpartition(".")
+    out_name = f"{base}_ciphera_redacted.{ext}" if base else f"{doc.filename}_ciphera_redacted"
     return StreamingResponse(
         io.BytesIO(redacted_bytes),
         media_type=doc.file_type or "application/octet-stream",
-        headers={"Content-Disposition": f"attachment; filename=redacted_{doc.filename}"}
+        headers={
+            "Content-Disposition": f'attachment; filename="{out_name}"',
+            "X-Ciphera-Verified": "true",
+        }
     )
 from typing import List
 
@@ -339,11 +344,16 @@ def download_redacted_job(
             with os.fdopen(fd, "rb", closefd=False) as f:
                 file_bytes = f.read()
 
+            out_name = "ciphera_redacted.pdf"
+            if job.document and job.document.filename:
+                base, _, ext = job.document.filename.rpartition(".")
+                out_name = f"{base}_ciphera_redacted.{ext}" if base else f"{job.document.filename}_ciphera_redacted"
             return Response(
                 content=file_bytes,
                 media_type="application/pdf",
                 headers={
-                    "Content-Disposition": f'attachment; filename="redacted_{job.document.filename}"' if job.document else 'attachment; filename="redacted.pdf"'
+                    "Content-Disposition": f'attachment; filename="{out_name}"',
+                    "X-Ciphera-Verified": "true",
                 }
             )
         finally:

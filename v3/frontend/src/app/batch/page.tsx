@@ -10,6 +10,7 @@ import { useUiStore } from '@/store/uiStore';
 import { redactionEngine } from '@/lib/redactionEngine';
 import { extractTextFromFile } from '@/lib/fileFormat';
 import { V3ApiClient, RedactionEntity } from '@/lib/v3ApiClient';
+import { saveFileWithDialog, buildBrandedFilename } from '@/lib/saveFile';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import jsPDF from 'jspdf';
 import JSZip from 'jszip';
@@ -73,13 +74,13 @@ const PreviewModal: React.FC<{ job: BatchJob; onClose: () => void }> = ({ job, o
     </div>
 );
 
-// ── File download helpers (unchanged) ─────────────────────────────────────────
-function triggerDownload(blob: Blob, filename: string) {
-    const url = URL.createObjectURL(blob);
-    const a   = document.createElement('a');
-    a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click();
-    document.body.removeChild(a); URL.revokeObjectURL(url);
+// ── File download helpers ─────────────────────────────────────────────────────
+async function triggerDownload(blob: Blob, filename: string) {
+    const res = await saveFileWithDialog(blob, filename);
+    if (res === 'cancelled') {
+        useUiStore.getState().addToast('Save cancelled.', 'info');
+    }
+    return res;
 }
 
 async function buildBlob(text: string, format: ExportFormat): Promise<{ blob: Blob; ext: string }> {
@@ -322,13 +323,13 @@ export default function BatchPage() {
     // ── Download one ──────────────────────────────────────────────────────────
     const downloadOne = async (job: BatchJob) => {
         if (job.resultBlob) {
-            triggerDownload(job.resultBlob, `redacted_${job.file.name}`);
+            await triggerDownload(job.resultBlob, buildBrandedFilename(job.file.name));
             return;
         }
         if (!job.result) return;
         const base        = job.file.name.replace(/\.[^.]+$/, '');
         const { blob, ext } = await buildBlob(job.result, globalFormat);
-        triggerDownload(blob, `${base}_Secure.${ext}`);
+        await triggerDownload(blob, `${base}_ciphera_redacted.${ext}`);
     };
 
     // ── Download all as ZIP ───────────────────────────────────────────────────
@@ -338,22 +339,46 @@ export default function BatchPage() {
 
         useUiStore.getState().addToast('Building ZIP…', 'info');
         const zip = new JSZip();
+        const manifestEntries: Array<{ file: string; output_file: string; entities_redacted: number; elapsed_ms?: number }> = [];
 
         await Promise.all(completed.map(async job => {
             if (job.resultBlob) {
+                const outName = buildBrandedFilename(job.file.name);
                 const arrayBuf = await job.resultBlob.arrayBuffer();
-                zip.file(`redacted_${job.file.name}`, arrayBuf);
+                zip.file(outName, arrayBuf);
+                manifestEntries.push({
+                    file: job.file.name,
+                    output_file: outName,
+                    entities_redacted: job.entities,
+                    elapsed_ms: job.elapsedMs,
+                });
                 return;
             }
             const base        = job.file.name.replace(/\.[^.]+$/, '');
             const { blob, ext } = await buildBlob(job.result!, globalFormat);
+            const outName     = `${base}_ciphera_redacted.${ext}`;
             const arrayBuf    = await blob.arrayBuffer();
-            zip.file(`${base}_Secure.${ext}`, arrayBuf);
+            zip.file(outName, arrayBuf);
+            manifestEntries.push({
+                file: job.file.name,
+                output_file: outName,
+                entities_redacted: job.entities,
+                elapsed_ms: job.elapsedMs,
+            });
         }));
 
+        zip.file('ciphera_verification_manifest.json', JSON.stringify({
+            secured_by: 'Ciphera',
+            generated_at: new Date().toISOString(),
+            total_files: manifestEntries.length,
+            files: manifestEntries,
+        }, null, 2));
+
         const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-        triggerDownload(zipBlob, `ciphera-batch-${Date.now()}.zip`);
-        useUiStore.getState().addToast(`${completed.length} files zipped and downloaded.`, 'success');
+        const saveRes = await triggerDownload(zipBlob, `ciphera_batch_${Date.now()}.zip`);
+        if (saveRes !== 'cancelled') {
+            useUiStore.getState().addToast(`${completed.length} files zipped and saved.`, 'success');
+        }
     };
 
     const onDrop = (e: React.DragEvent) => {

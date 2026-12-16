@@ -69,8 +69,8 @@ class SecureRedactionEngine:
         for page in doc:
             page.apply_redactions()
             
-        # Security Sanitization: Scrub document metadata & embedded attachment streams
-        doc.set_metadata({})
+        # Security Sanitization: Scrub source metadata & embedded attachment streams, keeping only clean tool identifier
+        doc.set_metadata({"producer": "Ciphera", "creator": "Ciphera"})
         try:
             if hasattr(doc, "embfile_count") and doc.embfile_count() > 0:
                 for name in list(doc.embfile_names()):

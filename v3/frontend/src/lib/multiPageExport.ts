@@ -241,13 +241,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     });
 }
 
-function triggerDownload(blob: Blob, filename: string) {
-    const url = URL.createObjectURL(blob);
-    const a   = document.createElement('a');
-    a.href    = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+async function triggerDownload(blob: Blob, filename: string) {
+    const { saveFileWithDialog, buildBrandedFilename } = await import('@/lib/saveFile');
+    await saveFileWithDialog(blob, buildBrandedFilename(filename));
 }

@@ -3,6 +3,7 @@ import { Document, Packer, Paragraph, TextRun } from 'docx';
 import jsPDF from 'jspdf';
 import { DocumentState } from '@/store/documentStore';
 import { RedactionShape } from '@/store/canvasStore';
+import { saveFileWithDialog, buildBrandedFilename } from '@/lib/saveFile';
 
 export type FileExtractionResult = {
     text: string;
@@ -31,7 +32,7 @@ export async function exportVisualCanvas(
     const baseName  = originalFileName.includes('.')
         ? originalFileName.slice(0, originalFileName.lastIndexOf('.'))
         : originalFileName;
-    const finalName = `${baseName}_Secure.${targetFormat}`;
+    const finalName = buildBrandedFilename(originalFileName, targetFormat);
 
     if (targetFormat === 'pdf') {
         const img = new Image();
@@ -49,22 +50,17 @@ export async function exportVisualCanvas(
         });
 
         pdf.setDocumentProperties({
-            title: 'Redacted Document', subject: 'Sanitized by Ciphera V3',
+            title: 'Redacted Document', subject: 'Sanitized by Ciphera',
             author: '', keywords: '', creator: 'Ciphera',
         });
 
         pdf.addImage(dataUrl, 'PNG', 0, 0, img.width, img.height);
-        pdf.save(finalName);
+        await saveFileWithDialog(pdf.output('blob'), finalName);
         return;
     }
 
-    // PNG / JPG — direct download of the data URL
-    const a    = document.createElement('a');
-    a.href     = dataUrl;
-    a.download = finalName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const blob = await (await fetch(dataUrl)).blob();
+    await saveFileWithDialog(blob, finalName);
 }
 
 export async function extractTextFromFile(file: File): Promise<FileExtractionResult> {
@@ -101,7 +97,7 @@ export async function exportRedactedText(
     const baseName  = originalFileName.includes('.')
         ? originalFileName.slice(0, originalFileName.lastIndexOf('.'))
         : originalFileName;
-    const finalName = `${baseName}_Secure.${targetFormat}`;
+    const finalName = buildBrandedFilename(originalFileName, targetFormat);
 
     if (targetFormat === 'docx') {
         const doc = new Document({
@@ -113,33 +109,22 @@ export async function exportRedactedText(
             }],
         });
         const blob = await Packer.toBlob(doc);
-        triggerDownload(blob, finalName);
+        await saveFileWithDialog(blob, finalName);
         return;
     }
 
     if (targetFormat === 'pdf') {
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'letter' });
         pdf.setDocumentProperties({
-            title: 'Redacted Document', subject: 'Sanitized by Ciphera V3',
+            title: 'Redacted Document', subject: 'Sanitized by Ciphera',
             author: '', keywords: '', creator: 'Ciphera',
         });
         const lines = pdf.splitTextToSize(redactedText, 532);
         pdf.text(lines, 40, 40);
-        pdf.save(finalName);
+        await saveFileWithDialog(pdf.output('blob'), finalName);
         return;
     }
 
     const blob = new Blob([redactedText], { type: 'text/plain' });
-    triggerDownload(blob, finalName);
-}
-
-function triggerDownload(blob: Blob, filename: string) {
-    const url = URL.createObjectURL(blob);
-    const a   = document.createElement('a');
-    a.href    = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    await saveFileWithDialog(blob, finalName);
 }

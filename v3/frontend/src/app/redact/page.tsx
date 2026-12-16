@@ -153,6 +153,7 @@ export default function WorkspacePage() {
     const { ocrResult, shapes } = useCanvasStore();
     const { addAuditLog, incrementMetrics } = useSessionStore();
     const { addCustomRule, toggleCustomRule, removeCustomRule } = useDocumentStore();
+    const [pendingSave, setPendingSave] = useState<{ blob: Blob; filename: string } | null>(null);
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
@@ -652,7 +653,7 @@ export default function WorkspacePage() {
             // 3. Poll for completion
             let isComplete = false;
             let status = 'QUEUED';
-            setExportProgress({ current: 15, total: 100, status: 'Queued on secure worker...' });
+            setExportProgress({ current: 15, total: 100, status: 'Preparing document...' });
             
             let pollCount = 0;
             while (!isComplete) {
@@ -665,7 +666,7 @@ export default function WorkspacePage() {
                 status = (jobStatus.status || '').toUpperCase();
                 if (status === 'COMPLETED') {
                     isComplete = true;
-                    setExportProgress({ current: 100, total: 100, status: 'Zero-Trust Verification Passed! Downloading...' });
+                    setExportProgress({ current: 100, total: 100, status: 'Verification passed' });
                 } else if (status === 'REVIEW_REQUIRED') {
                     const reason = jobStatus.error_message || 'This document requires human review before export.';
                     setReviewRequired(reason);
@@ -675,17 +676,16 @@ export default function WorkspacePage() {
                     throw new Error(jobStatus.error_message || "Redaction & verification failed");
                 } else {
                     const stageMsg = pollCount === 1 
-                        ? 'Applying native coordinate redactions...' 
-                        : pollCount === 2 
-                        ? 'Verifying L1 Geometry & L2 Visual OCR text purge...' 
-                        : 'Verifying L3 Defragmented Regex & Entropy...';
+                        ? 'Applying permanent redactions...' 
+                        : 'Running security verification...';
                     setExportProgress({ current: Math.min(30 + pollCount * 20, 90), total: 100, status: stageMsg });
                 }
             }
 
-            // 4. Download
-            await V3ApiClient.downloadRedacted(job_id, fileName);
-            useUiStore.getState().addToast('Zero-Trust Verified document downloaded successfully.', 'success');
+            // 4. Fetch verified file and open Save As prompt with fresh user gesture
+            const blob = await V3ApiClient.fetchRedactedBlob(job_id);
+            const { buildBrandedFilename } = await import('@/lib/saveFile');
+            setPendingSave({ blob, filename: buildBrandedFilename(fileName) });
             
             // Log audit
             const logEntry = { id: 'RUN-' + Math.floor(Math.random() * 10000), name: fileName, size: 'Unknown', date: new Date().toLocaleString(), status: 'Completed', entitiesDiscovered: 0, rulesApplied: [] };
@@ -1285,20 +1285,112 @@ For queries: vikram.singh@company.in | +91 8800991234`,
 
             <ExportModal isOpen={showExportModal} totalPages={pdfPages.length || 1} currentPage={currentPage} onConfirm={handleModalConfirm} onCancel={() => { if (!isExporting) setShowExportModal(false); }} isExporting={isExporting} />
             <EntityReviewModal isOpen={showReviewModal} tokens={tokens} onConfirm={handleReviewConfirm} onCancel={() => setShowReviewModal(false)} />
-            {isExporting && exportProgress && (
-                <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 backdrop-blur-sm pointer-events-none">
-                    <div className="bg-[#192233] border border-[rgba(248,250,252,0.12)] rounded-2xl px-8 py-6 flex flex-col items-center gap-4 min-w-[280px]">
-                        <div className="w-10 h-10 border-4 border-[#F8FAFC]/20 border-t-[#F8FAFC] rounded-full animate-spin" />
-                        <div className="text-center">
-                            <p className="text-sm font-semibold text-white">{exportProgress.status}</p>
-                            {exportProgress.total === 100 ? <p className="text-[11px] text-gray-500 mt-1 font-mono">{exportProgress.current}%</p> : <p className="text-[11px] text-gray-500 mt-1 font-mono">{exportProgress.current} / {exportProgress.total} pages</p>}
+            {pendingSave && (
+                <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-4">
+                    <div className="bg-[#192233] border border-[rgba(248,250,252,0.16)] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+                        <div className="flex items-center gap-3">
+                            <img src="/ciphera-logo.png" alt="Ciphera" className="w-8 h-8 object-contain" />
+                            <div>
+                                <h3 className="text-sm font-semibold text-[#F8FAFC]">Verified by Ciphera</h3>
+                                <p className="text-xs text-[rgba(248,250,252,0.6)]">Choose where to save and rename your redacted file.</p>
+                            </div>
                         </div>
-                        <div className="w-full h-1.5 bg-[rgba(248,250,252,0.12)] rounded-full overflow-hidden">
-                            <div className="h-full bg-[#F8FAFC] rounded-full transition-all duration-300" style={{ width: `${(exportProgress.current / exportProgress.total) * 100}%` }} />
+                        <div>
+                            <label className="block text-[11px] font-medium text-[rgba(248,250,252,0.55)] mb-1.5">Filename</label>
+                            <input
+                                type="text"
+                                value={pendingSave.filename}
+                                onChange={(e) => setPendingSave({ ...pendingSave, filename: e.target.value })}
+                                className="w-full text-xs font-mono text-[#F8FAFC] bg-[#131A26] border border-[rgba(248,250,252,0.16)] focus:border-[#F8FAFC] rounded-xl px-3 py-2.5 outline-none"
+                            />
+                        </div>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setPendingSave(null)}
+                                className="flex-1 py-2.5 rounded-xl text-xs font-medium text-[rgba(248,250,252,0.7)] bg-transparent border border-[rgba(248,250,252,0.14)] hover:border-[rgba(248,250,252,0.35)] cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={async () => {
+                                    const target = pendingSave;
+                                    if (!target) return;
+                                    const { saveFileWithDialog } = await import('@/lib/saveFile');
+                                    const res = await saveFileWithDialog(target.blob, target.filename.trim() || 'ciphera_redacted.pdf');
+                                    if (res === 'saved' || res === 'fallback') {
+                                        setPendingSave(null);
+                                        useUiStore.getState().addToast('Verified document saved.', 'success');
+                                    } else if (res === 'cancelled') {
+                                        useUiStore.getState().addToast('Save cancelled.', 'info');
+                                    }
+                                }}
+                                className="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-[#F8FAFC] text-[#131A26] hover:bg-white/90 border-none cursor-pointer"
+                            >
+                                Save File As...
+                            </button>
                         </div>
                     </div>
                 </div>
             )}
+            {isExporting && exportProgress && (() => {
+                const pct = Math.min(100, Math.max(0, Math.round((exportProgress.current / exportProgress.total) * 100)));
+                const pixels = [
+                    { top: '8px',  left: '-14px', size: 7,  delay: '0s',    color: '#fb923c', threshold: 10 },
+                    { top: '18px', left: '-26px', size: 5,  delay: '0.2s',  color: '#f97316', threshold: 15 },
+                    { top: '2px',  left: '-4px',  size: 6,  delay: '0.4s',  color: '#fbbf24', threshold: 20 },
+                    { top: '28px', left: '-18px', size: 8,  delay: '0.15s', color: '#f97316', threshold: 30 },
+                    { top: '14px', left: '-36px', size: 4,  delay: '0.55s', color: '#F8FAFC', threshold: 45 },
+                    { top: '38px', left: '-28px', size: 6,  delay: '0.35s', color: '#fb923c', threshold: 55 },
+                    { top: '-2px', left: '-20px', size: 5,  delay: '0.65s', color: '#f97316', threshold: 65 },
+                    { top: '24px', left: '-42px', size: 5,  delay: '0.5s',  color: '#fbbf24', threshold: 75 },
+                    { top: '44px', left: '-16px', size: 4,  delay: '0.75s', color: '#F8FAFC', threshold: 85 },
+                ];
+                return (
+                    <div className="fixed inset-0 z-[105] flex flex-col items-center justify-center bg-[#080c14]/80 pointer-events-none select-none">
+                        <style>{`
+                            @keyframes cipheraTopBottomFade {
+                                0%   { clip-path: inset(0 0 100% 0); opacity: 0.35; }
+                                50%  { clip-path: inset(0 0 0% 0);   opacity: 1; }
+                                100% { clip-path: inset(0 0 0% 0);   opacity: 0.85; }
+                            }
+                            @keyframes cipheraPixelDrift {
+                                0%   { transform: translate(0px, 0px) scale(0.7); opacity: 0.35; }
+                                50%  { transform: translate(-14px, -10px) scale(1.25); opacity: 1; }
+                                100% { transform: translate(-24px, -18px) scale(0.5); opacity: 0; }
+                            }
+                        `}</style>
+                        <div className="relative w-28 h-28 flex items-center justify-center">
+                            {pixels.map((px, idx) => (
+                                <span
+                                    key={idx}
+                                    style={{
+                                        position: 'absolute',
+                                        top: px.top,
+                                        left: px.left,
+                                        width: `${px.size}px`,
+                                        height: `${px.size}px`,
+                                        borderRadius: '2px',
+                                        background: px.color,
+                                        boxShadow: `0 0 10px ${px.color}`,
+                                        opacity: pct >= px.threshold ? 1 : 0.2,
+                                        animation: `cipheraPixelDrift 1.6s ease-out ${px.delay} infinite`,
+                                    }}
+                                />
+                            ))}
+                            <img
+                                src="/ciphera-logo.png"
+                                alt="Ciphera"
+                                className="w-24 h-24 object-contain"
+                                style={{ animation: 'cipheraTopBottomFade 1.8s ease-in-out infinite' }}
+                            />
+                        </div>
+                        <div className="mt-6 text-center space-y-1.5">
+                            <p className="text-sm font-semibold text-[#F8FAFC] tracking-wide">{exportProgress.status}</p>
+                            <p className="text-xs font-mono text-[#fb923c]">{pct}%</p>
+                        </div>
+                    </div>
+                );
+            })()}
             <style>{`
                 @keyframes slideDown { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
             `}</style>

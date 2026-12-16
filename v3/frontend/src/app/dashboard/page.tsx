@@ -277,13 +277,11 @@ export default function DashboardPage() {
                 return;
             }
             const blob = await response.blob();
-            const url  = URL.createObjectURL(blob);
-            const a    = document.createElement('a');
-            a.href     = url;
-            a.download = `Signed_Audit_Report_${new Date().toISOString().split('T')[0]}.pdf`;
-            document.body.appendChild(a); a.click();
-            document.body.removeChild(a); URL.revokeObjectURL(url);
-            useUiStore.getState().addToast("Signed report downloaded.", "success");
+            const { saveFileWithDialog } = await import('@/lib/saveFile');
+            const saveRes = await saveFileWithDialog(blob, `ciphera_audit_report_${new Date().toISOString().split('T')[0]}.pdf`);
+            if (saveRes !== 'cancelled') {
+                useUiStore.getState().addToast("Signed audit report saved.", "success");
+            }
         } catch { useUiStore.getState().addToast("Failed to download report.", "error"); }
         finally { setIsDownloading(false); }
     };

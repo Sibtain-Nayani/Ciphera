@@ -279,6 +279,10 @@ class VerificationEngine:
                 ent.bbox.y1 + search_delta_h
             )
             local_text = page.get_text("text", clip=local_rect) or ''
+            if (ent.action or "blackout").lower() in ("replace", "mask"):
+                from app.services.redaction_engine import SecureRedactionEngine
+                expected_label = SecureRedactionEngine._format_replacement(ent)
+                local_text = local_text.replace(expected_label, "", 1)
             clean_local = re.sub(r'\s+', '', local_text)
 
             for suffix in suffixes:

@@ -27,8 +27,18 @@ class GeometryVerifier:
             if residual_text:
                 clean_residual = re.sub(r'[^a-zA-Z0-9]', '', residual_text)
                 if len(clean_residual) >= 1:
-                    leaks.append(f"Geometry Leak (Page {page_num}): Expected wiped region contains unredacted text")
-                    continue
+                    action = (ent.action or "blackout").lower()
+                    if action in ("replace", "mask"):
+                        from app.services.redaction_engine import SecureRedactionEngine
+                        expected_label = SecureRedactionEngine._format_replacement(ent)
+                        clean_expected = re.sub(r'[^a-zA-Z0-9]', '', expected_label)
+                        clean_orig = re.sub(r'[^a-zA-Z0-9]', '', ent.text or '')
+                        if clean_residual != clean_expected or (clean_orig and clean_orig in clean_residual and clean_orig != clean_expected):
+                            leaks.append(f"Geometry Leak (Page {page_num}): Expected wiped region contains unredacted text")
+                            continue
+                    else:
+                        leaks.append(f"Geometry Leak (Page {page_num}): Expected wiped region contains unredacted text")
+                        continue
             
             # Clean entity string for envelope & boundary checks
             clean_text = re.sub(r'\s+', '', ent.text or '')

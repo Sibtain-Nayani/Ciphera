@@ -166,7 +166,7 @@ export class V3ApiClient {
     /**
      * Download redacted file.
      */
-    static async downloadRedacted(jobId: string, fileName: string): Promise<void> {
+    static async fetchRedactedBlob(jobId: string): Promise<Blob> {
         const { getAccessToken, refreshTokens } = await import('@/lib/auth');
         let token = getAccessToken();
         let headers: Record<string, string> = { ...(token ? { Authorization: `Bearer ${token}` } : {}) };
@@ -182,16 +182,18 @@ export class V3ApiClient {
             }
         }
         if (!res.ok) throw new Error("Failed to download redacted file");
-        
-        const blob = await res.blob();
-        const objUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = objUrl;
-        a.download = `redacted_${fileName}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(objUrl);
+        return res.blob();
+    }
+
+    /**
+     * Download redacted file via native Save As dialog when supported.
+     */
+    static async downloadRedacted(jobId: string, fileName: string): Promise<{ result: import('@/lib/saveFile').SaveFileResult; blob: Blob; filename: string }> {
+        const blob = await this.fetchRedactedBlob(jobId);
+        const { saveFileWithDialog, buildBrandedFilename } = await import('@/lib/saveFile');
+        const suggestedName = buildBrandedFilename(fileName);
+        const result = await saveFileWithDialog(blob, suggestedName);
+        return { result, blob, filename: suggestedName };
     }
 
     /**
