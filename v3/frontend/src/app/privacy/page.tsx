@@ -169,7 +169,7 @@ export default function PrivacyPolicyPage() {
                     <Logo className="w-7 h-7" />
                     <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#F8FAFC" }}>Ciphera</span>
                 </Link>
-                <Link href="/register" style={{ background: "#F8FAFC", color: "#131A26", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, padding: "8px 18px", textDecoration: "none", borderRadius: "9999px", transition: "all 0.15s" }}
+                <Link href="/register" style={{ background: "#F8FAFC", color: "#131A26", fontFamily: 'var(--font-geist-mono), monospace', fontSize: "10px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, padding: "8px 18px", textDecoration: "none", borderRadius: "9999px", transition: "all 0.15s" }}
                     onMouseEnter={e => e.currentTarget.style.background = "#E2E8F0"}
                     onMouseLeave={e => e.currentTarget.style.background = "#F8FAFC"}>
                     Get Started →
@@ -222,7 +222,7 @@ export default function PrivacyPolicyPage() {
 
                 {/* Footer note */}
                 <div style={{ marginTop: "32px", padding: "20px 24px", borderRadius: "14px", border: "1px solid rgba(248,250,252,0.08)", background: "#1E293D" }}>
-                    <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.3)", marginBottom: "8px" }}>Governing Law</div>
+                    <div style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "8px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.3)", marginBottom: "8px" }}>Governing Law</div>
                     <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: "13px", color: "rgba(248,250,252,0.45)", lineHeight: 1.7, margin: 0 }}>
                         This Privacy Policy is governed by the laws of India, including the Digital Personal Data Protection Act 2023 and the Information Technology Act 2000. Any disputes arising from this policy shall be subject to the exclusive jurisdiction of the courts of Mumbai, Maharashtra.
                     </p>
@@ -230,7 +230,7 @@ export default function PrivacyPolicyPage() {
 
                 {/* Back to home */}
                 <div style={{ marginTop: "32px", display: "flex", justifyContent: "center" }}>
-                    <Link href="/" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
+                    <Link href="/" style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
                         onMouseEnter={e => e.currentTarget.style.color = "#F8FAFC"}
                         onMouseLeave={e => e.currentTarget.style.color = "rgba(248,250,252,0.35)"}>
                         ← Back to Ciphera

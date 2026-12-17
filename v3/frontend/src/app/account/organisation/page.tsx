@@ -11,7 +11,7 @@ import { useUiStore } from "@/store/uiStore";
 function TabBar() {
     const pathname = usePathname();
     return (
-        <div style={{ display: "inline-flex", gap: "6px", background: "#1E293D", border: "1px solid rgba(248,250,252,0.08)", borderRadius: "9999px", padding: "5px", marginBottom: "32px" }}>
+        <div style={{ display: "inline-flex", gap: "6px", background: "#131A26", border: "1px solid rgba(248,250,252,0.1)", borderRadius: "9999px", padding: "5px", marginBottom: "24px" }}>
             {[
                 { label: "Profile",      href: "/account" },
                 { label: "Organisation", href: "/account/organisation" },
@@ -19,7 +19,7 @@ function TabBar() {
             ].map(tab => {
                 const active = pathname === tab.href;
                 return (
-                    <Link key={tab.href} href={tab.href} style={{ fontSize: "12px", fontWeight: 600, borderRadius: "9999px", color: active ? "#131A26" : "rgba(248,250,252,0.65)", textDecoration: "none", padding: "8px 18px", background: active ? "#F8FAFC" : "transparent", transition: "all 0.15s" }}>
+                    <Link key={tab.href} href={tab.href} style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "12px", fontWeight: 600, borderRadius: "9999px", color: active ? "#131A26" : "rgba(248,250,252,0.65)", textDecoration: "none", padding: "8px 18px", background: active ? "#F8FAFC" : "transparent", transition: "all 0.15s" }}>
                         {tab.label}
                     </Link>
                 );
@@ -30,11 +30,11 @@ function TabBar() {
 
 const INPUT: React.CSSProperties = {
     background: "#131A26", border: "1px solid rgba(248,250,252,0.12)", borderRadius: "12px",
-    padding: "9px 12px", fontSize: "12px", color: "#F8FAFC", outline: "none",
+    padding: "10px 14px", fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", color: "#F8FAFC", outline: "none",
     transition: "border-color 0.15s",
 };
 
-const ROLE_COLORS: Record<string, string> = { org_admin: "#F8FAFC", operator: "#60A5FA", viewer: "#94A3B8" };
+const ROLE_COLORS: Record<string, string> = { org_admin: "#fb923c", operator: "#F8FAFC", viewer: "rgba(248,250,252,0.65)" };
 const ROLE_ICONS: Record<string, React.ReactNode> = {
     org_admin: <Crown style={{ width: 10, height: 10 }} />,
     operator:  <Shield style={{ width: 10, height: 10 }} />,
@@ -135,7 +135,7 @@ export default function OrganisationPage() {
     return (
         <div style={{ maxWidth: "820px", margin: "0 auto", padding: "40px 32px" }}>
             {/* Header */}
-            <header style={{ paddingBottom: "24px", borderBottom: "1px solid rgba(248,250,252,0.08)", marginBottom: "28px" }}>
+            <header style={{ paddingBottom: "20px", marginBottom: "8px" }}>
                 <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(32px,4vw,48px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#F8FAFC", margin: 0, lineHeight: 1 }}>Organisation</h1>
             </header>
 
@@ -143,62 +143,61 @@ export default function OrganisationPage() {
 
             {/* ── No org state ─────────────────────────────────────────────── */}
             {!org ? (
-                <div style={{ border: "1px solid rgba(248,250,252,0.08)", borderRadius: "16px", padding: "48px", textAlign: "center", background: "#1E293D" }}>
-                    <Building2 style={{ width: 28, height: 28, color: "rgba(248,250,252,0.2)", margin: "0 auto 14px" }} />
-                    <h2 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "22px", textTransform: "uppercase", letterSpacing: "0.04em", color: "#F8FAFC", margin: "0 0 8px" }}>No Organisation Yet</h2>
-                    <p style={{ fontFamily: '"Barlow", sans-serif', fontSize: "13px", color: "rgba(248,250,252,0.5)", margin: "0 0 24px", lineHeight: 1.6 }}>Create an org to manage team members and API key quotas.</p>
+                <div style={{ padding: "48px 0", borderTop: "1px solid rgba(248,250,252,0.08)", textAlign: "center" }}>
+                    <Building2 style={{ width: 28, height: 28, color: "#fb923c", margin: "0 auto 14px" }} />
+                    <h2 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "24px", textTransform: "uppercase", letterSpacing: "0.02em", color: "#F8FAFC", margin: "0 0 8px" }}>No Organisation Yet</h2>
+                    <p style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "14px", color: "rgba(248,250,252,0.65)", margin: "0 0 24px", lineHeight: 1.6 }}>Create an org to manage team members and API key quotas.</p>
                     {!createMode ? (
                         <button onClick={() => setCreateMode(true)}
-                            style={{ background: "#F8FAFC", color: "#131A26", border: "none", borderRadius: "9999px", padding: "10px 24px", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
+                            style={{ background: "#F8FAFC", color: "#131A26", border: "none", borderRadius: "9999px", padding: "11px 24px", fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", fontWeight: 700, cursor: "pointer" }}>
                             Create Organisation →
                         </button>
                     ) : (
                         <form onSubmit={createOrg} style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
-                            {createErr && <div style={{ width: "100%", fontSize: "11px", color: "#fca5a5" }}>{createErr}</div>}
+                            {createErr && <div style={{ width: "100%", fontSize: "12px", color: "#fca5a5" }}>{createErr}</div>}
                             <input required value={orgName} onChange={e => setOrgName(e.target.value)} placeholder="Organisation name"
                                 style={{ ...INPUT, width: "240px" }}
-                                onFocus={e => e.currentTarget.style.borderColor = "rgba(248,250,252,0.5)"}
+                                onFocus={e => e.currentTarget.style.borderColor = "#fb923c"}
                                 onBlur={e  => e.currentTarget.style.borderColor = "rgba(248,250,252,0.12)"} />
                             <button type="submit" disabled={busy}
-                                style={{ background: "#F8FAFC", color: "#131A26", border: "none", borderRadius: "9999px", padding: "9px 20px", fontSize: "12px", fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
-                                {busy && <Loader2 style={{ width: 11, height: 11, animation: "spin 1s linear infinite" }} />} Create
+                                style={{ background: "#F8FAFC", color: "#131A26", border: "none", borderRadius: "9999px", padding: "10px 22px", fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "12px", fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+                                {busy && <Loader2 style={{ width: 12, height: 12, animation: "spin 1s linear infinite" }} />} Create
                             </button>
                             <button type="button" onClick={() => setCreateMode(false)}
-                                style={{ background: "transparent", border: "1px solid rgba(248,250,252,0.14)", borderRadius: "9999px", color: "rgba(248,250,252,0.65)", padding: "9px 16px", fontSize: "12px", cursor: "pointer" }}>Cancel</button>
+                                style={{ background: "transparent", border: "1px solid rgba(248,250,252,0.14)", borderRadius: "9999px", color: "rgba(248,250,252,0.7)", padding: "10px 18px", fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "12px", cursor: "pointer" }}>Cancel</button>
                         </form>
                     )}
                 </div>
             ) : (
                 <>
-                    {/* ── Org header card ───────────────────────────────────── */}
-                    <div style={{ border: "1px solid rgba(248,250,252,0.08)", borderRadius: "16px", padding: "20px", marginBottom: "16px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "16px", background: "#1E293D", position: "relative", overflow: "hidden" }}>
-                        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #F8FAFC, transparent)", opacity: 0.3 }} />
+                    {/* ── Org summary row ───────────────────────────────────── */}
+                    <div style={{ padding: "24px 0", borderTop: "1px solid rgba(248,250,252,0.08)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "20px" }}>
                         <div>
-                            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "5px" }}>
-                                <Building2 style={{ width: 13, height: 13, color: "#F8FAFC" }} />
-                                <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "20px", textTransform: "uppercase", letterSpacing: "0.04em", color: "#F8FAFC" }}>{org.name}</span>
+                            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                                <Building2 style={{ width: 15, height: 15, color: "#fb923c" }} />
+                                <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "24px", textTransform: "uppercase", letterSpacing: "0.02em", color: "#F8FAFC" }}>{org.name}</span>
                             </div>
-                            <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.3)" }}>
-                                {org.slug} · {(org.plan || "free").toUpperCase()} · Your role: <span style={{ color: ROLE_COLORS[org.your_role] || "#F8FAFC" }}>{(org.your_role || "").toUpperCase()}</span>
+                            <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "12px", color: "rgba(248,250,252,0.55)" }}>
+                                {org.slug} · {(org.plan || "free").toUpperCase()} · Role: <span style={{ color: ROLE_COLORS[org.your_role] || "#F8FAFC", fontWeight: 600 }}>{(org.your_role || "").replace("_", " ")}</span>
                             </div>
                         </div>
                         {usage && (
-                            <div style={{ display: "flex", gap: "24px" }}>
+                            <div style={{ display: "flex", gap: "28px" }}>
                                 {[
                                     { label: "Members",   used: usage.members?.used,          limit: usage.members?.limit },
                                     { label: "API Keys",  used: usage.api_keys?.used,         limit: usage.api_keys?.limit },
                                     { label: "Docs / mo", used: usage.docs_this_month?.count, limit: usage.docs_this_month?.limit },
                                 ].map(({ label, used, limit }) => {
                                     const pct = limit ? (used / limit) * 100 : 0;
-                                    const barColor = pct >= 95 ? "#ef4444" : pct >= 80 ? "#F8FAFC" : "#4ade80";
+                                    const barColor = pct >= 95 ? "#f87171" : "#fb923c";
                                     return (
-                                        <div key={label} style={{ textAlign: "center" }}>
-                                            <div style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "22px", color: "#F8FAFC", lineHeight: 1 }}>
-                                                {used}<span style={{ fontSize: "12px", color: "rgba(248,250,252,0.3)", fontWeight: 400 }}>/{limit}</span>
+                                        <div key={label} style={{ textAlign: "left", minWidth: "72px" }}>
+                                            <div style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "24px", color: "#F8FAFC", lineHeight: 1 }}>
+                                                {used}<span style={{ fontSize: "13px", color: "rgba(248,250,252,0.4)", fontWeight: 400 }}>/{limit}</span>
                                             </div>
-                                            <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "7px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.3)", marginTop: "3px" }}>{label}</div>
-                                            <div style={{ height: "2px", background: "rgba(248,250,252,0.08)", marginTop: "4px" }}>
-                                                <div style={{ height: "100%", width: `${Math.min(pct, 100)}%`, background: barColor, transition: "width 0.6s ease" }} />
+                                            <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "11px", color: "rgba(248,250,252,0.55)", marginTop: "4px" }}>{label}</div>
+                                            <div style={{ height: "2px", background: "rgba(248,250,252,0.1)", marginTop: "6px", borderRadius: "9999px" }}>
+                                                <div style={{ height: "100%", width: `${Math.min(pct, 100)}%`, background: barColor, borderRadius: "9999px", transition: "width 0.6s ease" }} />
                                             </div>
                                         </div>
                                     );
@@ -208,101 +207,101 @@ export default function OrganisationPage() {
                     </div>
 
                     {/* ── Members list ──────────────────────────────────────── */}
-                    <div style={{ border: "1px solid rgba(248,250,252,0.08)", borderRadius: "16px", overflow: "hidden", marginBottom: "16px", background: "#1E293D" }}>
-                        <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(248,250,252,0.07)", display: "flex", alignItems: "center", gap: "8px" }}>
-                            <Users style={{ width: 12, height: 12, color: "#F8FAFC" }} />
-                            <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 700, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#F8FAFC" }}>Members</span>
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", color: "rgba(248,250,252,0.3)", marginLeft: "auto" }}>{members.length} member{members.length !== 1 ? "s" : ""}</span>
+                    <div style={{ padding: "24px 0", borderTop: "1px solid rgba(248,250,252,0.08)" }}>
+                        <div style={{ paddingBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+                            <Users style={{ width: 14, height: 14, color: "#fb923c" }} />
+                            <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", textTransform: "uppercase", letterSpacing: "0.02em", color: "#F8FAFC" }}>Members</span>
+                            <span style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "12px", color: "rgba(248,250,252,0.5)", marginLeft: "auto" }}>{members.length} member{members.length !== 1 ? "s" : ""}</span>
                         </div>
                         <div>
                             {(Array.isArray(members) ? members : []).map((m, i) => (
                                 <div key={m.user_id}
-                                    style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 20px", borderBottom: i < members.length - 1 ? "1px solid rgba(248,250,252,0.05)" : "none", transition: "background 0.15s" }}
+                                    style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 4px", borderBottom: i < members.length - 1 ? "1px solid rgba(248,250,252,0.06)" : "none", transition: "background 0.15s" }}
                                     onMouseEnter={e => e.currentTarget.style.background = "rgba(248,250,252,0.02)"}
                                     onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                                     {/* Avatar */}
-                                    <div style={{ width: 30, height: 30, background: "rgba(248,250,252,0.1)", border: "1px solid rgba(248,250,252,0.2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                                        <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "12px", color: "#F8FAFC" }}>{(m.full_name || "?")[0].toUpperCase()}</span>
+                                    <div style={{ width: 32, height: 32, borderRadius: "9999px", background: "#131A26", border: "1px solid rgba(248,250,252,0.16)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                        <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "13px", color: "#fb923c" }}>{(m.full_name || "?")[0].toUpperCase()}</span>
                                     </div>
                                     <div style={{ flex: 1, minWidth: 0 }}>
-                                        <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "13px", color: "#F8FAFC", fontWeight: 600 }}>{m.full_name}</div>
-                                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", color: "rgba(248,250,252,0.35)", letterSpacing: "0.1em" }}>{m.email}</div>
+                                        <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "13.5px", color: "#F8FAFC", fontWeight: 600 }}>{m.full_name}</div>
+                                        <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "12px", color: "rgba(248,250,252,0.5)" }}>{m.email}</div>
                                     </div>
-                                    <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                                         {org.your_role === "org_admin" && m.user_id !== user?.user_id ? (
                                             <select value={m.role} onChange={e => changeRole(m.user_id, e.target.value)} disabled={changingRole === m.user_id}
-                                                style={{ background: "#192233", border: `1px solid ${ROLE_COLORS[m.role] || "#6B7280"}40`, color: ROLE_COLORS[m.role] || "#6B7280", fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.12em", textTransform: "uppercase", padding: "4px 8px", cursor: "pointer", outline: "none" }}>
-                                                {["org_admin","operator","viewer"].map(r => <option key={r} value={r} style={{ background: "#192233" }}>{r.replace("_", " ")}</option>)}
+                                                style={{ background: "#131A26", border: `1px solid ${ROLE_COLORS[m.role] || "rgba(248,250,252,0.2)"}40`, borderRadius: "9999px", color: ROLE_COLORS[m.role] || "#F8FAFC", fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "11px", fontWeight: 600, padding: "5px 12px", cursor: "pointer", outline: "none" }}>
+                                                {["org_admin","operator","viewer"].map(r => <option key={r} value={r} style={{ background: "#131A26" }}>{r.replace("_", " ")}</option>)}
                                             </select>
                                         ) : (
-                                            <span style={{ display: "flex", alignItems: "center", gap: "4px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.12em", textTransform: "uppercase", color: ROLE_COLORS[m.role] || "#6B7280", border: `1px solid ${ROLE_COLORS[m.role] || "#6B7280"}30`, padding: "3px 8px" }}>
+                                            <span style={{ display: "flex", alignItems: "center", gap: "5px", fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "11px", fontWeight: 600, color: ROLE_COLORS[m.role] || "#F8FAFC", padding: "4px 10px", borderRadius: "9999px", border: "1px solid rgba(248,250,252,0.12)" }}>
                                                 {ROLE_ICONS[m.role]} {(m.role || "").replace("_", " ")}
                                             </span>
                                         )}
                                         {org.your_role === "org_admin" && m.user_id !== user?.user_id && (
                                             <button onClick={() => removeMember(m.user_id)}
-                                                style={{ background: "none", border: "1px solid transparent", color: "rgba(248,250,252,0.22)", padding: "4px 6px", cursor: "pointer", display: "flex", transition: "all 0.15s" }}
-                                                onMouseEnter={e => { e.currentTarget.style.color = "#fca5a5"; e.currentTarget.style.borderColor = "rgba(248,113,113,0.2)"; }}
-                                                onMouseLeave={e => { e.currentTarget.style.color = "rgba(248,250,252,0.22)"; e.currentTarget.style.borderColor = "transparent"; }}>
-                                                <Trash2 style={{ width: 12, height: 12 }} />
+                                                style={{ background: "none", border: "none", color: "rgba(248,250,252,0.4)", padding: "5px", cursor: "pointer", display: "flex", transition: "color 0.15s" }}
+                                                onMouseEnter={e => { e.currentTarget.style.color = "#f87171"; }}
+                                                onMouseLeave={e => { e.currentTarget.style.color = "rgba(248,250,252,0.4)"; }}>
+                                                <Trash2 style={{ width: 13, height: 13 }} />
                                             </button>
                                         )}
                                     </div>
                                 </div>
                             ))}
                             {members.length === 0 && (
-                                <div style={{ padding: "24px", textAlign: "center", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(248,250,252,0.25)" }}>No members yet</div>
+                                <div style={{ padding: "24px", textAlign: "center", fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "13px", color: "rgba(248,250,252,0.45)" }}>No members yet</div>
                             )}
                         </div>
                     </div>
 
                     {/* ── Invite (org_admin only) ───────────────────────────── */}
                     {org.your_role === "org_admin" && (
-                        <div style={{ border: "1px solid rgba(248,250,252,0.08)", borderRadius: "16px", padding: "20px", background: "#1E293D" }}>
+                        <div style={{ padding: "24px 0", borderTop: "1px solid rgba(248,250,252,0.08)" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
-                                <Plus style={{ width: 12, height: 12, color: "#F8FAFC" }} />
-                                <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 700, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#F8FAFC" }}>Invite Member</span>
+                                <Plus style={{ width: 14, height: 14, color: "#fb923c" }} />
+                                <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", textTransform: "uppercase", letterSpacing: "0.02em", color: "#F8FAFC" }}>Invite Member</span>
                             </div>
                             {inviteToken ? (
                                 <div>
-                                    <div style={{ padding: "12px 16px", background: "rgba(74,222,128,0.05)", border: "1px solid rgba(74,222,128,0.2)", marginBottom: "12px" }}>
-                                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.14em", textTransform: "uppercase", color: "#4ade80", marginBottom: "8px" }}>✓ Invite created — share this token with the invitee</div>
+                                    <div style={{ padding: "14px 18px", background: "rgba(251,146,60,0.08)", borderLeft: "2px solid #fb923c", marginBottom: "14px" }}>
+                                        <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "12px", fontWeight: 600, color: "#fb923c", marginBottom: "8px" }}>Invite created — share this token with the invitee</div>
                                         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                                            <code style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", color: "#F8FAFC", background: "#131A26", padding: "6px 10px", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", border: "1px solid rgba(248,250,252,0.1)" }}>{inviteToken}</code>
+                                            <code style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "11px", color: "#F8FAFC", background: "#131A26", padding: "8px 12px", borderRadius: "10px", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", border: "1px solid rgba(248,250,252,0.12)" }}>{inviteToken}</code>
                                             <button onClick={copyToken}
-                                                style={{ background: "#F8FAFC", color: "#131A26", border: "none", padding: "7px 12px", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.12em", fontWeight: 700, flexShrink: 0 }}>
-                                                {copied ? <Check style={{ width: 11, height: 11 }} /> : <Copy style={{ width: 11, height: 11 }} />}
+                                                style={{ background: "#F8FAFC", color: "#131A26", border: "none", borderRadius: "9999px", padding: "8px 16px", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "12px", fontWeight: 700, flexShrink: 0 }}>
+                                                {copied ? <Check style={{ width: 12, height: 12 }} /> : <Copy style={{ width: 12, height: 12 }} />}
                                                 {copied ? "Copied" : "Copy"}
                                             </button>
                                         </div>
-                                        <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", color: "rgba(248,250,252,0.3)", marginTop: "8px", letterSpacing: "0.1em" }}>
-                                            Note: email delivery not implemented yet. Share the token directly with the invitee.
+                                        <div style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "11px", color: "rgba(248,250,252,0.5)", marginTop: "8px" }}>
+                                            Share this token directly with the invitee to join your workspace.
                                         </div>
                                     </div>
                                     <button onClick={() => setInviteToken(null)}
-                                        style={{ background: "transparent", border: "1px solid rgba(248,250,252,0.1)", color: "rgba(248,250,252,0.4)", padding: "7px 14px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.14em", textTransform: "uppercase", cursor: "pointer" }}>
+                                        style={{ background: "transparent", border: "1px solid rgba(248,250,252,0.14)", borderRadius: "9999px", color: "rgba(248,250,252,0.7)", padding: "8px 16px", fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: "12px", cursor: "pointer" }}>
                                         New Invite
                                     </button>
                                 </div>
                             ) : (
                                 <form onSubmit={invite} style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "flex-end" }}>
-                                    {inviteErr && <div style={{ width: "100%", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", color: "#fca5a5" }}>{inviteErr}</div>}
+                                    {inviteErr && <div style={{ width: "100%", fontFamily: 'var(--font-geist-mono), monospace', fontSize: "10px", color: "#fca5a5" }}>{inviteErr}</div>}
                                     <div style={{ flex: "1 1 200px" }}>
-                                        <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "7px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", display: "block", marginBottom: "5px" }}>Email</label>
+                                        <label style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "7px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", display: "block", marginBottom: "5px" }}>Email</label>
                                         <input type="email" required value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} placeholder="colleague@company.com"
                                             style={{ ...INPUT, width: "100%" }}
                                             onFocus={e => e.currentTarget.style.borderColor = "rgba(248,250,252,0.5)"}
                                             onBlur={e  => e.currentTarget.style.borderColor = "rgba(248,250,252,0.12)"} />
                                     </div>
                                     <div>
-                                        <label style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "7px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", display: "block", marginBottom: "5px" }}>Role</label>
+                                        <label style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "7px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", display: "block", marginBottom: "5px" }}>Role</label>
                                         <select value={inviteRole} onChange={e => setInviteRole(e.target.value as any)}
                                             style={{ ...INPUT, cursor: "pointer", outline: "none" }}>
                                             {["operator","viewer","org_admin"].map(r => <option key={r} value={r} style={{ background: "#192233" }}>{r.replace("_", " ")}</option>)}
                                         </select>
                                     </div>
                                     <button type="submit" disabled={busy || !inviteEmail}
-                                        style={{ background: busy || !inviteEmail ? "rgba(248,250,252,0.5)" : "#F8FAFC", color: "#131A26", border: "none", padding: "9px 18px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, cursor: busy || !inviteEmail ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+                                        style={{ background: busy || !inviteEmail ? "rgba(248,250,252,0.5)" : "#F8FAFC", color: "#131A26", border: "none", padding: "9px 18px", fontFamily: 'var(--font-geist-mono), monospace', fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, cursor: busy || !inviteEmail ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
                                         {busy && <Loader2 style={{ width: 11, height: 11, animation: "spin 1s linear infinite" }} />}
                                         Send Invite →
                                     </button>

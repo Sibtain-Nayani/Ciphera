@@ -44,7 +44,7 @@ function ActionPicker({
     value, onChange,
 }: { value: RedactionAction; onChange: (a: RedactionAction) => void }) {
     return (
-        <div className="inline-flex items-center gap-1 rounded-full bg-[#1E293D] p-0.5 border border-[rgba(248,250,252,0.1)]">
+        <div className="inline-flex items-center gap-1 rounded-full bg-[#131A26] p-0.5 border border-[rgba(248,250,252,0.1)]">
             {ACTION_OPTIONS.map(opt => {
                 const active = value === opt.value;
                 return (
@@ -266,7 +266,7 @@ export const EntityReviewModal: React.FC<EntityReviewModalProps> = ({
                                 ))}
                             </div>
                         )}
-                        <div className="inline-flex items-center gap-1 rounded-full bg-[#1E293D] p-0.5 border border-[rgba(248,250,252,0.1)]">
+                        <div className="inline-flex items-center gap-1 rounded-full bg-[#131A26] p-0.5 border border-[rgba(248,250,252,0.1)]">
                             {(['type', 'score', 'position'] as const).map(s => (
                                 <button key={s} onClick={() => setSortMode(s)}
                                     className={`px-3 py-1 rounded-full text-xs transition-all cursor-pointer capitalize border-none ${sortMode === s ? 'bg-[#F8FAFC] text-[#131A26] font-semibold' : 'bg-transparent text-[rgba(248,250,252,0.6)] hover:text-[#F8FAFC]'}`}>

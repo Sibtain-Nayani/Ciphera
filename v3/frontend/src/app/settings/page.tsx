@@ -134,7 +134,7 @@ export default function SettingsPage() {
                 </header>
 
                 {/* ── Tab Bar ─────────────────────────────────────────────── */}
-                <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-[#1E293D] p-1.5 border border-[rgba(248,250,252,0.08)]">
+                <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-[#131A26] p-1.5 border border-[rgba(248,250,252,0.1)]">
                     {TAB_CONFIG.map(tab => (
                         <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                             className={`rounded-full px-5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer border-none ${activeTab === tab.id
@@ -166,11 +166,11 @@ export default function SettingsPage() {
                                         <div className="flex items-center gap-2 mb-2.5">
                                             <span className="text-xs font-semibold uppercase tracking-wider text-[rgba(248,250,252,0.6)]">{group}</span>
                                         </div>
-                                        <div className="rounded-2xl overflow-hidden bg-[#1E293D] border border-[rgba(248,250,252,0.1)]"
+                                        <div className="border-t border-[rgba(248,250,252,0.08)]"
                                             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
                                             {groupRules.map((rule) => (
                                                 <div key={rule.id}
-                                                    className="group grid items-center hover:bg-[rgba(248,250,252,0.03)] transition-colors relative px-4 py-3.5 border-r border-b border-[rgba(248,250,252,0.07)]"
+                                                    className="group grid items-center hover:bg-[rgba(248,250,252,0.03)] transition-colors relative px-3 py-3.5 border-b border-[rgba(248,250,252,0.07)]"
                                                     style={{ gridTemplateColumns: '1fr auto' }}>
                                                     <span className="text-sm font-medium text-[#F8FAFC]">
                                                         {rule.label}
@@ -178,10 +178,10 @@ export default function SettingsPage() {
                                                     <select
                                                         value={rules[rule.id]?.action || 'replace'}
                                                         onChange={e => setRuleAction(rule.id, e.target.value as any)}
-                                                        className="rounded-full bg-[#192233] border border-[rgba(248,250,252,0.15)] text-xs font-medium text-[#F8FAFC] px-3 py-1 focus:outline-none focus:border-[#F8FAFC] hover:border-[rgba(248,250,252,0.4)] transition-colors cursor-pointer appearance-none outline-none">
-                                                        <option value="replace"  className="bg-[#1E293D]">Replace</option>
-                                                        <option value="blackout" className="bg-[#1E293D]">Blackout</option>
-                                                        <option value="mask"     className="bg-[#1E293D]">Mask</option>
+                                                        className="rounded-full bg-[#131A26] border border-[rgba(248,250,252,0.15)] text-xs font-medium text-[#F8FAFC] px-3 py-1 focus:outline-none focus:border-[#fb923c] hover:border-[#fb923c]/60 transition-colors cursor-pointer appearance-none outline-none">
+                                                        <option value="replace"  className="bg-[#131A26]">Replace</option>
+                                                        <option value="blackout" className="bg-[#131A26]">Blackout</option>
+                                                        <option value="mask"     className="bg-[#131A26]">Mask</option>
                                                     </select>
                                                 </div>
                                             ))}
@@ -199,7 +199,7 @@ export default function SettingsPage() {
                             <p className="text-xs text-[rgba(248,250,252,0.6)] leading-relaxed mb-5">
                                 Multi-layer verification applied during document processing.
                             </p>
-                            <div className="space-y-3">
+                            <div className="border-t border-[rgba(248,250,252,0.08)]">
                                 {[
                                     { step: '01', name: 'Pattern-Based Regex Engine',    desc: 'Syntax-level detection for structured identifiers (Aadhaar, PAN, UPI, phone) with Verhoeff checksum validation.' },
                                     { step: '02', name: 'Contextual NLP Analysis',       desc: 'Natural language entity recognition using local domain recognizers.' },
@@ -207,14 +207,14 @@ export default function SettingsPage() {
                                     { step: '04', name: 'Ensemble Verification',         desc: 'Aggregates confidence across all layers with type-lock verification before redaction.' },
                                 ].map((s, i) => (
                                     <div key={s.step}
-                                        className="group/stage rounded-2xl grid items-center bg-[#1E293D] border border-[rgba(248,250,252,0.08)] hover:border-[rgba(248,250,252,0.22)] transition-all animate-stage-in opacity-0 relative overflow-hidden px-6 py-5"
-                                        style={{ gridTemplateColumns: '56px 1fr', gap: '16px', animationDelay: `${i * 80}ms` }}>
-                                        <div className="rounded-full text-xs font-semibold text-[#F8FAFC] border border-[rgba(248,250,252,0.18)] py-1.5 text-center bg-[#192233]">
+                                        className="group/stage grid items-center hover:bg-[rgba(248,250,252,0.02)] transition-all animate-stage-in opacity-0 relative px-2 py-4 border-b border-[rgba(248,250,252,0.07)]"
+                                        style={{ gridTemplateColumns: '48px 1fr', gap: '16px', animationDelay: `${i * 80}ms` }}>
+                                        <div className="text-xs font-mono font-semibold text-[#fb923c] text-center">
                                             {s.step}
                                         </div>
                                         <div className="min-w-0">
                                             <p className="text-sm font-bold text-[#F8FAFC] m-0">{s.name}</p>
-                                            <p className="text-xs text-[rgba(248,250,252,0.6)] leading-relaxed mt-1 mb-0">{s.desc}</p>
+                                            <p className="text-xs text-[rgba(248,250,252,0.65)] leading-relaxed mt-1 mb-0">{s.desc}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -233,7 +233,7 @@ export default function SettingsPage() {
                             </p>
                         </div>
 
-                        <div className="rounded-2xl bg-[#1E293D] border border-[rgba(248,250,252,0.1)] p-6">
+                        <div className="border-t border-[rgba(248,250,252,0.08)] pt-6">
                             <label className="text-xs font-semibold text-[rgba(248,250,252,0.75)] block mb-1.5">
                                 Default Language Mode
                             </label>
@@ -283,7 +283,7 @@ export default function SettingsPage() {
                                 Current environment and connection status.
                             </p>
                         </div>
-                        <div className="rounded-2xl bg-[#1E293D] border border-[rgba(248,250,252,0.1)] px-6 py-5">
+                        <div className="border-t border-[rgba(248,250,252,0.08)] pt-5">
                             <div className="text-xs text-[rgba(248,250,252,0.75)] space-y-2 leading-relaxed">
                                 <div><strong className="text-[#F8FAFC]">Application:</strong> Ciphera Workspace</div>
                                 <div><strong className="text-[#F8FAFC]">Service Status:</strong> {backendStatus === 'ok' ? 'Connected' : 'Offline or Unreachable'}</div>

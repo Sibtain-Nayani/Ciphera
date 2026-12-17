@@ -40,7 +40,7 @@ export const ConfidenceSlider: React.FC<Props> = ({ value, onChange }) => {
     const label = pct <= 40 ? 'High recall' : pct <= 65 ? 'Balanced' : 'High precision';
 
     return (
-        <div className="rounded-2xl border border-[rgba(248,250,252,0.1)] bg-[#1E293D] px-3.5 py-3 space-y-3">
+        <div className="border-b border-[rgba(248,250,252,0.08)] px-1 py-3 space-y-3">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">

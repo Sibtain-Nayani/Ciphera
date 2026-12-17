@@ -72,7 +72,7 @@ export const TemplateSelector: React.FC = () => {
             {/* Trigger button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl border border-[rgba(248,250,252,0.1)] bg-[#1E293D] hover:bg-[#26344E] transition-colors cursor-pointer group"
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[rgba(248,250,252,0.12)] bg-[#131A26] hover:border-[#fb923c]/50 transition-colors cursor-pointer group"
             >
                 <div className="flex items-center gap-2">
                     <div className="p-1.5 rounded-lg bg-[rgba(248,250,252,0.08)] border border-[rgba(248,250,252,0.12)]">

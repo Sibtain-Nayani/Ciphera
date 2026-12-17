@@ -83,17 +83,17 @@ export default function AuthCallbackPage() {
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "12px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "12px 20px", background: "rgba(185,28,28,0.1)", border: "1px solid rgba(185,28,28,0.3)" }}>
                         <AlertCircle style={{ width: 14, height: 14, color: "#B91C1C" }} />
-                        <span style={{ fontFamily: "Barlow, sans-serif", fontSize: "13px", color: "#fca5a5" }}>{error}</span>
+                        <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", color: "#fca5a5" }}>{error}</span>
                     </div>
                     <button onClick={() => router.replace("/login")}
-                        style={{ background: "#F8FAFC", color: "#131A26", border: "none", padding: "10px 24px", fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer" }}>
+                        style={{ background: "#F8FAFC", color: "#131A26", border: "none", padding: "10px 24px", fontFamily: 'var(--font-geist-mono), monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer" }}>
                         Back to Login →
                     </button>
                 </div>
             ) : (
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
                     <Loader2 style={{ width: 20, height: 20, color: "#F8FAFC", animation: "spin 1s linear infinite" }} />
-                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(248,250,252,0.4)" }}>
+                    <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(248,250,252,0.4)" }}>
                         Authenticating…
                     </span>
                 </div>

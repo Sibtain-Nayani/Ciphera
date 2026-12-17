@@ -111,7 +111,7 @@ function RedactedReveal({ text, style: extStyle = {} }: { text: string; style?: 
                 }}
             >{text}</span>
             <span style={{
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: "var(--font-geist-mono), monospace",
                 fontSize: '8px',
                 letterSpacing: '0.16em',
                 color: 'rgba(248,250,252,0.18)',
@@ -147,7 +147,7 @@ function DeclassifySubtext() {
 
     return (
         <p style={{
-            fontFamily: 'Barlow, sans-serif', fontSize: '13px',
+            fontFamily:'var(--font-geist-sans), sans-serif', fontSize: '13px',
             lineHeight: 1.8, maxWidth: '520px', margin: '0 auto 16px',
             letterSpacing: '0.01em',
         }}>
@@ -201,7 +201,7 @@ function TerminalInit({ onFinished }: { onFinished: () => void }) {
             zIndex: 9990, background: '#131A26',
             borderBottom: '1px solid rgba(248,250,252,0.07)',
             padding: '6px 36px',
-            fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px',
+            fontFamily: "var(--font-geist-mono), monospace", fontSize: '12px',
             letterSpacing: '0.18em', color: '#F8FAFC',
             pointerEvents: 'none',
             opacity: opacity,
@@ -219,7 +219,7 @@ function TerminalInit({ onFinished }: { onFinished: () => void }) {
 const SIGNAL_STATES = [
     { color:'#ef4444', label:'CONNECTING',  status:'Establishing secure channel…'  },
     { color:'#eab308', label:'PROCESSING',  status:'Running detection pipeline…'   },
-    { color:'#22c55e', label:'SECURED',     status:'PII redacted. Channel secured.' },
+    { color:'#fb923c', label:'SECURED',     status:'PII redacted. Channel secured.' },
 ] as const;
 
 const DEMO_LINES = [
@@ -262,16 +262,16 @@ function TrafficTerminal() {
                         <div key={i} style={{ width:12, height:12, borderRadius:'50%', background:sigIdx===i?s.color:s.color+'28', boxShadow:sigIdx===i?`0 0 8px ${s.color}80`:'none', transition:'all 0.5s', transform:sigIdx===i?'scale(1.15)':'scale(1)' }} />
                     ))}
                 </div>
-                <span style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(248,250,252,0.42)', marginLeft:'8px' }}>ciphera v3 — live detection engine</span>
+                <span style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(248,250,252,0.42)', marginLeft:'8px' }}>ciphera v3 — live detection engine</span>
                 <div style={{ marginLeft:'auto', display:'flex', alignItems:'center', gap:'6px' }}>
                     <div style={{ width:6, height:6, borderRadius:'50%', background:sig.color, boxShadow:`0 0 6px ${sig.color}`, animation:'pulse 1.5s infinite' }} />
-                    <span style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:sig.color, transition:'color 0.5s' }}>{sig.label}</span>
+                    <span style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:sig.color, transition:'color 0.5s' }}>{sig.label}</span>
                 </div>
             </div>
-            <div style={{ padding:'8px 20px 4px', fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:sig.color+'80', transition:'color 0.5s' }}>{sig.status}</div>
+            <div style={{ padding:'8px 20px 4px', fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:sig.color+'80', transition:'color 0.5s' }}>{sig.status}</div>
             <div style={{ padding:'8px 20px 20px', minHeight:'52px', display:'flex', flexGrow:1, alignItems:'flex-start' }}>
-                <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', lineHeight:1.6 }}>
-                    <span style={{ color:line.type==='redacted'?'#22c55e':'rgba(248,250,252,0.6)' }}>{line.text.slice(0,charIdx)}</span>
+                <div style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', lineHeight:1.6 }}>
+                    <span style={{ color:line.type==='redacted'?'#fb923c':'rgba(248,250,252,0.6)' }}>{line.text.slice(0,charIdx)}</span>
                     <span style={{ display:'inline-block', width:'2px', height:'14px', background:'#F8FAFC', marginLeft:'2px', animation:'blink 1s step-end infinite', verticalAlign:'middle' }} />
                 </div>
             </div>
@@ -316,7 +316,7 @@ function StatCell({ target, suffix='', label, index }: { target:number|string; s
 
     return (
         <div ref={ref} style={{ padding:'16px 24px', borderRight:'1px solid rgba(248,250,252,0.07)', position:'relative', height:'80px', boxSizing:'border-box', display:'flex', flexDirection:'column', justifyContent:'center' }}>
-            <div style={{ position:'absolute', top:12, right:12, fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', color:'rgba(248,250,252,0.42)' }}>{index}</div>
+            <div style={{ position:'absolute', top:12, right:12, fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.18em', color:'rgba(248,250,252,0.42)' }}>{index}</div>
             <div style={{
                 fontFamily:'Barlow Condensed, sans-serif', fontWeight:900,
                 fontSize:'48px', lineHeight:1, letterSpacing:'-0.02em',
@@ -357,11 +357,11 @@ function PipelineFlowStat() {
 
     return (
         <div ref={ref} style={{ padding:'28px 24px', borderRight:'1px solid rgba(248,250,252,0.07)', position:'relative' }}>
-            <div style={{ position:'absolute', top:12, right:12, fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', color:'rgba(248,250,252,0.42)' }}>02</div>
+            <div style={{ position:'absolute', top:12, right:12, fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.18em', color:'rgba(248,250,252,0.42)' }}>02</div>
             <div style={{ display:'flex', alignItems:'center', gap:'4px', marginBottom:'10px', height:'18px', opacity: isRedacted?0:1, transition:'opacity 0.4s' }}>
                 {stages.map((s,i)=>(
                     <React.Fragment key={i}>
-                        <span style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:step>i?colors[i]:'transparent', border:`1px solid ${step>i?colors[i]+'50':'transparent'}`, padding:'1px 4px', transition:'all 0.3s', opacity:step>i?1:0 }}>{s}</span>
+                        <span style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:step>i?colors[i]:'transparent', border:`1px solid ${step>i?colors[i]+'50':'transparent'}`, padding:'1px 4px', transition:'all 0.3s', opacity:step>i?1:0 }}>{s}</span>
                         {i<3 && <span style={{ width:4, height:1, background:step>i+1?'#F8FAFC':'transparent', transition:'all 0.2s' }} />}
                     </React.Fragment>
                 ))}
@@ -374,7 +374,7 @@ function PipelineFlowStat() {
                 transform: (!isRedacted && step>=5) ? 'scale(1)' : 'scale(0.85)',
                 display:'inline-block',
             }}>4</div>
-            <div style={{ fontFamily:'Barlow, sans-serif', fontWeight:400, fontSize:'12px', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(248,250,252,0.45)', marginTop:'8px' }}>Detection Stages</div>
+            <div style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontWeight:400, fontSize:'12px', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(248,250,252,0.45)', marginTop:'8px' }}>Detection Stages</div>
         </div>
     );
 }
@@ -391,7 +391,7 @@ function LocalInferenceCounter() {
         return () => clearInterval(interval);
     }, []);
     return (
-        <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.08em', lineHeight:1.8 }}>
+        <div style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.08em', lineHeight:1.8 }}>
             <div style={{ color:'#F8FAFC', fontWeight:'bold' }}>Zero External Retention</div>
             <div style={{ color:'rgba(248,250,252,0.5)', marginTop:'8px' }}>
                 PACKETS TRANSMITTED: <span style={{ color:'#22c55e' }}>000</span>
@@ -404,89 +404,205 @@ function LocalInferenceCounter() {
     );
 }
 
-function FeatureCell({ index, title, desc, noBorderRight, noBorderBottom, special }:{
-    index:string; title:string; desc:string;
-    noBorderRight?:boolean; noBorderBottom?:boolean; special?:boolean;
-}) {
-    const [hovered,      setHovered]      = useState(false);
-    const [highlighted,  setHighlighted]  = useState(false);
-    const [highlightPct, setHighlightPct] = useState(0);
-    const ref = useRef<HTMLDivElement>(null);
+const CAPABILITIES = [
+    {
+        title: 'Indian PII Detection',
+        desc: 'Aadhaar (Verhoeff checksum), PAN, GSTIN, IFSC, Voter ID, Passport, and Vehicle Registration — format-validated rather than pattern-guessed.',
+        before: 'Aadhaar: 4532 8812 9901 · PAN: ABCDE1234F',
+        after: 'Aadhaar: [AADHAAR] · PAN: [PAN]',
+        tag: 'Checksum + Format Lock',
+    },
+    {
+        title: 'Four-Layer Ensemble',
+        desc: 'Regex, Presidio, spaCy NER, and Voting Ensemble run together. Weighted scoring with type-lock at 0.80 confidence prevents misclassification.',
+        before: 'Candidate: ABCDE1234F (ORG 0.42 vs PAN 0.96)',
+        after: 'Elected: PAN (0.96 type-locked)',
+        tag: 'Weighted Voting',
+    },
+    {
+        title: 'Visual Canvas Redaction',
+        desc: 'Coordinate-accurate stream excision for PDFs and pixel-level masking for images. Draw custom regions, detect faces, and export flattened files.',
+        before: 'PDF Text Operator: (4532 8812 9901) Tj',
+        after: 'Stream excised + visual mask applied',
+        tag: 'PDF + Image Canvas',
+    },
+    {
+        title: 'Synthetic Substitution',
+        desc: 'Replace sensitive Indian PII with realistic synthetic values so documents stay readable for analytics and testing without leaking real identities.',
+        before: 'Applicant: Priya Sharma · +91 98765 43210',
+        after: 'Applicant: Ananya Verma · +91 91234 56789',
+        tag: 'Format-Preserving',
+    },
+    {
+        title: 'REST API Access',
+        desc: 'Authenticated REST endpoints for automated document pipelines with scoped API keys, rate limiting, and webhook callbacks.',
+        before: 'POST /api/v3/documents/upload',
+        after: '200 OK · Job queued & verified',
+        tag: 'API + Webhooks',
+    },
+    {
+        title: 'Batch Processing',
+        desc: 'Queue multiple PDFs and images together, review quarantined files, and export everything as a clean ZIP archive.',
+        before: '12 files queued · 348 entities detected',
+        after: '12 verified · Exported as clean ZIP',
+        tag: 'Multi-File Queue',
+    },
+    {
+        title: 'Compliance Audit Reports',
+        desc: 'DPDP Act 2023 and GDPR Article 25 aligned audit trails generated per session in PDF and CSV formats.',
+        before: 'Session #841 · 19 entities redacted',
+        after: 'Audit PDF + CSV signed & saved',
+        tag: 'DPDP & GDPR Ready',
+    },
+    {
+        title: 'Human-in-the-Loop Review',
+        desc: 'Inspect confidence scores, toggle individual detections, or resolve quarantined scans before any export leaves your workspace.',
+        before: 'Review Required · Low OCR confidence scan',
+        after: 'Manual regions verified · Cleared for export',
+        tag: 'Fail-Closed Gate',
+    },
+    {
+        title: 'Zero External Retention',
+        desc: 'Documents stay inside your local deployment. No third-party cloud storage or external model training retention.',
+        before: 'Upload -> Local Container -> Clean Export',
+        after: '0 bytes transmitted externally',
+        tag: 'Self-Hosted',
+    },
+];
 
-    useEffect(() => {
-        const obs = new IntersectionObserver(([e]) => {
-            if (e.isIntersecting && !highlighted) {
-                setHighlighted(true);
-                // Sweep highlight across title
-                let pct = 0;
-                const sweep = setInterval(()=>{
-                    pct += 4;
-                    setHighlightPct(pct);
-                    if (pct >= 100) {
-                        clearInterval(sweep);
-                        setTimeout(()=>setHighlightPct(0), 300);
-                    }
-                }, 16);
-            }
-        }, { threshold:0.5 });
-        if (ref.current) obs.observe(ref.current);
-        return ()=>obs.disconnect();
-    }, [highlighted]);
+function CapabilitiesSpotlight() {
+    const [active, setActive] = useState(0);
+    const [previewRedacted, setPreviewRedacted] = useState(true);
+    const item = CAPABILITIES[active];
 
     return (
-        <div ref={ref}
-            onMouseEnter={()=>setHovered(true)}
-            onMouseLeave={()=>setHovered(false)}
-            style={{
-                padding:'24px',
-                border: '1px solid rgba(248,250,252,0.10)',
-                borderRadius: '12px',
-                transition:'transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease',
-                backgroundColor: hovered ? 'rgba(248,250,252,0.05)' : 'rgba(248,250,252,0.02)',
-                borderColor: hovered ? 'rgba(248,250,252,0.22)' : 'rgba(248,250,252,0.10)',
-                transform: hovered ? 'translateY(-3px)' : 'translateY(0)',
-                cursor:'default',
-                position:'relative',
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(240px, 4fr) minmax(300px, 6fr)', gap: '48px', alignItems: 'start' }}>
+            {/* Left: Interactive capability selector */}
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+                {CAPABILITIES.map((cap, idx) => {
+                    const isSelected = idx === active;
+                    return (
+                        <button
+                            key={cap.title}
+                            type="button"
+                            onClick={() => { setActive(idx); setPreviewRedacted(true); }}
+                            onMouseEnter={() => setActive(idx)}
+                            style={{
+                                textAlign: 'left',
+                                background: 'transparent',
+                                border: 'none',
+                                borderBottom: '1px solid rgba(248,250,252,0.08)',
+                                padding: '14px 0',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: '12px',
+                                cursor: 'pointer',
+                                transition: 'all 0.15s ease',
+                            }}
+                        >
+                            <span style={{
+                                fontFamily: 'var(--font-geist-sans), sans-serif',
+                                fontSize: '15px',
+                                fontWeight: isSelected ? 700 : 500,
+                                color: isSelected ? '#F8FAFC' : 'rgba(248,250,252,0.58)',
+                                transition: 'color 0.15s ease',
+                            }}>
+                                {cap.title}
+                            </span>
+                            <span style={{
+                                width: isSelected ? '24px' : '6px',
+                                height: '3px',
+                                borderRadius: '9999px',
+                                background: isSelected ? '#fb923c' : 'rgba(248,250,252,0.16)',
+                                transition: 'all 0.2s ease',
+                                flexShrink: 0,
+                            }} />
+                        </button>
+                    );
+                })}
+            </div>
+
+            {/* Right: Open editorial spotlight stage (orange left line only, no box) */}
+            <div style={{
+                background: 'transparent',
+                borderLeft: '2px solid #fb923c',
+                padding: '8px 0 8px 36px',
+                minHeight: '320px',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'flex-start',
-                alignItems: 'flex-start',
-                height: '100%',
-                boxSizing: 'border-box',
+                justifyContent: 'space-between',
+                gap: '28px',
             }}>
-            {/* Sweep border expansion on bottom */}
-            <div style={{
-                position: 'absolute',
-                bottom: -1,
-                left: 0,
-                height: '1px',
-                width: hovered ? '100%' : '0%',
-                background: '#F8FAFC',
-                transition: 'width 0.4s ease',
-                zIndex: 2,
-            }} />
-            {special ? (
-                <LocalInferenceCounter />
-            ) : (
-                <>
-                    {/* Title with sweep highlight */}
-                    <div style={{
-                        fontFamily:'Barlow, sans-serif', fontWeight:700, fontSize:'14px',
-                        marginBottom:'8px', position:'relative', display:'inline-block',
+                <div>
+                    <span style={{
+                        fontFamily: 'var(--font-geist-mono), monospace',
+                        fontSize: '12px',
+                        color: '#fb923c',
+                        fontWeight: 600,
+                        display: 'block',
+                        marginBottom: '12px',
                     }}>
-                        <span style={{
-                            position:'absolute', top:0, left:0, height:'100%',
-                            background:'#F8FAFC',
-                            width: highlightPct>0 ? `${highlightPct}%` : '0%',
-                            transition: highlightPct>0 ? 'width 0.016s linear' : 'none',
-                            opacity: highlightPct>0 && highlightPct<100 ? 0.35 : 0,
-                            pointerEvents:'none',
-                        }} />
-                        <span style={{ color:'#F8FAFC', position:'relative', zIndex:1 }}>{title}</span>
+                        {item.tag}
+                    </span>
+                    <h3 style={{
+                        fontFamily: '"Barlow Condensed", sans-serif',
+                        fontWeight: 900,
+                        fontSize: '36px',
+                        textTransform: 'uppercase',
+                        letterSpacing: '-0.01em',
+                        color: '#F8FAFC',
+                        margin: '0 0 12px',
+                    }}>
+                        {item.title}
+                    </h3>
+                    <p style={{
+                        fontFamily: 'var(--font-geist-sans), sans-serif',
+                        fontSize: '15.5px',
+                        lineHeight: 1.65,
+                        color: 'rgba(248,250,252,0.78)',
+                        margin: 0,
+                        maxWidth: '520px',
+                    }}>
+                        {item.desc}
+                    </p>
+                </div>
+
+                {/* Interactive Before / After toggle */}
+                <div style={{ borderTop: '1px solid rgba(248,250,252,0.08)', paddingTop: '20px', maxWidth: '520px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                        <span style={{ fontFamily: 'var(--font-geist-sans), sans-serif', fontSize: '12px', color: 'rgba(248,250,252,0.55)' }}>
+                            Live preview
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setPreviewRedacted(v => !v)}
+                            style={{
+                                borderRadius: '9999px',
+                                padding: '6px 14px',
+                                fontSize: '11.5px',
+                                fontWeight: 600,
+                                fontFamily: 'var(--font-geist-sans), sans-serif',
+                                background: previewRedacted ? '#fb923c' : 'rgba(248,250,252,0.1)',
+                                color: previewRedacted ? '#131A26' : '#F8FAFC',
+                                border: 'none',
+                                cursor: 'pointer',
+                                transition: 'all 0.15s ease',
+                            }}
+                        >
+                            {previewRedacted ? 'Showing Protected Output' : 'Showing Raw Input'}
+                        </button>
                     </div>
-                    <div style={{ fontFamily:'Barlow, sans-serif', fontWeight:400, fontSize:'13px', lineHeight:1.7, color:'rgba(248,250,252,0.5)' }}>{desc}</div>
-                </>
-            )}
+                    <div style={{
+                        fontFamily: 'var(--font-geist-mono), monospace',
+                        fontSize: '13.5px',
+                        color: previewRedacted ? '#fb923c' : '#F8FAFC',
+                        transition: 'color 0.2s ease',
+                    }}>
+                        {previewRedacted ? item.after : item.before}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
@@ -509,10 +625,10 @@ function PipelineTable() {
     }, []);
 
     const rows = [
-        { stage:'01', name:'Regex Engine',    weight:'1.4×', desc:'Format-aware pattern matching for structured Indian PII. Aadhaar validated with Verhoeff checksum, PAN alphanumeric structure verified, GSTIN state codes checked. Highest weight due to format precision.' },
-        { stage:'02', name:'Presidio NLP',    weight:'1.0×', desc:'28 specialized recognizers for global PII patterns. Phone numbers, credit cards, email addresses, SSN, medical license numbers, URLs, IP addresses, and more.' },
-        { stage:'03', name:'spaCy NER',       weight:'0.9×', desc:'en_core_web_lg transformer model provides context-aware named entity recognition. Detects names, locations, organizations by understanding surrounding text.' },
-        { stage:'04', name:'Voting Ensemble', weight:'FINAL', desc:'Weighted scores merged across all stages. Type-locked at ≥0.80 regex confidence — prevents spaCy from reclassifying a PAN number as a location based on context alone.' },
+        { tag:'Regex',    name:'Regex Engine',    weight:'1.4×',        desc:'Format-aware pattern matching for structured Indian PII. Aadhaar validated with Verhoeff checksum, PAN alphanumeric structure verified, GSTIN state codes checked. Highest weight due to format precision.' },
+        { tag:'Presidio', name:'Presidio NLP',    weight:'1.0×',        desc:'28 specialized recognizers for global PII patterns. Phone numbers, credit cards, email addresses, SSN, medical license numbers, URLs, IP addresses, and more.' },
+        { tag:'spaCy',    name:'spaCy NER',       weight:'0.9×',        desc:'en_core_web_lg transformer model provides context-aware named entity recognition. Detects names, locations, organizations by understanding surrounding text.' },
+        { tag:'Ensemble', name:'Voting Ensemble', weight:'Type-locked', desc:'Weighted scores merged across all layers. Type-locked at ≥0.80 regex confidence to prevent spaCy from reclassifying a PAN number as a location based on context alone.' },
     ];
 
     return (
@@ -520,43 +636,32 @@ function PipelineTable() {
             {/* Scanner beam */}
             <div style={{
                 position:'absolute', left:0, right:0, height:'2px',
-                background:'linear-gradient(to right, transparent, #F8FAFC, transparent)',
-                top:`${scanY}%`, opacity:0.12, pointerEvents:'none', zIndex:2, transition:'none',
+                background:'linear-gradient(to right, transparent, #fb923c, transparent)',
+                top:`${scanY}%`, opacity:0.2, pointerEvents:'none', zIndex:2, transition:'none',
             }} />
-
-            {/* Header */}
-            <div style={{ display:'grid', gridTemplateColumns:'100px 1fr 80px', gap:'24px', padding:'10px 36px', borderBottom:'1px solid rgba(248,250,252,0.07)', borderTop:'1px solid rgba(248,250,252,0.07)' }}>
-                {['STAGE','ENGINE · DESCRIPTION'].map(h=>(
-                    <div key={h} style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(248,250,252,0.42)' }}>{h}</div>
-                ))}
-                <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(248,250,252,0.42)', textAlign:'right' }}>WEIGHT</div>
-            </div>
 
             {rows.map((row,i)=>(
                 <div key={i}
                     onMouseEnter={()=>setHovRow(i)}
                     onMouseLeave={()=>setHovRow(null)}
                     style={{
-                        display:'grid', gridTemplateColumns:'100px 1fr 80px',
-                        gap:'24px', padding:'16px 36px',
-                        borderBottom: i<rows.length-1 ? '1px solid rgba(248,250,252,0.07)':'none',
-                        background: hovRow===i ? 'rgba(248,250,252,0.04)' : 'transparent',
+                        display:'grid', gridTemplateColumns:'110px 1fr 110px',
+                        gap:'24px', padding:'20px 28px',
+                        borderTop: i===0 ? '1px solid rgba(248,250,252,0.08)' : 'none',
+                        borderBottom: '1px solid rgba(248,250,252,0.08)',
+                        background: hovRow===i ? 'rgba(248,250,252,0.03)' : 'transparent',
                         transition:'background 0.2s', cursor:'default', position:'relative',
                     }}>
-                    <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(248,250,252,0.42)', paddingTop:'3px' }}>Stage {row.stage}</div>
+                    <div style={{ fontFamily:"var(--font-geist-sans), sans-serif", fontSize:'13px', fontWeight:600, color: hovRow===i ? '#fb923c' : 'rgba(248,250,252,0.6)', paddingTop:'2px', transition:'color 0.2s' }}>{row.tag}</div>
                     <div>
-                        <div style={{ fontFamily:'Barlow, sans-serif', fontWeight:700, fontSize:'14px', color:'#F8FAFC', marginBottom:'6px' }}>{row.name}</div>
-                        <div style={{ fontFamily:'Barlow, sans-serif', fontWeight:400, fontSize:'13px', lineHeight:1.7, color:'rgba(248,250,252,0.5)' }}>{row.desc}</div>
+                        <div style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontWeight:700, fontSize:'15px', color:'#F8FAFC', marginBottom:'6px' }}>{row.name}</div>
+                        <div style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontWeight:400, fontSize:'13.5px', lineHeight:1.65, color:'rgba(248,250,252,0.72)' }}>{row.desc}</div>
                     </div>
-                    <div style={{ textAlign:'right' }}>
+                    <div style={{ textAlign:'right', paddingTop:'2px' }}>
                         <span style={{
-                            fontFamily:"'IBM Plex Mono', monospace", fontSize: row.weight==='FINAL'?'13px':'11px',
-                            letterSpacing:'0.14em', textTransform:'uppercase',
-                            color: row.weight==='FINAL' ? '#F8FAFC' : '#F8FAFC',
-                            border: row.weight==='FINAL' ? 'none' : '1px solid rgba(248,250,252,0.3)',
-                            padding: row.weight==='FINAL' ? '0' : '3px 8px',
-                            display:'inline-block', fontWeight: row.weight==='FINAL' ? 700 : 400,
-                            animation: hovRow===i && row.weight!=='FINAL' ? 'pulse 0.4s ease' : 'none',
+                            fontFamily:"var(--font-geist-mono), monospace", fontSize:'12.5px',
+                            color: row.weight==='Type-locked' ? '#fb923c' : 'rgba(248,250,252,0.85)',
+                            display:'inline-block', fontWeight: row.weight==='Type-locked' ? 700 : 500,
                         }}>{row.weight}</span>
                     </div>
                 </div>
@@ -573,8 +678,8 @@ function ApiEndpointRow({ path, desc }: { path:string; desc:string }) {
     return (
         <div onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
             style={{ display:'flex', gap:'8px', padding:'5px 0', cursor:'default', transition:'opacity 0.15s', opacity:hov?1:0.65 }}>
-            <span style={{ color:'rgba(248,250,252,0.42)', fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', flexShrink:0 }}>{'>'}</span>
-            <span style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', color:hov?'#F8FAFC':'rgba(248,250,252,0.6)' }}>
+            <span style={{ color:'rgba(248,250,252,0.42)', fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', flexShrink:0 }}>{'>'}</span>
+            <span style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', color:hov?'#F8FAFC':'rgba(248,250,252,0.6)' }}>
                 <span style={{ color:'#F8FAFC' }}>{path}</span>
                 <span style={{ color:'rgba(248,250,252,0.42)' }}> — {desc}</span>
             </span>
@@ -609,32 +714,32 @@ function ComplianceRow({ code, name, fullName, fullDesc, keyPoints, penalty }: {
 
             {/* Main row */}
             <div style={{ display:'grid', gridTemplateColumns:'160px 1fr auto', gap:'16px', padding:'0 24px', height:'56px', alignItems:'center' }}>
-                <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'clamp(10px, 1.1vw, 13px)', letterSpacing:'0.18em', textTransform:'uppercase', color:'#F8FAFC', fontWeight:700, minWidth: '160px', width: '160px', flexShrink: 0, whiteSpace: 'nowrap' }}>
+                <div style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'clamp(10px, 1.1vw, 13px)', letterSpacing:'0.18em', textTransform:'uppercase', color:'#F8FAFC', fontWeight:700, minWidth: '160px', width: '160px', flexShrink: 0, whiteSpace: 'nowrap' }}>
                     [{code}]
                 </div>
                 <div style={{ minWidth: 0 }}>
-                    <div style={{ fontFamily:'Barlow, sans-serif', fontWeight:600, fontSize:'13px', color:'#F8FAFC', marginBottom:'2px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{fullName}</div>
-                    <div style={{ fontFamily:'Barlow, sans-serif', fontSize:'12px', color:'rgba(248,250,252,0.42)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{name}</div>
+                    <div style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontWeight:600, fontSize:'13px', color:'#F8FAFC', marginBottom:'2px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{fullName}</div>
+                    <div style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontSize:'12px', color:'rgba(248,250,252,0.42)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{name}</div>
                 </div>
-                <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', letterSpacing:'0.18em', textTransform:'uppercase', color:'#4ade80', whiteSpace:'nowrap' }}>
-                    [COMPLIANT ✓]
+                <div style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', letterSpacing:'0.1em', color:'#fb923c', whiteSpace:'nowrap', fontWeight:600 }}>
+                    Compliant ✓
                 </div>
             </div>
 
             {/* Expanded detail */}
             <div style={{ maxHeight: expanded?'240px':'0', overflow:'hidden', transition:'max-height 0.35s ease', opacity:expanded?1:0 }}>
                 <div style={{ padding:'0 24px 16px', borderTop:'1px solid rgba(248,250,252,0.07)' }}>
-                    <p style={{ fontFamily:'Barlow, sans-serif', fontWeight:400, fontSize:'13px', lineHeight:1.7, color:'rgba(248,250,252,0.5)', margin:'12px 0 8px' }}>{fullDesc}</p>
+                    <p style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontWeight:400, fontSize:'13px', lineHeight:1.7, color:'rgba(248,250,252,0.5)', margin:'12px 0 8px' }}>{fullDesc}</p>
                     <div style={{ display:'flex', flexDirection:'column', gap:'5px' }}>
                         {keyPoints.map((pt,i)=>(
                             <div key={i} style={{ display:'flex', gap:'8px' }}>
-                                <span style={{ color:'rgba(248,250,252,0.4)', fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', flexShrink:0, marginTop:'2px' }}>·</span>
-                                <span style={{ fontFamily:'Barlow', fontSize:'12px', lineHeight:1.5, color:'rgba(248,250,252,0.62)' }}>{pt}</span>
+                                <span style={{ color:'rgba(248,250,252,0.4)', fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', flexShrink:0, marginTop:'2px' }}>·</span>
+                                <span style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontSize:'12px', lineHeight:1.5, color:'rgba(248,250,252,0.62)' }}>{pt}</span>
                             </div>
                         ))}
                     </div>
                     {penalty && (
-                        <div style={{ marginTop:'10px', padding:'6px 10px', border:'1px solid rgba(248,250,252,0.14)', borderRadius:'6px', fontFamily:"'IBM Plex Mono', monospace", fontSize:'11px', letterSpacing:'0.08em', textTransform:'uppercase', color:'rgba(248,250,252,0.75)' }}>
+                        <div style={{ marginTop:'10px', padding:'6px 10px', border:'1px solid rgba(248,250,252,0.14)', borderRadius:'6px', fontFamily:"var(--font-geist-mono), monospace", fontSize:'11px', letterSpacing:'0.08em', textTransform:'uppercase', color:'rgba(248,250,252,0.75)' }}>
                             {penalty}
                         </div>
                     )}
@@ -1313,7 +1418,7 @@ function NavAuthButtons() {
     if (user && isGuest) {
         return (
             <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-                <span style={{ fontFamily:'"IBM Plex Mono", monospace', fontSize:'9px', letterSpacing:'0.12em', textTransform:'uppercase', color:'rgba(248,250,252,0.35)' }}>
+                <span style={{ fontFamily:'var(--font-geist-mono), monospace', fontSize:'9px', letterSpacing:'0.12em', textTransform:'uppercase', color:'rgba(248,250,252,0.35)' }}>
                     Guest
                 </span>
                 <Link href="/dashboard" style={{ background:'transparent', border:'1px solid rgba(248,250,252,0.15)', color:'rgba(248,250,252,0.7)', fontFamily:'"SF Pro Display", -apple-system, sans-serif', fontSize:'11px', padding:'7px 14px', textDecoration:'none', fontWeight:500, borderRadius:'8px', transition:'all 0.2s' }}
@@ -1373,7 +1478,7 @@ export default function LandingPage() {
 
     return (
         <>
-            <div style={{ minHeight:'100vh', background:'transparent', color:'#F8FAFC', fontFamily:'Barlow, sans-serif', cursor:'none' }}>
+            <div style={{ minHeight:'100vh', background:'transparent', color:'#F8FAFC', fontFamily:'var(--font-geist-sans), sans-serif', cursor:'none' }}>
                 {/* SVG Noise Texture Overlay (Effect 2) */}
                 <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 9999, opacity: 0.025 }}>
                     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1461,31 +1566,15 @@ export default function LandingPage() {
                               NOTHING ESCAPES.
                             </span>
                           </div>
-                          <div style={{fontFamily:'IBM Plex Mono',fontSize:'8px',letterSpacing:'0.16em',color:'rgba(248,250,252,0.18)',marginTop:'6px'}}>HOVER TO REVEAL</div>
+                          <div style={{fontFamily:'var(--font-geist-mono), monospace',fontSize:'8px',letterSpacing:'0.16em',color:'rgba(248,250,252,0.18)',marginTop:'6px'}}>HOVER TO REVEAL</div>
                         </div>
                         <p style={{fontFamily:'"SF Pro Display", -apple-system, sans-serif', fontWeight: 500, fontSize: '15px', color: 'rgba(248,250,252,0.72)', letterSpacing: '0.02em', marginTop: '16px', textTransform: 'none'}}>Core protection capabilities running locally in your environment.</p>
                       </div>
                     </div>
 
-                    {/* Grid */}
+                    {/* Interactive Capabilities Spotlight */}
                     <div className="content-wrap">
-                        <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'16px', alignItems: 'stretch' }}>
-                            {[
-                                { index:'01', title:'Indian PII Detection',    desc:'Aadhaar (Verhoeff checksum), PAN, GSTIN, IFSC, Voter ID, Passport, Vehicle Registration — format-validated, not just pattern-matched.' },
-                                { index:'02', title:'Four-Stage Pipeline',     desc:'Regex → Presidio → spaCy NER → Voting ensemble. Weighted scoring with type-lock at ≥0.80 confidence prevents misclassification.' },
-                                { index:'03', title:'Visual Canvas Redaction', desc:'Pixel-level redaction for PDFs and images. Draw boxes manually, detect faces automatically, export as flattened PDF.' },
-                                { index:'04', title:'Synthetic Substitution',  desc:'Replace PII with realistic synthetic Indian data. Documents stay readable while all sensitive information is replaced.' },
-                                { index:'05', title:'REST API Access',         desc:'Authenticated REST endpoints for pipeline integration. Per-key rate limiting and request tracking included.' },
-                                { index:'06', title:'Batch Processing',        desc:'Queue multiple documents, download as ZIP in any format. Powered by the same four-stage detection pipeline.' },
-                                { index:'07', title:'Compliance Reports',      desc:'DPDP Act 2023 and GDPR Article 25 aligned audit reports. PDF and CSV export per session.' },
-                                { index:'08', title:'Human-in-the-Loop',       desc:'Review and approve each detected entity before export. Full control over what gets redacted, with confidence scores.' },
-                                { index:'09', title:'Zero External Retention', desc:'Documents remain inside your local environment. Zero external data transmission or third-party cloud retention.' },
-                            ].map((f,i)=>(
-                                <AnimateOnScroll key={i} delay={i * 60}>
-                                    <FeatureCell index={f.index} title={f.title} desc={f.desc} />
-                                </AnimateOnScroll>
-                            ))}
-                        </div>
+                        <CapabilitiesSpotlight />
                     </div>
                 </section>
 
@@ -1539,7 +1628,7 @@ export default function LandingPage() {
                                             ANYWHERE.
                                         </span>
                                     </div>
-                                    <div style={{fontFamily:'IBM Plex Mono',fontSize:'8px',letterSpacing:'0.16em',color:'rgba(248,250,252,0.18)',marginTop:'6px'}}>HOVER TO REVEAL</div>
+                                    <div style={{fontFamily:'var(--font-geist-mono), monospace',fontSize:'8px',letterSpacing:'0.16em',color:'rgba(248,250,252,0.18)',marginTop:'6px'}}>HOVER TO REVEAL</div>
                                 </div>
                             </div>
                             <div style={{ display:'flex', flexDirection:'column', gap:'4px' }}>
@@ -1552,21 +1641,21 @@ export default function LandingPage() {
 
                         {/* Right column: Request + Response aligned at top */}
                         <div style={{ paddingLeft:'clamp(24px, 4vw, 64px)' }}>
-                            <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'11px', letterSpacing:'0.16em', textTransform:'uppercase', color:'rgba(248,250,252,0.5)', marginBottom:'8px' }}>Request</div>
-                            <div style={{ border:'1px solid rgba(248,250,252,0.09)', borderRadius:'12px', padding:'20px', fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', lineHeight:1.8, background:'rgba(248,250,252,0.02)', overflow:'auto', marginBottom:'20px' }}>
+                            <div style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'11px', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(248,250,252,0.55)', marginBottom:'8px' }}>Request</div>
+                            <div style={{ borderLeft:'2px solid #fb923c', padding:'16px 20px', fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', lineHeight:1.8, background:'#131A26', overflow:'auto', marginBottom:'20px' }}>
                                 <div style={{ color:'rgba(248,250,252,0.45)', marginBottom:'6px' }}># Redact via REST API</div>
                                 <div><span style={{ color:'#E2E8F0' }}>curl</span> <span style={{ color:'#F8FAFC' }}>-X POST</span> \</div>
                                 <div style={{ paddingLeft:'16px', color:'#F8FAFC' }}>https://api.ciphera.in/api/redact \</div>
-                                <div style={{ paddingLeft:'16px' }}><span style={{ color:'#34D399' }}>-H</span> <span style={{ color:'#F8FAFC' }}>&quot;X-API-Key: ck_live_...&quot;</span> \</div>
-                                <div style={{ paddingLeft:'16px' }}><span style={{ color:'#34D399' }}>-d</span> <span style={{ color:'#F8FAFC' }}>{'\'{"text": "Aadhaar: 4532 8812 9901"}\''}</span></div>
+                                <div style={{ paddingLeft:'16px' }}><span style={{ color:'#fb923c' }}>-H</span> <span style={{ color:'#F8FAFC' }}>&quot;X-API-Key: ck_live_...&quot;</span> \</div>
+                                <div style={{ paddingLeft:'16px' }}><span style={{ color:'#fb923c' }}>-d</span> <span style={{ color:'#F8FAFC' }}>{'\'{"text": "Aadhaar: 4532 8812 9901"}\''}</span></div>
                             </div>
-                            <div style={{ fontFamily:"'IBM Plex Mono', monospace", fontSize:'11px', letterSpacing:'0.16em', textTransform:'uppercase', color:'rgba(248,250,252,0.5)', marginBottom:'8px' }}>Response</div>
-                            <div style={{ border:'1px solid rgba(248,250,252,0.09)', borderRadius:'12px', padding:'20px', fontFamily:"'IBM Plex Mono', monospace", fontSize:'12px', lineHeight:1.8, background:'rgba(248,250,252,0.02)', overflow:'auto' }}>
-                                <div style={{ color:'#22c55e' }}>{'{'}</div>
+                            <div style={{ fontFamily:"var(--font-geist-mono), monospace", fontSize:'11px', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(248,250,252,0.55)', marginBottom:'8px' }}>Response</div>
+                            <div style={{ borderLeft:'2px solid rgba(248,250,252,0.25)', padding:'16px 20px', fontFamily:"var(--font-geist-mono), monospace", fontSize:'12px', lineHeight:1.8, background:'#131A26', overflow:'auto' }}>
+                                <div style={{ color:'#fb923c' }}>{'{'}</div>
                                 <div style={{ paddingLeft:'16px', color:'rgba(248,250,252,0.65)' }}>&quot;redacted_text&quot;: <span style={{ color:'#F8FAFC' }}>&quot;Aadhaar: [AADHAAR_1]&quot;</span>,</div>
-                                <div style={{ paddingLeft:'16px', color:'rgba(248,250,252,0.65)' }}>&quot;entities_found&quot;: <span style={{ color:'#60A5FA' }}>1</span>,</div>
-                                <div style={{ paddingLeft:'16px', color:'rgba(248,250,252,0.65)' }}>&quot;processing_ms&quot;: <span style={{ color:'#60A5FA' }}>38</span></div>
-                                <div style={{ color:'#22c55e' }}>{'}'}</div>
+                                <div style={{ paddingLeft:'16px', color:'rgba(248,250,252,0.65)' }}>&quot;entities_found&quot;: <span style={{ color:'#fb923c' }}>1</span>,</div>
+                                <div style={{ paddingLeft:'16px', color:'rgba(248,250,252,0.65)' }}>&quot;processing_ms&quot;: <span style={{ color:'#fb923c' }}>38</span></div>
+                                <div style={{ color:'#fb923c' }}>{'}'}</div>
                             </div>
                         </div>
                     </div>
@@ -1593,9 +1682,9 @@ export default function LandingPage() {
                                   FULLY COVERED.
                                 </span>
                               </div>
-                              <div style={{fontFamily:'IBM Plex Mono',fontSize:'8px',letterSpacing:'0.16em',color:'rgba(248,250,252,0.18)',marginTop:'6px'}}>HOVER TO REVEAL</div>
+                              <div style={{fontFamily:'var(--font-geist-mono), monospace',fontSize:'8px',letterSpacing:'0.16em',color:'rgba(248,250,252,0.18)',marginTop:'6px'}}>HOVER TO REVEAL</div>
                             </div>
-                            <p style={{fontFamily:'IBM Plex Mono',fontSize:'11px',color:'rgba(248,250,252,0.38)',letterSpacing:'0.14em',marginTop:'16px'}}>HOVER EACH CLAUSE TO SEE EXACTLY HOW CIPHERA ADDRESSES IT.</p>
+                            <p style={{fontFamily:'var(--font-geist-mono), monospace',fontSize:'11px',color:'rgba(248,250,252,0.38)',letterSpacing:'0.14em',marginTop:'16px'}}>HOVER EACH CLAUSE TO SEE EXACTLY HOW CIPHERA ADDRESSES IT.</p>
                           </div>
                         </div>
                         <div style={{ display:'flex', flexDirection:'column', justifyContent:'center' }}>
@@ -1646,7 +1735,7 @@ export default function LandingPage() {
                             <div style={{color:'#F8FAFC'}}>YOUR CONTROL.</div>
                           </div>
                         </div>
-                        <p style={{ fontFamily:'Barlow, sans-serif', fontWeight:400, fontSize:'13px', lineHeight:1.7, color:'rgba(248,250,252,0.5)', maxWidth:'400px', margin:'0 0 20px 0' }}>
+                        <p style={{ fontFamily:'var(--font-geist-sans), sans-serif', fontWeight:400, fontSize:'13px', lineHeight:1.7, color:'rgba(248,250,252,0.5)', maxWidth:'400px', margin:'0 0 20px 0' }}>
                             No data transmitted externally. Runs entirely on-premise via Docker. Full compliance audit trail in every session.
                         </p>
                         <BottomCtaButton />
@@ -1663,7 +1752,7 @@ export default function LandingPage() {
                         <Logo className="w-8 h-8" />
                         <div>
                           <div style={{ fontFamily: 'Barlow Condensed', fontWeight: 900, fontSize: '28px', color: '#F8FAFC', lineHeight: 1 }}>CIPHERA</div>
-                          <div style={{ fontFamily: 'IBM Plex Mono', fontSize: '11px', color: 'rgba(248,250,252,0.45)', marginTop: '4px' }}>INTELLIGENT REDACTION</div>
+                          <div style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '11px', color: 'rgba(248,250,252,0.45)', marginTop: '4px' }}>INTELLIGENT REDACTION</div>
                         </div>
                       </div>
 

@@ -242,27 +242,27 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                         )}
                     </div>
 
-                    {/* Zero-Trust Verification Engine Guarantee Banner */}
-                    <div className="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/20 space-y-2">
-                        <div className="flex items-center justify-between text-emerald-400">
+                    {/* Independent Verification */}
+                    <div className="p-3.5 rounded-xl bg-[#131A26] border-l-2 border-[#fb923c] space-y-2.5">
+                        <div className="flex items-center justify-between text-[#fb923c]">
                             <div className="flex items-center gap-2">
-                                <CheckSquare className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
-                                <span className="text-[11px] font-semibold tracking-wider uppercase">Zero-Trust Independent Verification</span>
+                                <CheckSquare className="w-3.5 h-3.5 shrink-0 text-[#fb923c]" />
+                                <span className="text-[11px] font-semibold">Independent Verification</span>
                             </div>
-                            <span className="text-[9px] font-mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30">Active</span>
+                            <span className="text-[10px] font-medium text-[#fb923c]">Active</span>
                         </div>
-                        <div className="grid grid-cols-3 gap-1.5 text-[10px] font-mono text-gray-400">
-                            <div className="bg-black/50 p-1.5 rounded-lg border border-white/5 flex flex-col items-center text-center">
-                                <span className="text-emerald-400 font-semibold text-[10px]">L1: Geometry</span>
-                                <span className="text-gray-500 text-[8px] mt-0.5">Descender Pad</span>
+                        <div className="grid grid-cols-3 gap-2 text-[10px] text-[rgba(248,250,252,0.7)]">
+                            <div className="bg-[#192233] p-2 rounded-lg flex flex-col items-center text-center">
+                                <span className="text-[#F8FAFC] font-semibold text-[10px]">Geometry</span>
+                                <span className="text-[rgba(248,250,252,0.5)] text-[9px] mt-0.5">Bounds check</span>
                             </div>
-                            <div className="bg-black/50 p-1.5 rounded-lg border border-white/5 flex flex-col items-center text-center">
-                                <span className="text-emerald-400 font-semibold text-[10px]">L2: Visual OCR</span>
-                                <span className="text-gray-500 text-[8px] mt-0.5">Pixel Purge</span>
+                            <div className="bg-[#192233] p-2 rounded-lg flex flex-col items-center text-center">
+                                <span className="text-[#F8FAFC] font-semibold text-[10px]">Visual OCR</span>
+                                <span className="text-[rgba(248,250,252,0.5)] text-[9px] mt-0.5">Pixel purge</span>
                             </div>
-                            <div className="bg-black/50 p-1.5 rounded-lg border border-white/5 flex flex-col items-center text-center">
-                                <span className="text-emerald-400 font-semibold text-[10px]">L3: Defrag</span>
-                                <span className="text-gray-500 text-[8px] mt-0.5">Entropy Audit</span>
+                            <div className="bg-[#192233] p-2 rounded-lg flex flex-col items-center text-center">
+                                <span className="text-[#F8FAFC] font-semibold text-[10px]">Stream Audit</span>
+                                <span className="text-[rgba(248,250,252,0.5)] text-[9px] mt-0.5">Entropy scan</span>
                             </div>
                         </div>
                     </div>

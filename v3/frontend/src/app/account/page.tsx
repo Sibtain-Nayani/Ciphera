@@ -31,25 +31,21 @@ function Section({ title, children }: {
     title: string; children: React.ReactNode;
 }) {
     return (
-        <div style={{ marginBottom: "28px" }}>
-            <div style={{ border: "1px solid rgba(248,250,252,0.1)", borderRadius: "16px", background: "#1E293D", overflow: "hidden" }}>
-                <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(248,250,252,0.07)", background: "#192233" }}>
-                    <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "16px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#F8FAFC" }}>
-                        {title}
-                    </span>
-                </div>
-                <div style={{ padding: "24px 20px" }}>{children}</div>
-            </div>
-        </div>
+        <section style={{ padding: "28px 0", borderTop: "1px solid rgba(248,250,252,0.08)" }}>
+            <h2 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "20px", textTransform: "uppercase", letterSpacing: "0.02em", color: "#F8FAFC", margin: "0 0 20px" }}>
+                {title}
+            </h2>
+            <div>{children}</div>
+        </section>
     );
 }
 
 // ── Field display ─────────────────────────────────────────────────────────────
 function Field({ label, value }: { label: string; value: string }) {
     return (
-        <div style={{ marginBottom: "16px" }}>
-            <div style={{ fontFamily: '"Barlow", sans-serif', fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(248,250,252,0.5)", marginBottom: "5px", fontWeight: 500 }}>{label}</div>
-            <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "15px", fontWeight: 500, color: "#F8FAFC" }}>{value || "—"}</div>
+        <div style={{ marginBottom: "18px" }}>
+            <div style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "12px", color: "rgba(248,250,252,0.55)", marginBottom: "4px", fontWeight: 500 }}>{label}</div>
+            <div style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "15px", fontWeight: 600, color: "#F8FAFC" }}>{value || "—"}</div>
         </div>
     );
 }
@@ -68,8 +64,8 @@ function ChangePasswordForm() {
         : next.length < 8 ? 1
         : next.length < 12 && !/[^a-zA-Z0-9]/.test(next) ? 2
         : 3;
-    const strengthLabel = ["", "WEAK", "MODERATE", "STRONG"];
-    const strengthColor = ["", "#ef4444", "#F8FAFC", "#4ade80"];
+    const strengthLabel = ["", "Weak", "Moderate", "Strong"];
+    const strengthColor = ["", "#f87171", "#F8FAFC", "#fb923c"];
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -91,11 +87,11 @@ function ChangePasswordForm() {
     return (
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
             {msg && (
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "8px", padding: "10px 14px", background: msg.type === "ok" ? "rgba(74,222,128,0.06)" : "rgba(185,28,28,0.06)", border: `1px solid ${msg.type === "ok" ? "rgba(74,222,128,0.25)" : "rgba(185,28,28,0.25)"}` }}>
+                <div style={{ display: "flex", alignItems: "flex-start", gap: "8px", padding: "10px 14px", borderRadius: "12px", background: msg.type === "ok" ? "rgba(251,146,60,0.08)" : "rgba(185,28,28,0.08)", border: `1px solid ${msg.type === "ok" ? "rgba(251,146,60,0.3)" : "rgba(185,28,28,0.3)"}` }}>
                     {msg.type === "ok"
                         ? <CheckCircle2 style={{ width: 14, height: 14, color: "#4ade80", flexShrink: 0, marginTop: 1 }} />
                         : <AlertCircle  style={{ width: 14, height: 14, color: "#ef4444", flexShrink: 0, marginTop: 1 }} />}
-                    <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "11px", color: msg.type === "ok" ? "#86efac" : "#fca5a5", letterSpacing: "0.04em", lineHeight: 1.6 }}>{msg.text}</span>
+                    <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "11px", color: msg.type === "ok" ? "#86efac" : "#fca5a5", letterSpacing: "0.04em", lineHeight: 1.6 }}>{msg.text}</span>
                 </div>
             )}
 
@@ -126,7 +122,7 @@ function ChangePasswordForm() {
                                     <div key={i} style={{ flex: 1, background: i <= strength ? strengthColor[strength] : "transparent", transition: "background 0.2s" }} />
                                 ))}
                             </div>
-                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "8px", letterSpacing: "0.14em", color: strengthColor[strength], marginTop: "3px", display: "block" }}>{strengthLabel[strength]}</span>
+                            <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "8px", letterSpacing: "0.14em", color: strengthColor[strength], marginTop: "3px", display: "block" }}>{strengthLabel[strength]}</span>
                         </div>
                     )}
                 </div>
@@ -169,7 +165,7 @@ function ActiveSessions() {
     if (loading) return (
         <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "20px 0", color: "rgba(248,250,252,0.35)" }}>
             <Loader2 style={{ width: 14, height: 14, animation: "spin 1s linear infinite" }} />
-            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase" }}>Loading sessions…</span>
+            <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase" }}>Loading sessions…</span>
         </div>
     );
 
@@ -178,15 +174,15 @@ function ActiveSessions() {
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginBottom: "20px" }}>
                 {sessions.map((s, i) => (
                     <div key={s.session_id}
-                        style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "14px 16px", borderRadius: "12px", border: `1px solid ${i === 0 ? "rgba(248,250,252,0.22)" : "rgba(248,250,252,0.07)"}`, background: i === 0 ? "rgba(248,250,252,0.03)" : "transparent", transition: "all 0.15s" }}>
-                        <Monitor style={{ width: 16, height: 16, color: i === 0 ? "#F8FAFC" : "rgba(248,250,252,0.3)", flexShrink: 0, marginTop: 2 }} />
+                        style={{ display: "flex", alignItems: "flex-start", gap: "14px", padding: "14px 4px", borderBottom: "1px solid rgba(248,250,252,0.07)", transition: "all 0.15s" }}>
+                        <Monitor style={{ width: 16, height: 16, color: i === 0 ? "#fb923c" : "rgba(248,250,252,0.4)", flexShrink: 0, marginTop: 2 }} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
-                                <span style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: "14px", fontWeight: 600, color: "#F8FAFC" }}>
+                                <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "14px", fontWeight: 600, color: "#F8FAFC" }}>
                                     {(s.device_hint || "Unknown device").slice(0, 60)}
                                 </span>
                                 {i === 0 && (
-                                    <span style={{ fontSize: "10px", fontWeight: 600, color: "#F8FAFC", border: "1px solid rgba(248,250,252,0.3)", borderRadius: "9999px", padding: "2px 8px", background: "rgba(248,250,252,0.08)" }}>Current</span>
+                                    <span style={{ fontSize: "11px", fontWeight: 600, color: "#fb923c" }}>Current session</span>
                                 )}
                             </div>
                             <div style={{ fontSize: "11px", color: "rgba(248,250,252,0.45)" }}>
@@ -248,33 +244,33 @@ export default function AccountPage() {
         <div style={{ maxWidth: "820px", margin: "0 auto", padding: "40px 32px" }}>
 
             {/* ── Page header ─────────────────────────────────────────────── */}
-            <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "28px", flexWrap: "wrap", gap: "16px", paddingBottom: "24px", borderBottom: "1px solid rgba(248,250,252,0.08)" }}>
+            <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "28px", flexWrap: "wrap", gap: "16px", paddingBottom: "24px" }}>
                 <div>
                     <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "clamp(32px,4vw,48px)", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#F8FAFC", margin: 0, lineHeight: 1 }}>
                         {user.full_name}
                     </h1>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px", flexWrap: "wrap" }}>
-                        <span style={{ fontSize: "12px", color: "rgba(248,250,252,0.55)" }}>{user.email}</span>
-                        <span style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#F8FAFC", border: "1px solid rgba(248,250,252,0.22)", borderRadius: "9999px", padding: "2px 10px", background: "rgba(248,250,252,0.06)" }}>
-                            {(user.plan || "FREE").toUpperCase()}
+                        <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", color: "rgba(248,250,252,0.65)" }}>{user.email}</span>
+                        <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "11px", fontWeight: 600, color: "#fb923c", border: "1px solid rgba(251,146,60,0.35)", borderRadius: "9999px", padding: "2px 10px" }}>
+                            {(user.plan || "Free").toUpperCase()}
                         </span>
                         {user.role && user.role !== "user" && (
-                            <span style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(248,250,252,0.6)", border: "1px solid rgba(248,250,252,0.12)", borderRadius: "9999px", padding: "2px 10px" }}>
+                            <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "11px", fontWeight: 600, color: "rgba(248,250,252,0.7)", border: "1px solid rgba(248,250,252,0.16)", borderRadius: "9999px", padding: "2px 10px" }}>
                                 {user.role.toUpperCase()}
                             </span>
                         )}
                     </div>
                 </div>
                 <button onClick={handleLogout}
-                    style={{ display: "flex", alignItems: "center", gap: "7px", background: "#1E293D", border: "1px solid rgba(248,250,252,0.14)", borderRadius: "9999px", color: "rgba(248,250,252,0.75)", padding: "9px 18px", fontSize: "12px", fontWeight: 500, cursor: "pointer", transition: "all 0.15s" }}
-                    onMouseEnter={e => { e.currentTarget.style.color = "#F8FAFC"; e.currentTarget.style.borderColor = "rgba(248,250,252,0.35)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = "rgba(248,250,252,0.75)"; e.currentTarget.style.borderColor = "rgba(248,250,252,0.14)"; }}>
+                    style={{ display: "flex", alignItems: "center", gap: "7px", background: "#131A26", border: "1px solid rgba(248,250,252,0.16)", borderRadius: "9999px", color: "rgba(248,250,252,0.8)", padding: "9px 18px", fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "12px", fontWeight: 600, cursor: "pointer", transition: "all 0.15s" }}
+                    onMouseEnter={e => { e.currentTarget.style.color = "#F8FAFC"; e.currentTarget.style.borderColor = "#fb923c"; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = "rgba(248,250,252,0.8)"; e.currentTarget.style.borderColor = "rgba(248,250,252,0.16)"; }}>
                     <LogOut style={{ width: 13, height: 13 }} /> Sign Out
                 </button>
             </header>
 
             {/* ── Sub-nav ──────────────────────────────────────────────────── */}
-            <nav style={{ display: "inline-flex", gap: "6px", background: "#1E293D", border: "1px solid rgba(248,250,252,0.08)", borderRadius: "9999px", padding: "5px", marginBottom: "32px" }}>
+            <nav style={{ display: "inline-flex", gap: "6px", background: "#131A26", border: "1px solid rgba(248,250,252,0.1)", borderRadius: "9999px", padding: "5px", marginBottom: "20px" }}>
                 {[
                     { label: "Profile",      href: "/account" },
                     { label: "Organisation", href: "/account/organisation" },

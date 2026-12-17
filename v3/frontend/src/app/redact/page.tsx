@@ -377,7 +377,8 @@ export default function WorkspacePage() {
         try {
             setLoaderStage('analyzing');
             const { V3ApiClient } = await import('@/lib/v3ApiClient');
-            const uploadRes = await V3ApiClient.uploadDocument(file);
+            const mode = threshold <= 0.35 ? 'high_recall' : threshold >= 0.7 ? 'high_precision' : 'balanced';
+            const uploadRes = await V3ApiClient.uploadDocument(file, 'default-org', { mode, threshold: 0.25 });
             docId = uploadRes.document_id;
             useDocumentStore.getState().setDocumentId(docId);
 
@@ -771,7 +772,7 @@ export default function WorkspacePage() {
             </div>
             <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-2.5">
                 <TemplateSelector />
-                <ConfidenceSlider value={threshold} onChange={setThreshold} />
+                <ConfidenceSlider value={threshold} onChange={(v) => { setThreshold(v); if (typeof window !== 'undefined') localStorage.setItem('ciphera_conf_threshold', String(v)); }} />
                 {RULE_GROUPS.map((group) => {
                     const groupRules    = group.rules;
                     const activeInGroup = groupRules.filter(r => rules[r.id]?.isActive).length;
@@ -1107,15 +1108,19 @@ export default function WorkspacePage() {
             <div className="w-full max-w-xl mx-auto p-8 flex flex-col items-center gap-6 pointer-events-auto">
  
                 {/* Upload prompt */}
-                <div className="flex flex-col items-center gap-3 text-center">
-                    <div className="p-4 rounded-2xl bg-[#26344E] border border-[rgba(248,250,252,0.12)]">
-                        <UploadCloud className="w-8 h-8 text-[rgba(248,250,252,0.55)]" />
+                <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="group flex flex-col items-center gap-3 text-center cursor-pointer bg-transparent border-0 p-2 rounded-2xl transition-all"
+                >
+                    <div className="p-4 rounded-2xl bg-[#26344E] border border-[rgba(248,250,252,0.12)] group-hover:border-[#fb923c]/60 transition-colors">
+                        <UploadCloud className="w-8 h-8 text-[rgba(248,250,252,0.65)] group-hover:text-[#fb923c] transition-colors" />
                     </div>
                     <div>
-                        <p className="text-sm text-gray-400 font-medium">Drop a file or click Load File</p>
+                        <p className="text-sm text-[rgba(248,250,252,0.85)] group-hover:text-[#F8FAFC] font-medium transition-colors">Drop a file or click to load</p>
                         <p className="text-xs text-[rgba(248,250,252,0.55)] mt-1 font-mono">PDF · DOCX · TXT · CSV · IMG</p>
                     </div>
-                </div>
+                </button>
  
                     <div className="flex items-center gap-3 w-full">
                         <div className="flex-1 h-px bg-[rgba(248,250,252,0.12)]" />

@@ -206,7 +206,7 @@ export default function TermsPage() {
                     <Logo className="w-7 h-7" />
                     <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#F8FAFC" }}>Ciphera</span>
                 </Link>
-                <Link href="/register" style={{ background: "#F8FAFC", color: "#131A26", fontFamily: '"IBM Plex Mono", monospace', fontSize: "10px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, padding: "8px 18px", textDecoration: "none", borderRadius: "9999px", transition: "all 0.15s" }}
+                <Link href="/register" style={{ background: "#F8FAFC", color: "#131A26", fontFamily: 'var(--font-geist-mono), monospace', fontSize: "10px", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, padding: "8px 18px", textDecoration: "none", borderRadius: "9999px", transition: "all 0.15s" }}
                     onMouseEnter={e => e.currentTarget.style.background = "#E2E8F0"}
                     onMouseLeave={e => e.currentTarget.style.background = "#F8FAFC"}>
                     Get Started →
@@ -258,12 +258,12 @@ export default function TermsPage() {
 
                 {/* Links to other legal pages */}
                 <div style={{ marginTop: "32px", display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
-                    <Link href="/privacy" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
+                    <Link href="/privacy" style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
                         onMouseEnter={e => e.currentTarget.style.color = "#F8FAFC"}
                         onMouseLeave={e => e.currentTarget.style.color = "rgba(248,250,252,0.35)"}>
                         Privacy Policy →
                     </Link>
-                    <Link href="/" style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
+                    <Link href="/" style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(248,250,252,0.35)", textDecoration: "none", transition: "color 0.15s" }}
                         onMouseEnter={e => e.currentTarget.style.color = "#F8FAFC"}
                         onMouseLeave={e => e.currentTarget.style.color = "rgba(248,250,252,0.35)"}>
                         ← Back to Ciphera

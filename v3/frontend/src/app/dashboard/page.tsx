@@ -483,9 +483,9 @@ export default function DashboardPage() {
                                         <div className="flex items-start justify-between mb-3">
                                             <div>
                                                 <div style={{ fontFamily: '"SF Pro Display", -apple-system, sans-serif', fontSize: '14px', fontWeight: 600, color: '#F8FAFC', marginBottom: '2px' }}>{key.name}</div>
-                                                <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '9px', color: 'rgba(248,250,252,0.35)', letterSpacing: '0.12em' }}>{key.key_prefix}</div>
+                                                <div style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '9px', color: 'rgba(248,250,252,0.35)', letterSpacing: '0.12em' }}>{key.key_prefix}</div>
                                             </div>
-                                            <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', fontWeight: 600, letterSpacing: '0.12em', color: key.is_active ? '#4ade80' : '#ef4444', border: `1px solid ${key.is_active ? 'rgba(74,222,128,0.25)' : 'rgba(239,68,68,0.25)'}`, padding: '2px 8px', background: key.is_active ? 'rgba(74,222,128,0.05)' : 'transparent', textTransform: 'uppercase' }}>
+                                            <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '8px', fontWeight: 600, letterSpacing: '0.12em', color: key.is_active ? '#4ade80' : '#ef4444', border: `1px solid ${key.is_active ? 'rgba(74,222,128,0.25)' : 'rgba(239,68,68,0.25)'}`, padding: '2px 8px', background: key.is_active ? 'rgba(74,222,128,0.05)' : 'transparent', textTransform: 'uppercase' }}>
                                                 {key.is_active ? 'ACTIVE' : 'REVOKED'}
                                             </span>
                                         </div>
@@ -496,7 +496,7 @@ export default function DashboardPage() {
                                                 { label: 'Last used',      value: key.last_used_at ? new Date(key.last_used_at).toLocaleDateString() : 'Never' },
                                             ].map(stat => (
                                                 <div key={stat.label}>
-                                                    <div style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(248,250,252,0.3)', marginBottom: '3px' }}>{stat.label}</div>
+                                                    <div style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '8px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(248,250,252,0.3)', marginBottom: '3px' }}>{stat.label}</div>
                                                     <div style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: '18px', color: '#F8FAFC' }}>{stat.value}</div>
                                                 </div>
                                             ))}
@@ -504,8 +504,8 @@ export default function DashboardPage() {
                                         {/* Rate limit bar */}
                                         <div>
                                             <div className="flex justify-between mb-1">
-                                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', letterSpacing: '0.12em', color: 'rgba(248,250,252,0.3)', textTransform: 'uppercase' }}>Rate utilisation</span>
-                                                <span style={{ fontFamily: '"IBM Plex Mono", monospace', fontSize: '8px', color: barColor }}>{recentCalls}/{rpm} rpm</span>
+                                                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '8px', letterSpacing: '0.12em', color: 'rgba(248,250,252,0.3)', textTransform: 'uppercase' }}>Rate utilisation</span>
+                                                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '8px', color: barColor }}>{recentCalls}/{rpm} rpm</span>
                                             </div>
                                             <div className="h-[3px] bg-[rgba(248,250,252,0.06)]">
                                                 <div style={{ height: '100%', width: `${rpmPct}%`, background: barColor, transition: 'width 0.8s ease, background 0.3s ease', boxShadow: `0 0 6px ${barColor}40` }} />
