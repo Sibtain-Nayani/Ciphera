@@ -39,6 +39,7 @@ function KeyboardEasterEgg() {
 function GlobalCursor() {
     const cursorRef = useRef<HTMLDivElement>(null);
     const [cursorState, setCursorState] = useState<'default'|'text'|'button'>('default');
+    const [onLight, setOnLight] = useState(false);
     const [visible, setVisible] = useState(false);
     const mousePos  = useRef({ x:-200, y:-200 });
     const cursorPos = useRef({ x:-200, y:-200 });
@@ -66,11 +67,28 @@ function GlobalCursor() {
 
     useEffect(()=>{
         const onMove=(e:MouseEvent)=>{ if(!visible)setVisible(true); mousePos.current.x=e.clientX; mousePos.current.y=e.clientY; };
+        const isLightBg = (el: HTMLElement | null): boolean => {
+            let cur: HTMLElement | null = el;
+            while (cur && cur !== document.body) {
+                const bg = getComputedStyle(cur).backgroundColor;
+                const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+                if (m) {
+                    const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+                    if (a > 0.35) {
+                        const lum = 0.299 * Number(m[1]) + 0.587 * Number(m[2]) + 0.114 * Number(m[3]);
+                        return lum > 180;
+                    }
+                }
+                cur = cur.parentElement;
+            }
+            return false;
+        };
         const onOver=(e:MouseEvent)=>{
             const t=e.target as HTMLElement; if(!t) return;
-            const isBtn=t.closest('button,a,input[type="submit"],input[type="button"],[role="button"]');
+            const isBtn=t.closest('button,a,input[type="submit"],input[type="button"],[role="button"]') as HTMLElement | null;
             const isText=!isBtn&&(t.tagName.match(/^(H[1-6]|P|SPAN|LI|CODE|LABEL|TD|TH)$/i)||(t.childNodes.length>0&&Array.from(t.childNodes).some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent?.trim())));
             if(isBtn) setCursorState('button'); else if(isText) setCursorState('text'); else setCursorState('default');
+            setOnLight(isLightBg(isBtn || t));
         };
         const onLeave=()=>setVisible(false);
         const onEnter=()=>setVisible(true);
@@ -82,12 +100,13 @@ function GlobalCursor() {
     },[visible]);
 
     const isText=cursorState==='text', isBtn=cursorState==='button';
+    const cursorColor = onLight ? '#f97316' : '#F8FAFC';
     return (
         <>
-            <div ref={cursorRef} style={{ position:'fixed',top:0,left:0,width:isText?'80px':'16px',height:isText?'12px':'16px',border:'1px solid #F8FAFC',borderRadius:isText?'0':'50%',background:isBtn?'#F8FAFC':'transparent',pointerEvents:'none',zIndex:99999,opacity:visible?1:0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'width 0.15s ease,height 0.15s ease,background 0.15s ease,border-radius 0.15s ease,opacity 0.15s ease' }} />
+            <div ref={cursorRef} style={{ position:'fixed',top:0,left:0,width:isText?'80px':'16px',height:isText?'12px':'16px',border:`1px solid ${cursorColor}`,borderRadius:isText?'0':'50%',background:isBtn?cursorColor:'transparent',pointerEvents:'none',zIndex:99999,opacity:visible?1:0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'width 0.15s ease,height 0.15s ease,background 0.15s ease,border-color 0.15s ease,border-radius 0.15s ease,opacity 0.15s ease' }} />
             {trail.current.map((_,index)=>{
                 const size=6-index;
-                return <div key={index} id={`cursor-trail-dot-${index}`} style={{ position:'fixed',top:0,left:0,width:`${size}px`,height:`${size}px`,background:'#F8FAFC',borderRadius:'50%',pointerEvents:'none',zIndex:99998,opacity:visible?0.7-(index*0.08):0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'opacity 0.15s ease' }} />;
+                return <div key={index} id={`cursor-trail-dot-${index}`} style={{ position:'fixed',top:0,left:0,width:`${size}px`,height:`${size}px`,background:cursorColor,borderRadius:'50%',pointerEvents:'none',zIndex:99998,opacity:visible?0.7-(index*0.08):0,transform:'translate3d(-200px,-200px,0) translate(-50%,-50%)',transition:'opacity 0.15s ease,background 0.15s ease' }} />;
             })}
         </>
     );

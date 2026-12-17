@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, AlertCircle, Loader2, UserX } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
-import { Logo } from "@/components/layout/Logo";
+import { CipheraAuthShell } from "@/components/auth/CipheraAuthShell";
 
 function GoogleButton({ loading, onClick }: { loading: boolean; onClick: () => void }) {
     return (
@@ -99,34 +99,8 @@ function LoginContent() {
     };
 
     return (
-        <div style={{ minHeight: "100vh", background: "#192233", display: "flex", alignItems: "center", justifyContent: "center", padding: "32px 24px", cursor: "none" }}>
-            <div style={{ width: "100%", maxWidth: "430px" }}>
-
-                <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "28px", textDecoration: "none", justifyContent: "center" }}>
-                    <Logo className="w-8 h-8" />
-                    <span style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "24px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#F8FAFC" }}>Ciphera</span>
-                </Link>
-
-                {/* Shield-shaped container echoing the Ciphera logo */}
-                <div style={{
-                    position: "relative",
-                    background: "#131A26",
-                    border: "1px solid rgba(248,250,252,0.12)",
-                    borderTopLeftRadius: "28px",
-                    borderTopRightRadius: "28px",
-                    borderBottomLeftRadius: "50% 16%",
-                    borderBottomRightRadius: "50% 16%",
-                    padding: "36px 36px 56px 36px",
-                    boxShadow: "0 24px 60px rgba(7, 11, 18, 0.45)",
-                }}>
-                    {/* Top-left dispersing orange pixel accents matching Ciphera shield */}
-                    <div aria-hidden="true" style={{ position: "absolute", top: "-6px", left: "-6px", pointerEvents: "none" }}>
-                        <span style={{ position: "absolute", top: 0, left: 0, width: "8px", height: "8px", background: "#fb923c", borderRadius: "2px" }} />
-                        <span style={{ position: "absolute", top: "12px", left: "-10px", width: "6px", height: "6px", background: "#f97316", opacity: 0.75, borderRadius: "1.5px" }} />
-                        <span style={{ position: "absolute", top: "-10px", left: "14px", width: "5px", height: "5px", background: "#fb923c", opacity: 0.65, borderRadius: "1.5px" }} />
-                    </div>
-
-                    <div style={{ marginBottom: "24px", textAlign: "left" }}>
+        <CipheraAuthShell>
+                    <div style={{ marginBottom: "22px", textAlign: "left" }}>
                         <h1 style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 900, fontSize: "30px", textTransform: "uppercase", letterSpacing: "-0.01em", color: "#F8FAFC", margin: 0, marginBottom: "4px" }}>Sign In</h1>
                         <p style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", color: "rgba(248,250,252,0.55)", margin: 0 }}>Sign in to your workspace</p>
                     </div>
@@ -185,15 +159,12 @@ function LoginContent() {
                             <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", fontWeight: 500, color: "rgba(248,250,252,0.8)" }}>Continue as Guest</span>
                         </button>
 
-                        <div style={{ paddingTop: "16px", borderTop: "1px solid rgba(248,250,252,0.08)", display: "flex", justifyContent: "center", alignItems: "center", gap: "8px" }}>
+                        <div style={{ maxWidth: "240px", width: "100%", margin: "4px auto 0", paddingTop: "16px", borderTop: "1px solid rgba(248,250,252,0.08)", display: "flex", justifyContent: "center", alignItems: "center", gap: "8px" }}>
                             <span style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "12px", color: "rgba(248,250,252,0.5)" }}>No account?</span>
                             <Link href="/register" style={{ fontFamily: "var(--font-geist-sans), sans-serif", fontSize: "13px", fontWeight: 600, color: "#fb923c", textDecoration: "none" }}>Create Account →</Link>
                         </div>
                     </div>
-                </div>
-            </div>
-            <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-        </div>
+        </CipheraAuthShell>
     );
 }
 
